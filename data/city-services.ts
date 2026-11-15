@@ -31,10 +31,10 @@ export type CityService = { slug: CitySlug; name: string; heading: string; title
 const photo = (city: string, file: string, alt: string) => ({ src: `/images/${city}/${file}.webp`, alt });
 export const CITY_SERVICES: Record<CitySlug, CityService> = {
   vientiane: {
-    slug: "vientiane", name: "เวียงจันทน์", heading: "เหมารถตู้เวียงจันทร์ พร้อมคนขับ",
-    title: "เหมารถตู้เวียงจันทร์ พร้อมคนขับ รับด่าน สนามบิน สถานีรถไฟ | HUGLAO",
-    description: "เหมารถตู้เวียงจันทร์พร้อมคนขับ และบริการเหมารถเที่ยวเวียงจันทร์แบบส่วนตัว มีเก๋ง/SUV มินิบัสและรถบัส รับด่าน สนามบิน สถานีรถไฟ ดูราคาและตัวเลือกรถก่อนจอง",
-    intro: "เหมารถเที่ยวเวียงจันทร์พร้อมคนขับ เลือกรถตู้ เก๋ง/SUV หรือมินิบัส/รถบัสให้เหมาะกับกลุ่มของคุณ เช่ารถตู้เวียงจันทน์สำหรับครอบครัวและกลุ่มเพื่อน เลือกแผนเที่ยวและจุดแวะเองได้ ทั้งรับ–ส่งเที่ยวเดียวและเหมารถตู้เที่ยวเวียงจันทร์รายวัน ตรวจรถ ราคา และจุดรับก่อนยืนยัน",
+    slug: "vientiane", name: "เวียงจันทน์", heading: "เหมารถตู้เวียงจันทน์ พร้อมคนขับ",
+    title: "เหมารถตู้เวียงจันทน์ พร้อมคนขับ รับด่าน สนามบิน สถานีรถไฟ | HUGLAO",
+    description: "เหมารถตู้เวียงจันทน์พร้อมคนขับ และบริการเหมารถเที่ยวเวียงจันทน์แบบส่วนตัว มีเก๋ง/SUV มินิบัสและรถบัส รับด่าน สนามบิน สถานีรถไฟ ดูราคาและตัวเลือกรถก่อนจอง",
+    intro: "เหมารถเที่ยวเวียงจันทน์พร้อมคนขับ เลือกรถตู้ เก๋ง/SUV หรือมินิบัส/รถบัสให้เหมาะกับกลุ่มของคุณ เช่ารถตู้เวียงจันทน์สำหรับครอบครัวและกลุ่มเพื่อน เลือกแผนเที่ยวและจุดแวะเองได้ ทั้งรับ–ส่งเที่ยวเดียวและเหมารถตู้เที่ยวเวียงจันทน์รายวัน ตรวจรถ ราคา และจุดรับก่อนยืนยัน",
     photos: [{ src: "/assets/huglao-hiace-front-quarter.webp", alt: "รถตู้ Toyota Hiace สีขาวของทีม HUGLAO มุมด้านหน้า" }, { src: "/assets/huglao-hiace-seat-rows.webp", alt: "แถวเบาะผู้โดยสารภายในรถตู้ HUGLAO" }, { src: "/assets/huglao-hiace-luggage-space.webp", alt: "พื้นที่สัมภาระท้ายรถตู้ HUGLAO เมื่อพับเบาะแถวหลังขึ้น" }],
     pickups: ["ด่านท่านาแล้งฝั่งลาว หลังผ่านขั้นตอนตรวจคนเข้าเมือง", "สนามบินวัตไต — แจ้งเที่ยวบินและเวลาถึง", "สถานีรถไฟคำสะหวาด หรือสถานีรถไฟเวียงจันทน์ (ลาว–จีน) — ระบุสถานีและขบวนให้ชัดเจน", "โรงแรมหรือจุดนัดหมายในนครหลวงเวียงจันทน์ที่ตกลงกัน"],
     routes: ["ประตูชัย + พระธาตุหลวง + วัดสีเมือง", "แวะคาเฟ่และริมโขงตามเวลาที่ตกลง", "รับด่านหรือสนามบิน → เที่ยวในเมือง → ส่งโรงแรม"],
@@ -43,8 +43,8 @@ export const CITY_SERVICES: Record<CitySlug, CityService> = {
   "vang-vieng": {
     slug: "vang-vieng", name: "วังเวียง", heading: "เหมารถตู้เที่ยววังเวียง พร้อมคนขับ",
     title: "เหมารถตู้เที่ยววังเวียง พร้อมคนขับ รับสถานีรถไฟ | HUGLAO",
-    description: "เหมารถตู้เที่ยววังเวียงแบบส่วนตัว รับจากสถานีรถไฟหรือโรงแรม เลือกเที่ยวบลูลากูน ผาหนามไซ ถ้ำนางฟ้า และคาเฟ่ พร้อมตารางราคาและเงื่อนไขก่อนจอง",
-    intro: "เริ่มรับในวังเวียงจากสถานีรถไฟหรือโรงแรม เดินทางด้วยรถตู้ส่วนตัว เลือกแผนเที่ยวและเวลาที่เหมาะกับกลุ่มของคุณ พร้อมตกลงจุดแวะก่อนจอง",
+    description: "เหมารถตู้เที่ยววังเวียงพร้อมคนขับ รับสถานีรถไฟหรือโรงแรม รับ–ส่งเริ่ม 800 บาท/คัน เหมาเต็มวัน 2,500 บาท เลือกจุดแวะตามขอบเขตบริการ ดูภาพรถและเงื่อนไขก่อนจอง",
+    intro: "ลงรถไฟแล้วไปเที่ยวต่อ หรือให้รถรับจากโรงแรมในวังเวียง แวะชมภูเขา เที่ยวถ้ำ และพักคาเฟ่ด้วยรถตู้ส่วนตัวพร้อมคนขับ เลือกจุดแวะให้เหมาะกับครอบครัวหรือกลุ่มเพื่อน พร้อมตรวจเส้นทาง เวลา และราคาก่อนจอง",
     photos: [photo("vang-vieng", "van-exterior", "รถตู้ Toyota Hiace สีขาว มุมด้านหน้าและด้านข้าง"), photo("vang-vieng", "van-passenger-seats", "เบาะผู้โดยสารสีเทาและทางเดินภายในรถตู้"), photo("vang-vieng", "van-front-cabin", "ห้องคนขับและเบาะคู่หน้าของรถตู้สีขาว"), photo("vang-vieng", "van-rear-luggage-space", "ท้ายรถตู้เมื่อเปิดประตู แสดงพื้นที่หลังเบาะแถวสุดท้าย"), photo("vang-vieng", "van-with-driver", "คนขับยืนข้างรถตู้ Toyota Hiace สีขาว")],
     pickups: ["สถานีรถไฟวังเวียง — แจ้งขบวนและเวลาถึงเพื่อนัดจุดพบรถ", "โรงแรมในตัวเมืองวังเวียง — แจ้งชื่อโรงแรมและตำแหน่งก่อนจอง"],
     routes: ["ผาหนามไซ + บลูลากูน 1 หรือ 2", "ถ้ำนางฟ้า + สะพานสีฟ้า + คาเฟ่", "ถ้ำจังและสถานที่ใกล้เมืองตามเวลา", "รับสถานี → เที่ยว → ส่งโรงแรม", "รับโรงแรม → เที่ยว → ส่งสถานี"],
@@ -63,5 +63,6 @@ export const CITY_SERVICES: Record<CitySlug, CityService> = {
 };
 export function cityMetadata(slug: CitySlug): Metadata {
   const c = CITY_SERVICES[slug];
-  return { title: { absolute: c.title }, description: c.description, alternates: { canonical: `${SITE.website}/${slug}/` }, openGraph: { title: c.title, description: c.description, url: `${SITE.website}/${slug}/`, type: "website", images: [{ url: c.photos[0].src, alt: c.photos[0].alt }] }, twitter: { card: "summary_large_image", title: c.title, description: c.description, images: [c.photos[0].src] } };
+  const sharePhoto = slug === "vang-vieng" ? { src: "/images/vang-vieng-scenery/rice-fields-limestone-mountains.webp", alt: "ทุ่งนาและภูเขาหินปูนวังเวียง — รถส่วนตัวพร้อมคนขับ HUGLAO" } : c.photos[0];
+  return { title: { absolute: c.title }, description: c.description, alternates: { canonical: `${SITE.website}/${slug}/` }, openGraph: { title: c.title, description: c.description, url: `${SITE.website}/${slug}/`, type: "website", images: [{ url: sharePhoto.src, alt: sharePhoto.alt }] }, twitter: { card: "summary_large_image", title: c.title, description: c.description, images: [sharePhoto.src] } };
 }

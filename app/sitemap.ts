@@ -7,6 +7,7 @@ import { ROUTE_GROUPS, SERVICE_GROUPS, SITE, VEHICLE_GROUPS } from "@/data/site"
 export const dynamic = "force-static";
 
 const STATIC_PATHS = [
+  "/articles/blue-lagoon-3-vang-vieng",
   "/articles/wat-sisaket-vientiane",
   "/articles/nem-nuong-sihom-vientiane",
   "/articles/pho-soumuntha-vientiane",

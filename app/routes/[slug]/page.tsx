@@ -1,3 +1,4 @@
+import { VientianeVangViengHero, VientianeVangViengGuide, VientianeVangViengSources } from "@/components/VientianeVangViengJourney";
 import { LANDMARKS } from "@/data/vientiane-landmarks";
 import VehicleAlbums from "@/components/VehicleAlbums";
 import CityServiceLinks from "@/components/CityServiceLinks";
@@ -26,11 +27,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const route = getRoute(slug);
   if (!route) return {};
-  const title = `รถพร้อมคนขับ ${route.name}`;
-  const description = `${route.summary} เลือกประเภทรถและขอราคาจาก HUGLAO`;
+  const title = route.slug === "vientiane-vang-vieng" ? "เหมารถเวียงจันทน์–วังเวียง พร้อมคนขับ รับ–ส่งและเหมาเที่ยว" : `รถพร้อมคนขับ ${route.name}`;
+  const description = route.slug === "vientiane-vang-vieng" ? "รถส่วนตัวพร้อมคนขับ เวียงจันทน์–วังเวียง รับด่าน สนามบิน สถานีรถไฟ หรือโรงแรม เลือกรับ–ส่งเที่ยวเดียวหรือเหมาเที่ยว ดูภาพสองเมือง ตารางราคา และเงื่อนไขก่อนจอง" : `${route.summary} เลือกประเภทรถและขอราคาจาก HUGLAO`;
   return {
     title,
     description,
+    ...(route.slug === "vientiane-vang-vieng" ? { twitter: { card: "summary_large_image" as const, title, description, images: [getMedia(route.mediaId).src] } } : {}),
     alternates: { canonical: `/routes/${route.slug}/` },
     openGraph: {
       title: `${title} | HUGLAO`,
@@ -47,8 +49,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   if (!route) notFound();
   const prices = getCurrentPriceRows({ routeSlug: route.slug });
   const media = getMedia(route.mediaId);
+  const isVangViengJourney = route.slug === "vientiane-vang-vieng";
 
   const faqs = [
+    ...(isVangViengJourney ? [
+      { question: "รับ–ส่งเที่ยวเดียวกับเหมาเที่ยวต่างกันอย่างไร?", answer: "รับ–ส่งเที่ยวเดียวเป็นการเดินทางระหว่างจุดรับและจุดส่งที่ตกลง ส่วนเหมาเที่ยวต้องระบุระยะเวลาและจุดแวะ รวมถึงปลายทางเมื่อจบทริป เพื่อให้ทีมตรวจราคาและเงื่อนไขก่อนยืนยันการจอง" },
+      { question: "รับจากวังเวียงได้ไหม?", answer: "หน้านี้เป็นบริการเริ่มรับฝั่งเวียงจันทน์ หากเริ่มรับจากสถานีรถไฟหรือโรงแรมในวังเวียง ให้ดูหน้าบริการเริ่มรับในวังเวียงที่ /vang-vieng/ ซึ่งมีตารางราคาและขอบเขตบริการแยกกัน" },
+      { question: "ค่ารถรวมค่าเข้าและกิจกรรมหรือไม่?", answer: "ค่าเข้าสถานที่ กิจกรรม อาหารและที่พักของลูกค้าแยกจากค่ารถตามเงื่อนไขบริการ จุดแวะอย่างบลูลากูน 3–4 หรือถ้ำน้ำต้องตรวจเส้นทาง เวลา และราคาก่อนยืนยัน" },
+    ] : []),
     { question: `เส้นทาง${route.name}เริ่มรับที่ไหน?`, answer: "บริการเริ่มจากจุดรับฝั่งเวียงจันทน์ที่ตกลงไว้ในข้อเสนอ" },
     { question: "สามารถเปลี่ยนจุดแวะได้หรือไม่?", answer: "สามารถแจ้งจุดแวะและแผนที่ต้องการได้ ทีมงานจะตรวจเวลา ระยะทาง และค่าใช้จ่ายก่อนยืนยัน" },
     { question: "ราคาในหน้าเว็บเป็นราคายืนยันหรือไม่?", answer: "จะแสดงเฉพาะรายการที่ผ่านการตรวจและอนุญาตให้เผยแพร่ และยังต้องตรวจวันเดินทาง รถที่ว่าง และรายละเอียดจริงก่อนยืนยันจอง" },
@@ -67,14 +75,16 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         description: route.summary,
         offers: getAggregateOfferSchema(prices),
       }) }} />
+      {isVangViengJourney && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }).replace(/</g, "\\u003c") }} />}
       <PageHero
-        eyebrow="Route from Vientiane"
-        title={route.name}
-        description={`${route.summary} ตัวอย่างแผนและระยะเวลาเป็นทางเลือก ไม่ใช่โปรแกรมทัวร์บังคับ`}
+        showServiceFacts={!isVangViengJourney}
+        eyebrow={isVangViengJourney ? "รถส่วนตัวพร้อมคนขับ · เริ่มรับในเวียงจันทน์" : "Route from Vientiane"}
+        title={isVangViengJourney ? "รถพร้อมคนขับ เวียงจันทน์–วังเวียง" : route.name}
+        description={isVangViengJourney ? route.summary : `${route.summary} ตัวอย่างแผนและระยะเวลาเป็นทางเลือก ไม่ใช่โปรแกรมทัวร์บังคับ`}
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "เที่ยวลาวกับเรา", href: "/travel-with-us#routes" }, { label: route.name }]}
       />
 
-      <section className="bg-[#071d13] pb-[clamp(56px,8vw,92px)]">
+      {isVangViengJourney ? <VientianeVangViengHero /> : <section className="bg-[#071d13] pb-[clamp(56px,8vw,92px)]">
         <div className="hl-shell">
           <figure className="hl-mobile-media-card hl-detail-media-card overflow-hidden rounded-[30px] border border-white/10 bg-[#0a2d20] shadow-[0_28px_80px_rgba(0,0,0,.24)]">
             <div className="hl-mobile-media relative aspect-[16/9] sm:aspect-[16/8]">
@@ -86,9 +96,9 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </figcaption>
           </figure>
         </div>
-      </section>
+      </section>}
 
-      <section className="bg-white py-[clamp(52px,9vw,110px)]">
+      {isVangViengJourney ? <VientianeVangViengGuide /> : <section className="bg-white py-[clamp(52px,9vw,110px)]">
         <div className="hl-shell grid gap-7 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-10">
           <div>
             <span className="hl-kicker">ออกแบบทริปในแบบของคุณ</span>
@@ -124,7 +134,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="bg-[#f7f3e9] py-[clamp(48px,8vw,96px)]">
         <div className="hl-shell grid gap-6 lg:grid-cols-[.7fr_1.3fr] lg:items-center lg:gap-8">
@@ -157,7 +167,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       </section>
 
       {prices.length > 0 ? (
-        <section className="bg-[#f7f3e9] py-[clamp(52px,9vw,110px)]">
+        <section id="route-pricing" className="scroll-mt-24 bg-[#f7f3e9] py-[clamp(52px,9vw,110px)]">
           <div className="hl-shell">
             <span className="hl-kicker">ตารางราคาที่เผยแพร่</span>
             <h2 className="mb-8 mt-5 font-serif-th text-[clamp(2.1rem,4vw,3.6rem)] font-bold text-[#071d13]">ราคาเส้นทาง {route.name}</h2>
@@ -212,6 +222,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       </section>
       <LineCta title={`ขอราคาทริป ${route.name}`} description="ส่งวันเดินทาง จำนวนคน สัมภาระ จุดรับ ระยะเวลา และประเภทรถ เพื่อให้ทีมตรวจข้อเสนอจริง" />
       {route.slug === "vientiane-city" && <section className="city-section bg-[#f7f3e9]"><div className="hl-shell"><h2 className="city-heading">รู้จักสถานที่ก่อนแวะ</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{Object.values(LANDMARKS).map(p => <Link key={p.slug} href={`/articles/${p.slug}/`} className="flex items-center gap-4 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white p-3"><Image src={p.photos[0].src} alt={p.photos[0].alt} width={160} height={120} className="h-28 w-28 shrink-0 rounded-xl object-cover" /><div><h3 className="font-semibold text-[#0a2d20]">{p.name}</h3><p className="mt-2 text-sm leading-6 text-[#59645d]">ประวัติ ภาพ แผนที่ และข้อมูลเข้าชม</p><span className="mt-2 block text-sm font-semibold text-[#86611a]">อ่านก่อนแวะ →</span></div></Link>)}</div></div></section>}
+      {isVangViengJourney && <VientianeVangViengSources />}
       <CityServiceLinks />
     </main>
   );
