@@ -137,12 +137,12 @@
     },
     {
       "source": "/vangvieng",
-      "destination": "https://www.huglao.com/routes/vientiane-vang-vieng/",
+      "destination": "https://www.huglao.com/vang-vieng/",
       "permanent": true
     },
     {
       "source": "/vangvieng/",
-      "destination": "https://www.huglao.com/routes/vientiane-vang-vieng/",
+      "destination": "https://www.huglao.com/vang-vieng/",
       "permanent": true
     },
     {

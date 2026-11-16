@@ -61,7 +61,7 @@ export default function SiteHeader() {
             >
               ดูราคา
             </Link>
-            <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full bg-[#d8af4a] px-5 py-2.5 text-sm font-bold text-[#0b271b] shadow-[0_10px_26px_rgba(216,175,74,.25)] transition hover:-translate-y-0.5 hover:bg-[#efd276]">ขอราคาผ่าน LINE</a>
+            <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full bg-[#d8af4a] px-5 py-2.5 text-sm font-bold text-[#0b271b] shadow-[0_10px_26px_rgba(216,175,74,.25)] transition hover:-translate-y-0.5 hover:bg-[#efd276]">ขอราคาผ่าน LINE OA</a>
           </div>
 
           <button

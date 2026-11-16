@@ -1,3 +1,5 @@
+import BookingActions from "@/components/BookingActions";
+import { TRANSFERS } from "@/data/transfers";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,9 +30,9 @@ export default function PickupGuideArticle({ guide }: { guide: PickupGuide }) {
   const images = getPickupPhotos(guide);
   const mapQuery = guide.coordinates.join(",");
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-  const rail = guide.kind === "rail";
+  const transfer = TRANSFERS.find(t => t.guide === guide.slug);
   const steps = [
-    { title: "ส่งรายละเอียดก่อนเดินทาง", text: `${guide.kind === "airport" ? "หมายเลขเที่ยวบิน สายการบิน และเวลาถึง" : rail ? "ชื่อสถานี หมายเลขขบวน และเวลาถึง" : "เวลาประมาณถึงด่านฝั่งลาวและวิธีเดินทางข้ามสะพาน"} พร้อมจำนวนคน จำนวนและขนาดกระเป๋า จุดส่ง และจุดแวะที่ต้องการ` },
+    { title: "เริ่มขอราคา", text: "แจ้งเพียงวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร ทีมจะสอบถามข้อมูลนัดรับที่จำเป็นในขั้นตอนถัดไป" },
     { title: "ยืนยันจุดนัดพบกับทีม", text: "ทีมจะยืนยันตำแหน่งขึ้นรถและช่องทางติดต่อคนขับก่อนเดินทาง หมุดในบทความใช้ค้นหาสถานที่ ไม่ใช่จุดจอดรับรถที่ยืนยันแล้ว" },
     { title: "ติดต่อเมื่อพร้อมขึ้นรถ", text: "รวบรวมผู้เดินทางและสัมภาระให้ครบ หากเดินทางล่าช้าหรือเปลี่ยนขบวน/เที่ยวบิน ให้แจ้งทีมทันทีเพื่อประสานเวลารับใหม่" },
   ];
@@ -39,6 +41,7 @@ export default function PickupGuideArticle({ guide }: { guide: PickupGuide }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <PageHero eyebrow={`จุดรับและการเดินทาง · ${CITY_NAMES[guide.city]}`} title={guide.name} description={guide.description} breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "บทความ", href: "/articles/" }, { label: guide.name }]} />
     <article className="bg-[#f7f3e9] py-7 sm:py-12"><div className="hl-shell max-w-[1000px]">
+      {transfer && <aside className="mb-6 rounded-2xl border border-[#ddd4c1] bg-white p-5"><p className="leading-8">ต้องการเดินทางต่อ? <Link href={transfer.path} className="font-semibold text-[#86611a] underline">{transfer.title}</Link> ดูราคาและขอบเขตบริการก่อนจอง</p><BookingActions priceHref={`${transfer.path}#pricing`} /></aside>}
       <p className="mb-4 text-sm text-[#59645d]">ชื่อสำหรับค้นหา: {guide.english}</p>
       <figure><Image src={images[0].src} alt={images[0].alt} width={1280} height={800} priority sizes="(max-width: 1000px) 94vw, 960px" className="max-h-[480px] w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-xs leading-6 text-[#59645d]">{images[0].caption} · <a href={images[0].source} className="underline">ต้นฉบับและเครดิต</a></figcaption></figure>
       <nav aria-label="หัวข้อในบทความ" className="my-6 flex flex-wrap gap-2">{[["location", "แผนที่"], ["history", "ประวัติ"], ["pickup", "วิธีนัดรับ"], ["conditions", "ข้อควรรู้"]].map(([id, label]) => <a key={id} href={`#${id}`} className="rounded-full border border-[#ddd4c1] bg-white px-4 py-3 text-sm font-semibold text-[#0a2d20]">{label}</a>)}</nav>
@@ -50,7 +53,7 @@ export default function PickupGuideArticle({ guide }: { guide: PickupGuide }) {
           <details className="mt-4 rounded-xl border border-[#ddd4c1] bg-white p-4"><summary className="cursor-pointer font-semibold">ที่มา ผู้ถ่าย และใบอนุญาตภาพ</summary><ul className="mt-3 space-y-3 text-xs leading-6 text-[#59645d]">{images.map(p => <li key={p.src}><a href={p.source} target="_blank" rel="noopener noreferrer" className="underline">{p.alt}</a> — {p.author} · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{p.license}</a>{p.date && ` · วันที่ต้นฉบับ: ${p.date}`} · ย่อขนาดและแปลง WebP</li>)}</ul></details>
         </section>
         <section id="conditions" className="scroll-mt-28 rounded-2xl border border-[#ddd4c1] bg-white p-5 sm:p-7"><h2 className="font-serif-th text-2xl font-bold">ข้อกำหนดสถานที่และการเตรียมตัว</h2><ul className="mt-3 list-disc space-y-2 pl-5 leading-8"><li>{guide.kind === "border" ? "ตรวจเอกสารเข้าเมืองและสิทธิ์ใช้ด่านตามสัญชาติของผู้เดินทางจากหน่วยงานทางการก่อนเดินทาง การจองรถไม่ใช่การยืนยันสิทธิ์เข้าเมือง" : guide.kind === "airport" ? "ตรวจเวลาเช็กอิน เอกสาร น้ำหนักสัมภาระ และข้อจำกัดสิ่งของกับสายการบินที่จองโดยตรง แต่ละสายการบินอาจใช้ข้อกำหนดต่างกัน" : "ตรวจชื่อในตั๋ว เอกสารที่ใช้เดินทาง ข้อจำกัดสัมภาระ และเวลาที่ต้องถึงสถานีตามผู้ให้บริการรถไฟ ไม่ใช้เวลาออกขบวนเป็นเวลานัดถึงสถานี"}</li><li>ปฏิบัติตามการตรวจความปลอดภัย ป้ายห้ามถ่ายภาพ และคำแนะนำเจ้าหน้าที่ ใช้พื้นที่รอและจุดขึ้นรถที่อนุญาต</li><li>แจ้งล่วงหน้าหากมีผู้สูงอายุ เด็ก ผู้ใช้รถเข็น หรือสัมภาระชิ้นใหญ่ เพื่อประสานความช่วยเหลือและตรวจรถที่เหมาะสม</li><li>เวลาเปิดพื้นที่ ขั้นตอน และตำแหน่งจอดรถอาจเปลี่ยนได้ ยืนยันอีกครั้งก่อนวันเดินทาง</li></ul></section>
-        <section className="rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold">รถรับส่งและเที่ยวต่อกับ HUGLAO</h2><p className="mt-3 leading-8 text-[#d5ddd7]">เลือกบริการรับส่งหรือเที่ยวส่วนตัวตามเวลาที่มี แจ้งจุดรับ จุดส่ง ผู้เดินทางและสัมภาระ เพื่อยืนยันรถ เส้นทาง ราคา และรายละเอียดก่อนจอง</p><p className="mt-3 text-sm leading-7 text-[#d5ddd7]">เงื่อนไขรถ HUGLAO แยกจากข้อกำหนดสนามบิน ด่าน และรถไฟ ดูรายการที่รวม เวลา ค่าล่วงเวลา และมัดจำในหน้าบริการของเมืองก่อนยืนยัน</p><div className="mt-5 flex flex-wrap gap-3"><Link href={`/${guide.city}/#pricing`} className="hl-button-primary">ดูราคาเริ่มรับใน{CITY_NAMES[guide.city]}</Link><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-secondary">คุยแผนผ่าน LINE</a><a href={SITE.phoneHref} className="inline-flex min-h-12 items-center px-2 underline">โทร {SITE.phoneDisplay}</a></div></section>
+        <section className="rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold">รถรับส่งและเที่ยวต่อกับ HUGLAO</h2><p className="mt-3 leading-8 text-[#d5ddd7]">เริ่มขอราคาด้วยวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร ทีมจะตรวจรถและประสานรายละเอียดนัดรับในขั้นตอนถัดไป</p><p className="mt-3 text-sm leading-7 text-[#d5ddd7]">เงื่อนไขรถ HUGLAO แยกจากข้อกำหนดสนามบิน ด่าน และรถไฟ ดูรายการที่รวม เวลา ค่าล่วงเวลา และมัดจำในหน้าบริการของเมืองก่อนยืนยัน</p><BookingActions dark priceHref={transfer ? `${transfer.path}#pricing` : `/${guide.city}/#pricing`} /></section>
         <section><h2 className="font-serif-th text-2xl font-bold">ข้อมูลอ้างอิง</h2><ul className="mt-3 space-y-2 text-sm leading-7">{guide.sources.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[#86611a] underline">{s.title} ↗</a></li>)}</ul><p className="mt-3 text-xs leading-6 text-[#59645d]">ข้อมูลเพื่อเตรียมเดินทาง ไม่ใช่ประกาศของผู้ดูแลสถานที่ ตรวจตารางเดินทางและข้อกำหนดล่าสุดกับหน่วยงานที่เกี่ยวข้อง</p></section>
         <section><h2 className="font-serif-th text-2xl font-bold">จุดรับใน{CITY_NAMES[guide.city]}</h2><PickupGuideCards city={guide.city} /></section>
       </div>

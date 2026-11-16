@@ -1,3 +1,4 @@
+import { LINE_BOOKING_URL } from "@/data/booking";
 export const SITE = {
   name: "HUGLAO",
   legalName: "บริษัท ฮักลาว กรุ๊ป จำกัด",
@@ -5,7 +6,7 @@ export const SITE = {
   registrationNumber: "0305569009806",
   website: "https://www.huglao.com",
   slogan: "Connecting Thailand & Laos",
-  lineUrl: "https://lin.ee/sUDSXs5",
+  lineUrl: LINE_BOOKING_URL,
   phoneDisplay: "095-983-2525",
   phoneHref: "tel:0959832525",
   email: "huglaogroup@gmail.com",

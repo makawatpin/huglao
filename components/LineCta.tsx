@@ -7,7 +7,7 @@ type LineCtaProps = {
 
 export default function LineCta({
   title = "มีแผนเดินทางแล้วหรือยัง?",
-  description = "ส่งวันเดินทาง จำนวนคน สัมภาระ และปลายทาง ทีม HUGLAO จะช่วยตรวจรถและจัดทำข้อเสนอให้",
+  description = "แจ้งเพียงวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร ทีม HUGLAO จะช่วยตรวจรถและราคาให้",
 }: LineCtaProps) {
   return (
     <section className="hl-grid-pattern bg-[#0a2d20] px-5 py-[clamp(52px,9vw,110px)] text-white">
@@ -20,7 +20,7 @@ export default function LineCta({
             <span>เลือกเมืองเริ่มเดินทาง</span><span>•</span><span>ตรวจรถก่อนยืนยัน</span><span>•</span><span>เลือกแผนเอง</span>
           </div>
         </div>
-        <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary min-h-14 px-8 lg:min-w-[220px]">ส่งรายละเอียดผ่าน LINE</a>
+        <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary min-h-14 px-8 lg:min-w-[220px]">ขอราคาผ่าน LINE OA</a>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import BookingActions from "@/components/BookingActions";
 import { formatRouteLabel } from "@/lib/route-label";
 import ServiceTermsList from "@/components/ServiceTermsList";
 import { Fragment } from "react";
@@ -30,6 +31,7 @@ export default function CityPriceTables({ city, vanOnly = false, localOnly = fal
         })}
       </table></div>
     </section>)} />
+    <BookingActions />
     <section data-common-price-terms className="mt-8" aria-labelledby="common-price-terms-title">
       <h3 id="common-price-terms-title" className="font-serif-th text-xl font-bold text-[#0a2d20]">สิ่งที่รวมและเงื่อนไขบริการ</h3>
       <div className="mt-5"><ServiceTermsList items={[

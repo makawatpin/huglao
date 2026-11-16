@@ -1,6 +1,6 @@
+import BookingActions from "@/components/BookingActions";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE } from "@/data/site";
 
 export function VientianeVangViengHero() {
   return <section className="bg-[#071d13] pb-10 text-white sm:pb-16"><div className="hl-shell">
@@ -10,7 +10,7 @@ export function VientianeVangViengHero() {
         { image: "/images/vang-vieng-scenery/rice-fields-limestone-mountains.webp", alt: "ทุ่งนาสีเขียวและแนวภูเขาหินปูนวังเวียง", tag: "จุดหมายของคุณ · VANG VIENG", name: "วังเวียง", detail: "ชมภูเขา เที่ยวถ้ำ แวะคาเฟ่ เลือกจุดแวะตามเวลาและขอบเขตบริการ" },
       ].map((city, i) => <figure key={city.name} className="overflow-hidden rounded-2xl border border-white/15 bg-white/5"><Image src={city.image} alt={city.alt} width={1280} height={960} preload={i === 1} sizes="(max-width: 768px) 92vw, 55vw" className="aspect-[16/9] w-full object-cover" /><figcaption className="p-4 sm:p-5"><p className="text-xs font-semibold tracking-wider text-[#efd276]">{city.tag}</p><p className="mt-2 font-serif-th text-2xl font-bold">{city.name}</p><p className="mt-2 text-sm leading-7 text-[#d5ddd7]">{city.detail}</p></figcaption></figure>)}
     </div>
-    <div className="mt-6 flex flex-wrap gap-3"><a href="#route-pricing" className="hl-button-primary">ดูราคาเวียงจันทน์–วังเวียง</a><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-secondary">ส่งแผนเที่ยวทาง LINE</a></div>
+    <BookingActions dark priceHref="#route-pricing" />
     <p className="mt-4 text-sm leading-7 text-[#d5ddd7]">รถส่วนตัวพร้อมคนขับ · เริ่มรับฝั่งเวียงจันทน์ · ตรวจรถ จุดแวะ และราคาก่อนยืนยันการจอง</p>
   </div></section>;
 }

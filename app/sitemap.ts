@@ -1,3 +1,4 @@
+import { TRANSFERS } from "@/data/transfers";
 import { PICKUP_GUIDES } from "@/data/pickup-guides";
 import type { MetadataRoute } from "next";
 import { getAllArticles } from "@/lib/contentful";
@@ -44,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = (path: string) => `${SITE.website}${path || ""}/`;
 
   return [
+    ...TRANSFERS.map(t => ({ url: `${SITE.website}${t.path}` })),
     ...PICKUP_GUIDES.map(p => ({ url: url(`/articles/${p.slug}`) })),
     ...STATIC_PATHS.map((path) => ({
       url: url(path),
