@@ -1,3 +1,5 @@
+import { JourneyReading } from "@/components/RouteReading";
+import { journeys } from "@/data/route-reading";
 import BookingActions from "@/components/BookingActions";
 import { VientianeVangViengHero, VientianeVangViengGuide, VientianeVangViengSources } from "@/components/VientianeVangViengJourney";
 import { LANDMARKS } from "@/data/vientiane-landmarks";
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const route = getRoute(slug);
   if (!route) return {};
   const title = route.slug === "vientiane-vang-vieng" ? "เหมารถเวียงจันทน์–วังเวียง พร้อมคนขับ รับ–ส่งและเหมาเที่ยว" : `รถพร้อมคนขับ ${route.name}`;
-  const description = route.slug === "vientiane-vang-vieng" ? "รถส่วนตัวพร้อมคนขับ เวียงจันทน์–วังเวียง รับด่าน สนามบิน สถานีรถไฟ หรือโรงแรม เลือกรับ–ส่งเที่ยวเดียวหรือเหมาเที่ยว ดูภาพสองเมือง ตารางราคา และเงื่อนไขก่อนจอง" : `${route.summary} เลือกประเภทรถและขอราคาจาก HUGLAO`;
+  const description = route.slug === "vientiane-vang-vieng" ? "รถส่วนตัวพร้อมคนขับ เวียงจันทน์–วังเวียง รับด่าน สนามบิน สถานีรถไฟ หรือโรงแรม เลือกรับ–ส่งเที่ยวเดียวหรือเหมาเที่ยว ดูภาพสองเมือง ตารางราคา และเงื่อนไขก่อนจอง" : `${journeys[slug]?.summary ?? route.summary} เลือกประเภทรถและขอราคาจาก HUGLAO`;
   return {
     title,
     description,
@@ -81,11 +83,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         showServiceFacts={!isVangViengJourney}
         eyebrow={isVangViengJourney ? "รถส่วนตัวพร้อมคนขับ · เริ่มรับในเวียงจันทน์" : "Route from Vientiane"}
         title={isVangViengJourney ? "รถพร้อมคนขับ เวียงจันทน์–วังเวียง" : route.name}
-        description={isVangViengJourney ? route.summary : `${route.summary} ตัวอย่างแผนและระยะเวลาเป็นทางเลือก ไม่ใช่โปรแกรมทัวร์บังคับ`}
+        description={isVangViengJourney ? route.summary : `${journeys[route.slug]?.summary ?? route.summary} ตัวอย่างแผนและระยะเวลาเป็นทางเลือก ไม่ใช่โปรแกรมทัวร์บังคับ`}
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "เที่ยวลาวกับเรา", href: "/travel-with-us#routes" }, { label: route.name }]}
       />
 
-      {isVangViengJourney && <section className="bg-[#071d13]"><div className="hl-shell"><BookingActions dark priceHref="#route-pricing" /></div></section>}
+      {(isVangViengJourney || journeys[route.slug]) && <section className="bg-[#071d13]"><div className="hl-shell"><BookingActions dark priceHref="#route-pricing" /></div></section>}
       {isVangViengJourney ? <VientianeVangViengHero /> : <section className="bg-[#071d13] pb-[clamp(56px,8vw,92px)]">
         <div className="hl-shell">
           <figure className="hl-mobile-media-card hl-detail-media-card overflow-hidden rounded-[30px] border border-white/10 bg-[#0a2d20] shadow-[0_28px_80px_rgba(0,0,0,.24)]">
@@ -100,7 +102,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>}
 
-      {isVangViengJourney ? <VientianeVangViengGuide /> : <section className="bg-white py-[clamp(52px,9vw,110px)]">
+      {isVangViengJourney ? <VientianeVangViengGuide /> : journeys[route.slug] ? <JourneyReading slug={route.slug} /> : <section className="bg-white py-[clamp(52px,9vw,110px)]">
         <div className="hl-shell grid gap-7 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-10">
           <div>
             <span className="hl-kicker">ออกแบบทริปในแบบของคุณ</span>

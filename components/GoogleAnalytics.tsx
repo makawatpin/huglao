@@ -18,7 +18,7 @@ export default function GoogleAnalytics() {
 
       if (href.startsWith("tel:")) {
         trackEvent("phone_click", { link_url: href, link_location: location });
-      } else if (href.includes("lin.ee")) {
+      } else if (["lin.ee", "line.me"].includes(link.hostname)) {
         trackEvent("line_click", { link_url: href, link_location: location });
       }
     }

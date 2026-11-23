@@ -1,2 +1,2 @@
 import VehicleTypeCards from "@/components/VehicleTypeCards";
-export default function VientianeVehicleCards() { return <VehicleTypeCards title="เลือกประเภทรถเที่ยวเวียงจันทร์" />; }
+export default function VientianeVehicleCards() { return <VehicleTypeCards title="เลือกประเภทรถเที่ยวเวียงจันทน์" />; }

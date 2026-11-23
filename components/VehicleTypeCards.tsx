@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { getMedia } from "@/data/media";
 import { VEHICLE_GROUPS, getVehicleHref } from "@/data/site";
-import { formatPrice, getPriceVehicle, getStartingPrice } from "@/data/pricing";
+import { CURRENT_PRICE_ROWS, formatPrice, getPriceVehicle, getStartingPrice } from "@/data/pricing";
+const transferRows = CURRENT_PRICE_ROWS.filter(row => row.category === "transfer");
 const VEHICLES = [...VEHICLE_GROUPS].sort((a, b) => Number(b.slug === "van") - Number(a.slug === "van"));
 export default function VehicleTypeCards({ title = "เลือกประเภทรถเที่ยวลาว" }: { title?: string }) {
   return <section id="vehicle-types" className="city-section scroll-mt-24 bg-[#f7f3e9]"><div className="hl-shell"><h2 className="city-heading">{title}</h2><p className="mt-4 leading-8">แตะการ์ดเพื่อดูรายละเอียดรถที่เหมาะกับกลุ่มของคุณ</p>
@@ -11,7 +12,7 @@ export default function VehicleTypeCards({ title = "เลือกประเ�
             const media = getMedia(vehicle.mediaIds[0]);
             const name = vehicle.shortName.replace("เที่ยวลาว", "").trim();
             const priceVehicle = getPriceVehicle(vehicle.slug);
-            const price = priceVehicle ? `ราคาเริ่ม ${formatPrice(getStartingPrice(priceVehicle.key))}` : "ขอราคาตามทริป";
+            const price = priceVehicle ? `รับ–ส่งเที่ยวเดียว เริ่ม ${formatPrice(getStartingPrice(priceVehicle.key, transferRows))}/คัน` : "ขอราคาตามทริป";
             return (
               <Link key={vehicle.slug} href={getVehicleHref(vehicle.slug)} aria-label={`ดูรายละเอียด${name}`} className="group flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white p-2.5 transition hover:border-[#d8af4a] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#86611a] sm:gap-5 sm:p-3">
                 <div className="relative aspect-[4/3] w-[38%] shrink-0 overflow-hidden rounded-xl sm:w-44">

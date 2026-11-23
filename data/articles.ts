@@ -1,3 +1,5 @@
+import { readings } from "./route-reading";
+import { getMedia } from "./media";
 import { NEW_PLACE_ARTICLES } from "./new-place-articles";
 import { LANDMARKS } from "./vientiane-landmarks";
 import { PICKUP_GUIDES, getPickupPhotos, CITY_NAMES } from "./pickup-guides";
@@ -28,6 +30,7 @@ export function getArticleCategory(article: ArticlePreview): ArticleCategory {
 }
 
 export const LOCAL_ARTICLES: ArticlePreview[] = [
+  ...Object.entries(readings).map(([slug, guide]): ArticlePreview => ({ slug, title: guide.title, excerpt: guide.intro, cover: getMedia(guide.media).src, coverAlt: getMedia(guide.media).alt, category: "ที่เที่ยว", author: "HUGLAO", publishDate: "23 พฤศจิกายน 2569", tags: ["เที่ยวลาว"] })),
   { title: "บลูลากูน 3 วังเวียง และจุดชมวิว Pha Boun", slug: "blue-lagoon-3-vang-vieng", category: "ที่เที่ยว", cover: "/images/blue-lagoon-3-vang-vieng/lagoon-and-mountains.webp", coverAlt: "สระบลูลากูน 3 กับแนวภูเขาและพื้นที่พักริมสระ", author: "HUGLAO", publishDate: "12 พฤศจิกายน 2569", tags: ["วังเวียง", "บลูลากูน 3", "จุดชมวิว"], excerpt: "แวะเล่นน้ำ พักริมสระ และเดินขึ้นจุดชมวิว พร้อมแผนที่และข้อควรรู้ก่อนจัดแผนเที่ยว" },
   ...Object.entries(NEW_PLACE_ARTICLES).map(([slug,p]): ArticlePreview => ({title:p.title,slug,cover:p.photos[0].src,coverAlt:p.photos[0].alt,author:"HUGLAO",publishDate:"8 พฤศจิกายน 2569",tags:["เวียงจันทน์"],category:p.category,excerpt:p.description})),
   { title: "ลาวอาร์ตมิวเซียม เวียงจันทน์ ค่าเข้า เช่าชุด และแผนเที่ยว", slug: "lao-art-museum-vientiane", category: "ที่เที่ยว", cover: "/images/lao-art-museum/golden-hall.webp", coverAlt: "โถงเสาแกะสลักและเพดานลวดลายสีทองของลาวอาร์ตมิวเซียม", author: "HUGLAO", publishDate: "7 พฤศจิกายน 2569", tags: ["เวียงจันทน์", "ลาวอาร์ตมิวเซียม"], excerpt: "เที่ยว Lao Art Museum พร้อมค่าเข้า แผนที่ การแต่งชุดลาว และราคาเหมารถเต็มวันรวมลาวอาร์ต" },

@@ -1,4 +1,4 @@
-import { SITE } from "@/data/site";
+import { LINE_PLANNING_URL } from "@/data/booking";
 
 const STEPS = [
   { title: "บอกแผนที่อยากไป", text: "ส่งเมือง วันเดินทาง จำนวนคน และสไตล์ที่ชอบ ยังไม่มีแผนชัดเจนก็คุยกันได้", icon: "chat" },
@@ -19,7 +19,7 @@ export default function HomePlanningSteps() {
         <p className="hl-kicker">จากไอเดีย สู่วันเดินทาง</p>
         <h2 id="planning-steps-title" className="mt-4 font-serif-th text-[1.75rem] font-bold leading-snug text-[#0a2d20] sm:text-4xl">ช่วยวางแผน<br />ดูแลรายละเอียด</h2>
         <p className="mt-4 max-w-lg text-sm leading-[1.7] text-[#59645d] sm:text-base">เริ่มจากเมืองที่อยากไปหรือวันหยุดที่มี เราช่วยเรียบเรียงแผนและบริการ พร้อมสรุปค่าใช้จ่ายให้ดูก่อนยืนยัน</p>
-        <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary mt-5">เริ่มคุยแผนเที่ยว</a>
+        <a href={LINE_PLANNING_URL} target="_blank" rel="noopener noreferrer" className="hl-button-primary mt-5">ให้ช่วยวางแผนเที่ยว</a>
       </div>
       <ol className="grid gap-3">
         {STEPS.map((step, index) => <li key={step.icon} className="relative overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white p-4 sm:p-5">

@@ -1,9 +1,10 @@
+import { BOOKING_PROMPT, LINE_BOOKING_URL } from "@/data/booking";
 import Link from "next/link";
 import { formatRouteLabel } from "@/lib/route-label";
 import { CITY_PRICES, CITY_SERVICES, LOCAL_VAN_TERMS, priceLabel, type CitySlug } from "@/data/city-services";
 import { CURRENT_PRICE_ROWS, formatPrice, getPriceRow } from "@/data/pricing";
 
-type Props = { city?: CitySlug; vanOnly?: boolean; light?: boolean; title: string; allPricesHref?: string };
+type Props = { showBooking?: boolean; city?: CitySlug; vanOnly?: boolean; light?: boolean; title: string; allPricesHref?: string };
 type Highlight = { id: string; city: CitySlug; label: string; duration: string; suv: string | null; van: string };
 const CITY_DAY_TEXT = { label: "เหมาเที่ยวในเมือง", duration: LOCAL_VAN_TERMS.fullDay };
 
@@ -16,7 +17,7 @@ function vientianeRow(id: string): Highlight {
   return { id, city: "vientiane", label: row.routeName, duration: row.duration, ...(id === "vientiane-city-1d" ? CITY_DAY_TEXT : {}), suv: formatPrice(row.prices.sedanSuv), van: formatPrice(row.prices.standardVan) };
 }
 
-export default function PriceHighlights({ city, vanOnly = false, title, allPricesHref = "#pricing" }: Props) {
+export default function PriceHighlights({ showBooking = false, city, vanOnly = false, title, allPricesHref = "#pricing" }: Props) {
   let rows: Highlight[];
   if (city === "vang-vieng") rows = ["vv-station", "vv-half", "vv-day"].map(id => localRow(city, id));
   else if (city === "luang-prabang") rows = ["lp-airport", "lp-station", "lp-kuang-si"].map(id => localRow(city, id));
@@ -37,6 +38,10 @@ export default function PriceHighlights({ city, vanOnly = false, title, allPrice
         <td className="whitespace-nowrap py-3 pl-1.5 text-right align-top font-bold tabular-nums text-[#efd276]">{r.van.replace(" บาท", "")}</td>
       </tr>;
     })}</tbody></table></div>
-    <Link href={allPricesHref} className={`mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline text-[#efd276]`}>ดูราคาและเงื่อนไขทั้งหมด →</Link>
+    {showBooking && <p className="mt-4 text-sm text-[#d5ddd7]">ขอราคาโดยแจ้ง{BOOKING_PROMPT}</p>}
+    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+      {showBooking && <a href={LINE_BOOKING_URL} data-analytics-location="home_price_table" target="_blank" rel="noopener noreferrer" className="hl-button-primary">ขอราคาผ่าน LINE OA</a>}
+      <Link href={allPricesHref} className={`mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline text-[#efd276]`}>ดูราคาและเงื่อนไขทั้งหมด →</Link>
+    </div>
   </div>;
 }

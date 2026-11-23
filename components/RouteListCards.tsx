@@ -1,3 +1,4 @@
+import { journeys } from "@/data/route-reading";
 import Image from "next/image";
 import Link from "next/link";
 import { getMedia } from "@/data/media";
@@ -10,7 +11,7 @@ const CITY_TRIPS = [
 ];
 const TRIPS = [
   ...CITY_TRIPS,
-  ...ROUTE_GROUPS.map(route => ({ href: `/routes/${route.slug}/`, name: route.name.replaceAll("–", " → "), origin: "เวียงจันทน์", summary: route.summary, media: getMedia(route.mediaId) })),
+  ...ROUTE_GROUPS.map(route => ({ href: `/routes/${route.slug}/`, name: route.name.replaceAll("–", " → "), origin: "เวียงจันทน์", summary: journeys[route.slug]?.summary ?? route.summary, media: getMedia(route.mediaId) })),
 ];
 
 export default function RouteListCards() {
@@ -23,7 +24,7 @@ export default function RouteListCards() {
           const media = route.media;
           return <Link key={route.href} href={route.href} className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/15 bg-white/[.055] p-2.5 transition hover:border-[#d8af4a] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efd276] sm:gap-4 sm:p-3">
             <div className="relative aspect-[16/10] w-[42%] shrink-0 overflow-hidden rounded-xl"><Image src={media.src} alt={media.alt} fill sizes="(max-width: 640px) 38vw, (max-width: 1023px) 35vw, 22vw" className="object-cover transition duration-300 group-hover:scale-105" /></div>
-            <div className="min-w-0 flex-1 py-1"><h3 className="text-base font-semibold leading-snug text-[#fffaf0] sm:text-lg">{route.name}</h3><p className="mt-1 text-xs font-semibold leading-5 text-[#efd276]">เริ่มรับใน{route.origin}</p><p className="mt-1 line-clamp-1 text-xs leading-6 text-[#c8d3cc] sm:text-sm">{route.summary}</p><span className="mt-1 inline-flex min-h-9 items-center text-xs font-semibold text-[#efd276] sm:text-sm">ดูรายละเอียด →</span></div>
+            <div className="min-w-0 flex-1 py-1"><h3 className="text-base font-semibold leading-snug text-[#fffaf0] sm:text-lg">{route.name}</h3><p className="mt-1 text-xs font-semibold leading-5 text-[#efd276]">เริ่มรับใน{route.origin}</p><p className="mt-1 line-clamp-2 text-xs leading-6 text-[#c8d3cc] sm:text-sm">{route.summary}</p><span className="mt-1 inline-flex min-h-9 items-center text-xs font-semibold text-[#efd276] sm:text-sm">ดูรายละเอียด →</span></div>
           </Link>;
         })}
       </div>
