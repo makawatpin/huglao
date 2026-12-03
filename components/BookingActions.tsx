@@ -1,3 +1,4 @@
+import { PhoneMenu } from "@/components/Contacts";
 import { BOOKING_PROMPT } from "@/data/booking";
 import { SITE } from "@/data/site";
 
@@ -7,7 +8,7 @@ export default function BookingActions({ priceHref = "#pricing", dark = false }:
     <div className="flex flex-wrap items-center gap-3">
       <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary">ขอราคาผ่าน LINE OA</a>{" "}
       <a href={priceHref} className={`inline-flex min-h-12 items-center justify-center rounded-full border px-5 font-semibold ${dark ? "border-white/30 text-white" : "border-[#ddd4c1] text-[#0a2d20]"}`}>ดูราคา</a>{" "}
-      <a href={SITE.phoneHref} className={`inline-flex min-h-12 items-center px-3 text-sm underline ${dark ? "text-[#d5ddd7]" : "text-[#59645d]"}`}>โทร {SITE.phoneDisplay}</a>
+      <PhoneMenu />
     </div>
   </div>;
 }

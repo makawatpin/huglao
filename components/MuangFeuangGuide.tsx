@@ -1,3 +1,4 @@
+import MuangFeuangGallery from "@/components/MuangFeuangGallery";
 import Image from "next/image";
 import Link from "next/link";
 import { destinations } from "@/data/route-reading";
@@ -31,6 +32,7 @@ export default function MuangFeuangGuide() {
     <section><h2 className="city-heading">กาแฟสองบรรยากาศ เลือกวิวทุ่งหรือมื้อริมน้ำ</h2>
       <h3 className="mt-5 text-xl font-bold">Café Pha Leuang · มื้อเช้ากับแนวภูเขา</h3><p className="mt-2 max-w-3xl leading-8">คาเฟ่ของ Pavilion Pha Leuang เป็นตัวเลือกสำหรับคนที่อยากหยุดกินมื้อเช้าแล้วใช้เวลากับวิวทุ่งและภูเขาหินปูน เหมาะกับเช้าวันออกจากเมืองเฟือง หากไม่ได้พักที่นี่ ให้สอบถามเวลาครัวและการรับลูกค้าภายนอกก่อนให้รถมาส่ง <a className="underline" href="https://phaleuang.com/home/activities">ดูข้อมูลจาก Pavilion Pha Leuang</a></p>
       <h3 className="mt-5 text-xl font-bold">บ้านลาวเมืองเฟือง · กาแฟและอาหารลาวริมน้ำลิก</h3><p className="mt-2 max-w-3xl leading-8">Tourism Laos กล่าวถึงร้านกาแฟของที่พักและอาหารลาวที่คนในพื้นที่จัดเตรียม จุดนี้เข้ากับแผนที่สมาชิกอยากทำกิจกรรมต่างกัน เพราะนัดกลับมากินมื้อเดียวกันได้ หากพาผู้สูงอายุไปด้วย ให้ถามเรื่องโต๊ะบนฝั่งและระยะเดินจากรถถึงโต๊ะก่อนเลือกที่นั่ง <a className="underline" href={destinations.fuang.href}>อ่านเรื่องบ้านลาวเมืองเฟืองจาก Tourism Laos</a></p></section>
+    <MuangFeuangGallery />
     <section><h2 className="city-heading">จัดวันอย่างไรเมื่อเริ่มจากเวียงจันทน์</h2>
       <p className="mt-4 max-w-3xl leading-8"><strong>ไปเช้าเย็นกลับ</strong> · ช่วงเช้ารับที่โรงแรมแล้วแวะวัด เลือกมื้อกลางวันที่บ้านลาวเมืองเฟือง ช่วงบ่ายใช้เวลากับริมน้ำ หรือสลับเป็นอ่างน้ำตงหากอยากถ่ายภาพภูเขาเป็นหลัก ตกลงเวลาออกจากจุดสุดท้ายก่อนเพิ่มรอบเรือ</p>
       <p className="my-4 max-w-3xl leading-8"><strong>สองวันหนึ่งคืน</strong> · วันแรกแวะอ่างน้ำตงก่อนเข้าแพที่น้ำลิก ใช้บ่ายสำหรับพายเรือหรือพักบนระเบียงแล้วกินมื้อเย็นที่พัก วันที่สองเก็บช่วงเช้าริมแพ เลือกแวะวัดหรือ Café Pha Leuang ก่อนกลับเวียงจันทน์ หากจะไปวังเวียงต่อ ให้เลือกตารางรถสำหรับเส้นทางต่อเมืองโดยเฉพาะ</p>

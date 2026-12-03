@@ -2,6 +2,7 @@ import Link from "next/link";
 import BreadcrumbStructuredData from "@/components/BreadcrumbStructuredData";
 
 type PageHeroProps = {
+  actions?: React.ReactNode;
   eyebrow: string;
   title: string;
   description: string;
@@ -9,7 +10,7 @@ type PageHeroProps = {
   showServiceFacts?: boolean;
 };
 
-export default function PageHero({ eyebrow, title, description, breadcrumbs, showServiceFacts = true }: PageHeroProps) {
+export default function PageHero({ actions, eyebrow, title, description, breadcrumbs, showServiceFacts = true }: PageHeroProps) {
   return (
     <section className="hl-grid-pattern relative overflow-hidden bg-[#071d13] px-5 pb-[clamp(48px,7vw,92px)] pt-[clamp(104px,12vw,152px)] text-white">
       {breadcrumbs && (
@@ -35,6 +36,7 @@ export default function PageHero({ eyebrow, title, description, breadcrumbs, sho
             <span className="hl-kicker !text-[#efd276]">{eyebrow}</span>
             <h1 className="mt-5 max-w-[900px] font-serif-th text-[clamp(2.1rem,5.5vw,5rem)] font-bold leading-[1.1] tracking-[-.025em]">{title}</h1>
             <p className="mt-6 max-w-[760px] text-[clamp(1rem,2vw,1.2rem)] leading-8 text-[#c8d3cc]">{description}</p>
+            {actions}
           </div>
           {showServiceFacts && <dl className="hidden rounded-[24px] border border-white/10 bg-white/[.055] p-6 text-sm backdrop-blur-sm lg:block">
             <div className="border-b border-white/10 pb-4"><dt className="text-[#91a198]">จุดเริ่มต้นบริการ</dt><dd className="mt-1 font-semibold text-white">เลือกเมืองตามแผนเดินทาง</dd></div>

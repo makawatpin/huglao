@@ -1,3 +1,4 @@
+import { Phones } from "@/components/Contacts";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTE_GROUPS, SERVICE_GROUPS, SITE, VEHICLE_GROUPS, getVehicleHref } from "@/data/site";
@@ -90,7 +91,7 @@ export default function SiteFooter() {
               <p className="mt-2 text-sm text-[#aeb8b0]">เลขนิติบุคคล {SITE.registrationNumber}</p>
               <ul className="mt-5 space-y-3 text-sm">
                 <li><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>LINE OA: HUGLAO</a></li>
-                <li><a href={SITE.phoneHref} className={footerLinkClass}>โทร {SITE.phoneDisplay}</a></li>
+                <li><Phones /></li>
                 <li><a href={`mailto:${SITE.email}`} className={`${footerLinkClass} break-all`}>{SITE.email}</a></li>
               </ul>
             </address>

@@ -1,3 +1,4 @@
+import { BorderRide } from "@/components/Contacts";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -199,7 +200,7 @@ export default function BorderPassVsPassportArticlePage() {
                   </div>
                 </li>
               ))}
-            </ol>
+            </ol><BorderRide />
           </section>
 
           <section className="mt-14">

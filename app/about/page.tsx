@@ -1,3 +1,4 @@
+import { Phones, contacts } from "@/components/Contacts";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,7 +58,7 @@ const ABOUT_FAQS = [
   },
   {
     question: "ติดต่อ HUGLAO ทางไหนได้บ้าง?",
-    answer: `ช่องทางหลักคือ LINE OA นอกจากนี้ติดต่อได้ทางโทรศัพท์ ${SITE.phoneDisplay} และอีเมล ${SITE.email}`,
+    answer: `ช่องทางหลักคือ LINE OA นอกจากนี้ติดต่อได้ทางโทรศัพท์ ${contacts.map(p=>p.name+" "+p.number).join(", ")} และอีเมล ${SITE.email}`,
   },
 ] as const;
 
@@ -199,10 +200,7 @@ export default function AboutPage() {
                 <strong className="mt-2 block text-lg text-[#0a2d20]">LINE OA — ส่งรายละเอียดและขอราคา</strong>
               </a>
               <div className="grid gap-3 sm:grid-cols-2">
-                <a href={SITE.phoneHref} className="rounded-[20px] border border-[#ddd4c1] bg-white p-5 transition hover:border-[#d8af4a]">
-                  <span className="text-sm text-[#687169]">โทรศัพท์</span>
-                  <strong className="mt-2 block text-lg text-[#0a2d20]">{SITE.phoneDisplay}</strong>
-                </a>
+                <div data-placement="about_contacts" className="rounded-2xl bg-white p-5">โทรศัพท์<Phones /></div>
                 <a href={`mailto:${SITE.email}`} className="min-w-0 rounded-[20px] border border-[#ddd4c1] bg-white p-5 transition hover:border-[#d8af4a]">
                   <span className="text-sm text-[#687169]">อีเมล</span>
                   <strong className="mt-2 block break-all text-base text-[#0a2d20]">{SITE.email}</strong>

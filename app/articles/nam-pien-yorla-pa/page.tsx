@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import LineCta from "@/components/LineCta";
 import PublishedPriceTable from "@/components/PublishedPriceTable";
-import { getMedia } from "@/data/media";
+
 import { PRICE_INCLUDES, getCurrentPriceRows } from "@/data/pricing";
 import { SITE } from "@/data/site";
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     type: "article",
-    images: ["/assets/commons-waterfall-forest.webp"],
+    images: ["/images/nam-pien/forest-river.webp"],
   },
 };
 
@@ -46,8 +46,60 @@ const ACTIVITY_GROUPS = [
   },
 ] as const;
 
+const photos = [
+  {
+    "src": "/images/nam-pien/stream.webp",
+    "alt": "ลำธารไหลผ่านแก่งหินใต้แนวป่า",
+    "width": 1100,
+    "height": 1188
+  },
+  {
+    "src": "/images/nam-pien/glass-room.webp",
+    "alt": "มุมนั่งพักหลังกระจกที่มองออกไปเห็นต้นไม้และลำธาร",
+    "width": 981,
+    "height": 652
+  },
+  {
+    "src": "/images/nam-pien/forest-pool.webp",
+    "alt": "สระน้ำกลางหมู่ต้นไม้เมื่อมองจากด้านบน",
+    "width": 800,
+    "height": 600
+  },
+  {
+    "src": "/images/nam-pien/forest-river.webp",
+    "alt": "ลำน้ำและน้ำตกที่คดผ่านผืนป่าน้ำเปี่ยนยอละปา",
+    "width": 978,
+    "height": 726
+  },
+  {
+    "src": "/images/nam-pien/poolside.webp",
+    "alt": "ศาลาเปิดโล่งและที่นั่งพักริมสระ",
+    "width": 978,
+    "height": 652
+  },
+  {
+    "src": "/images/nam-pien/waterfall.webp",
+    "alt": "สายน้ำตกจากหน้าผาลงสู่โขดหิน",
+    "width": 652,
+    "height": 978
+  },
+  {
+    "src": "/images/nam-pien/river-edge.webp",
+    "alt": "แนวขอบน้ำและกระแสน้ำที่ไหลผ่านลานหิน",
+    "width": 978,
+    "height": 652
+  }
+];
+
+function PhotoGroup({ title, indices }: { title: string; indices: number[] }) {
+  return <section className="mt-10"><h2 className="font-serif-th text-2xl font-bold text-[#071d13]">{title}</h2><div className="mt-5 grid items-start gap-5 sm:grid-cols-3">{indices.map(index => {
+    const photo = photos[index];
+    return <figure key={photo.src}><Image {...photo} sizes="(max-width: 640px) 92vw, 320px" className="w-full h-auto rounded-xl" /><figcaption className="mt-2 text-sm leading-6">{photo.alt}</figcaption></figure>;
+  })}</div></section>;
+}
+
 export default function NamPienYorlaPaArticlePage() {
-  const media = getMedia("namPienYorlaPa");
+  const media = photos[3];
   const prices = getCurrentPriceRows({ routeSlug: "vientiane-nam-pien-yorla-pa" });
   const publishedIso = "2026-08-08";
 
@@ -88,7 +140,7 @@ export default function NamPienYorlaPaArticlePage() {
             <div className="hl-mobile-media relative aspect-[16/9] max-h-[440px]">
               <Image src={media.src} alt={media.alt} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" priority />
             </div>
-            <figcaption className="hl-mobile-content px-5 py-4 text-xs leading-6 text-[#afbeb5]">{media.alt} — ภาพ CC0 จาก Wikimedia Commons ไม่ใช่ภาพถ่ายสถานที่จริง</figcaption>
+            <figcaption className="hl-mobile-content px-5 py-4 text-xs leading-6 text-[#afbeb5]">{media.alt}</figcaption>
           </figure>
         </div>
       </header>
@@ -108,6 +160,7 @@ export default function NamPienYorlaPaArticlePage() {
             </div>
           </section>
 
+          <PhotoGroup title="ตามสายน้ำ จากแก่งหินถึงน้ำตก" indices={[0, 5, 6]} />
           <section className="mt-14">
             <span className="hl-kicker">กิจกรรมที่เว็บไซต์ทางการแนะนำ</span>
             <div className="mt-7 grid gap-5 md:grid-cols-3">
@@ -121,6 +174,7 @@ export default function NamPienYorlaPaArticlePage() {
             </div>
           </section>
 
+          <PhotoGroup title="มุมพักใต้ร่มไม้และสระกลางป่า" indices={[1, 2, 4]} />
           <section className="mt-14 rounded-[28px] bg-[#0a2d20] p-[clamp(26px,5vw,46px)] text-white">
             <span className="hl-kicker !text-[#efd276]">ช่วงเวลาเดินทาง</span>
             <h2 className="mt-5 font-serif-th text-[clamp(2rem,4vw,3.1rem)] font-bold">ฤดูแล้งหรือฤดูเขียว เลือกบรรยากาศที่ชอบ</h2>

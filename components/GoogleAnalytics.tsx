@@ -14,12 +14,20 @@ export default function GoogleAnalytics() {
       if (!(link instanceof HTMLAnchorElement)) return;
 
       const href = link.href;
-      const location = link.dataset.analyticsLocation || "site";
+      const region = link.closest<HTMLElement>("[data-placement],footer,header,nav,section,aside");
+      const label = region?.querySelector("h1,h2,h3")?.textContent?.trim();
+      const location = link.dataset.analyticsLocation || region?.dataset.placement ||
+        region?.id || label || region?.tagName || "content";
+      const details = {
+        page_path: window.location.pathname,
+        link_location: location.slice(0,100),
+        button_label: link.innerText.trim().slice(0,80),
+      };
 
       if (href.startsWith("tel:")) {
-        trackEvent("phone_click", { link_url: href, link_location: location });
+        trackEvent("phone_click", { ...details, contact_person: link.dataset.contact || "other" });
       } else if (["lin.ee", "line.me"].includes(link.hostname)) {
-        trackEvent("line_click", { link_url: href, link_location: location });
+        trackEvent("line_click", details);
       }
     }
 
@@ -27,6 +35,7 @@ export default function GoogleAnalytics() {
     return () => document.removeEventListener("click", trackContactClick);
   }, []);
 
+  if (process.env.NODE_ENV === "development") return null;
   return (
     <>
       <Script
