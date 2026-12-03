@@ -1,3 +1,5 @@
+import { getPriceRow, formatPrice } from "@/data/pricing";
+import { CITY_PRICES as localRates } from "@/data/city-services";
 import BookingActions from "@/components/BookingActions";
 import { TRANSFERS } from "@/data/transfers";
 import { VangViengJourneyHero, VangViengJourneyPlaces, VangViengJourneySources } from "@/components/VangViengJourneyPhotos";
@@ -5,8 +7,8 @@ import { LANDMARKS } from "@/data/vientiane-landmarks";
 import { PickupGuideCards } from "./PickupGuideArticle";
 import VientianePickupPoints from "@/components/VientianePickupPoints";
 import CityPriceTables from "@/components/CityPriceTables";
-import ServicePriceOverview from "@/components/ServicePriceOverview";
-import VientianePriceSummary from "@/components/VientianePriceSummary";
+
+
 import VientianeVehicleCards from "@/components/VientianeVehicleCards";
 import VanAlbum from "@/components/VanAlbum";
 import VientianeVehicleOptions from "@/components/VientianeVehicleOptions";
@@ -42,11 +44,11 @@ export default function CityServicePage({ slug }: { slug: CitySlug }) {
   ];
   return <main className="city-service-page">
     {schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />)}
-    <section className="relative overflow-hidden bg-[#071d13] pb-16 pt-32 text-white sm:pt-36"><div className="hl-shell"><nav aria-label="เส้นทางหน้าเว็บ" className="mb-8 text-sm text-[#d5ddd7]"><Link href="/">หน้าแรก</Link> / <span aria-current="page">{city.name}</span></nav><div className="max-w-5xl"><div><p className="text-sm font-semibold text-[#efd276]">รถส่วนตัว · เลือกแผนเที่ยวเอง · เริ่มรับใน{city.name}</p><h1 className="mt-5 font-serif-th text-[clamp(2.3rem,5vw,4.7rem)] font-bold leading-tight">{city.heading}</h1><BookingActions dark /><p className="mt-6 text-lg leading-9 text-[#d5ddd7]">{city.intro}</p>{!local ? <VientianePriceSummary /> : <div className="mt-7"><ServicePriceOverview city={slug} vanOnly title={`สรุปราคารถตู้${city.name}`} /></div>}</div></div></div></section>
+    <section className="relative overflow-hidden bg-[#071d13] pb-16 pt-32 text-white sm:pt-36"><div className="hl-shell"><nav aria-label="เส้นทางหน้าเว็บ" className="mb-8 text-sm text-[#d5ddd7]"><Link href="/">หน้าแรก</Link> / <span aria-current="page">{city.name}</span></nav><div className="max-w-5xl"><div><p className="text-sm font-semibold text-[#efd276]">รถส่วนตัว · เลือกแผนเที่ยวเอง · เริ่มรับใน{city.name}</p><h1 className="mt-5 font-serif-th text-[clamp(2.3rem,5vw,4.7rem)] font-bold leading-tight">{city.heading}</h1><p className="mt-5 text-xl font-bold text-[#efd276]">รถตู้เที่ยวในเมืองเต็มวัน {formatPrice(slug==="vientiane" ? getPriceRow("vientiane-city-1d").prices.standardVan : localRates[slug].find(row=>row.id==="vv-day" || row.id==="lp-city")!.min)} ต่อคัน</p><p className="mt-2">{slug==="vientiane"?"เลือกเที่ยวประตูชัย พระธาตุหลวง และวัดสีเมือง หรือขอจัดทริปหลายวัน":slug==="vang-vieng"?"เลือกแวะบลูลากูน ถ้ำจัง และคาเฟ่ตามเวลาของกลุ่ม":"เที่ยวเมืองเก่า หรือเลือกทริปรวมตาดกวางสี 2,500 บาทต่อคัน"}</p><BookingActions dark /><p className="mt-6 text-lg leading-9 text-[#d5ddd7]">{city.intro}</p></div></div></div></section>
     {slug === "vang-vieng" && <section className="bg-[#071d13] pb-6"><div className="hl-shell"><VangViengJourneyHero /></div></section>}
     <section className="bg-[#f7f3e9] py-6"><div className="hl-shell"><h2 className="text-lg font-bold text-[#0a2d20]">บริการรับ–ส่งใน{city.name}</h2><ul className="mt-3 space-y-2">{TRANSFERS.filter(t => t.city === slug).map(t => <li key={t.path}><Link href={t.path} className="inline-flex min-h-11 items-center font-semibold text-[#86611a] underline">{t.title} →</Link></li>)}</ul></div></section>
     {!local && <VientianeVehicleCards />}
-    <section id="pricing" className="city-section scroll-mt-24 bg-white"><div className="hl-shell"><h2 className="city-heading mb-6">ราคาเริ่มรับใน{city.name}</h2><CityPriceTables city={slug} vanOnly={local} />{slug === "vientiane" && <Link href="/articles/lao-art-museum-vientiane/" className="mt-5 inline-block font-bold text-[#86611a] underline">อยากแวะลาวอาร์ต? ดูค่าเข้า ภาพ และราคาเต็มวันรวมพิพิธภัณฑ์ →</Link>}</div></section>
+    <section id="pricing" className="city-section scroll-mt-24 bg-white"><div className="hl-shell"><h2 className="city-heading mb-6">ราคาและเงื่อนไขบริการ</h2><CityPriceTables city={slug} vanOnly={local} />{slug === "vientiane" && <Link href="/articles/lao-art-museum-vientiane/" className="mt-5 inline-block font-bold text-[#86611a] underline">อยากแวะลาวอาร์ต? ดูค่าเข้า ภาพ และราคาเต็มวันรวมพิพิธภัณฑ์ →</Link>}</div></section>
     {!local ? <VientianeVehicleOptions /> : <section id="vehicles" className="city-section scroll-mt-24 bg-[#f7f3e9]"><div className="hl-shell"><h2 className="city-heading">อัลบั้มรถใน{city.name}</h2><p className="mt-4 leading-8">{LOCAL_VAN_TERMS.vehicle} {LOCAL_VAN_TERMS.luggage}</p><p className="mt-3 text-sm leading-7">เลื่อนดูรูปบนมือถือ แตะภาพเพื่อขยาย และปัดซ้าย–ขวาเพื่อดูรูปถัดไป</p><VanAlbum label={`อัลบั้มรถ${city.name}`} imageFit="contain" groups={[{ title: `รถตู้${city.name} · ภายนอกและภายใน`, items: city.photos.map(p => ({ ...p, caption: p.alt })) }]} /><p className="mt-5 text-sm leading-7">ภาพตัวอย่างรถในทีม ยืนยันรถคันจริงก่อนจอง</p></div></section>}
     {!local ? <VientianePickupPoints /> : <section className="city-section bg-white"><div className="hl-shell"><h2 className="city-heading">จุดรับบริการใน{city.name}</h2><PickupGuideCards city={slug} /><div className="mt-8 grid gap-4 md:grid-cols-2">{city.pickups.map(p => <p key={p} className="rounded-2xl border border-[#ddd4c1] bg-[#f7f3e9] p-6 leading-8">{p}</p>)}</div></div></section>}
     {slug === "vang-vieng" && <VangViengJourneyPlaces />}

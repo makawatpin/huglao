@@ -1,11 +1,12 @@
-import BookingActions from "@/components/BookingActions";
+import { SITE } from "@/data/site";
+import { PhoneMenu } from "./Contacts";
 import { formatRouteLabel } from "@/lib/route-label";
-import ServiceTermsList from "@/components/ServiceTermsList";
-import { Fragment } from "react";
+import { LOCAL_VAN_TERMS } from "@/data/city-services";
+
 import CityPriceTabs from "@/components/CityPriceTabs";
 
 import { CITY_SERVICES, CITY_PRICES, type CitySlug } from "@/data/city-services";
-import { CURRENT_PRICE_ROWS, PRICE_TERMS, formatPrice } from "@/data/pricing";
+import { CURRENT_PRICE_ROWS, PRICE_INCLUDES, THAI_SIDE_PICKUP_FEES, PRICE_TERMS, formatPrice } from "@/data/pricing";
 
 type Row = { id: string; category: "transfer" | "charter"; name: string; duration: string; van: string; suv: string | null; note?: string };
 type Props = { city?: CitySlug; vanOnly?: boolean; localOnly?: boolean; title?: string };
@@ -15,32 +16,59 @@ function rowsFor(city: CitySlug): Row[] {
   return CITY_PRICES[city].map(r => ({ id: r.id, category: r.category, name: r.name, duration: r.duration, van: `${r.min.toLocaleString("en-US")}${r.max ? `–${r.max.toLocaleString("en-US")}` : ""}`, suv: null, note: r.id === "vv-day" ? undefined : r.note }));
 }
 
-export default function CityPriceTables({ city, vanOnly = false, localOnly = false, title }: Props) {
-  const cities = Object.values(CITY_SERVICES).filter(c => (!city || c.slug === city) && (!localOnly || c.slug !== "vientiane"));
-  return <div data-city-price-tables>
-    {title && <h2 className="mb-5 font-serif-th text-2xl font-bold text-[#0a2d20]">{title}</h2>}
-    <p className="mb-4 text-xs text-[#687169]">บาท/คัน</p>
-    <CityPriceTabs cities={cities.map(c => ({ slug: c.slug, name: c.name }))} panels={cities.map(c => <section key={c.slug} id={`city-price-${c.slug}`} aria-labelledby={`city-price-title-${c.slug}`} className="scroll-mt-24 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white">
-      <header className="bg-[#0a2d20] px-4 py-4 text-white"><h3 id={`city-price-title-${c.slug}`} className="font-serif-th text-xl font-bold">เริ่มรับใน{c.name}</h3></header>
-      <div className="overflow-x-auto"><table data-city-table className="hl-data-table hl-price-table w-full text-left text-xs sm:text-sm"><caption className="sr-only">ราคาบริการเริ่มรับใน{c.name} บาทต่อคัน</caption><thead className="bg-[#f7f3e9] text-[#0a2d20]"><tr><th scope="col" colSpan={2} className="px-3 py-3 sm:px-4">เส้นทาง / ระยะเวลา</th>{!vanOnly && <th scope="col" className="px-2 py-3 whitespace-nowrap text-right">เก๋ง/SUV</th>}<th scope="col" className="px-3 py-3 text-right sm:px-4">รถตู้</th></tr></thead>
-        {(["transfer", "charter"] as const).map(category => {
-          const rows = rowsFor(c.slug).filter(r => r.category === category);
-          const groups = new Map<string, Row[]>();
-          rows.forEach(row => groups.set(row.name, [...(groups.get(row.name) ?? []), row]));
-          return rows.length > 0 && <Fragment key={category}><tbody><tr className="border-t border-[#ddd4c1] bg-[#eee5cf]"><th colSpan={vanOnly ? 3 : 4} scope="colgroup" className="px-3 py-3 text-[#645126] sm:px-4">{category === "transfer" ? "รับ–ส่งเที่ยวเดียว" : "เหมาเที่ยว"}</th></tr></tbody>{[...groups].map(([name, items], groupIndex) => <tbody key={name} className={`border-t border-[#e8e4db] ${groupIndex % 2 ? "bg-[#faf8f2]" : "bg-white"}`}>{[...items].sort((a,b) => (parseInt(a.duration) || 0) - (parseInt(b.duration) || 0)).map((r,index) => <tr key={r.id} data-city-price-row={r.id} className={index ? "border-t border-[#f0eadf]" : ""}>{index === 0 && <th scope="rowgroup" rowSpan={items.length} colSpan={category === "transfer" ? 2 : 1} className="px-3 py-3 align-top font-semibold leading-[1.6] text-[#0a2d20] sm:px-4">{formatRouteLabel(name)}{items.filter(item => item.note).map(item => <span key={item.id} className="mt-2 block text-[11px] font-normal leading-5 text-[#687169]">{item.note}</span>)}</th>}{category === "charter" && <th scope="row" className="whitespace-nowrap px-2 py-3 align-top text-[11px] font-normal leading-[1.6] text-[#59645d] sm:text-sm">{r.duration}</th>}{!vanOnly && <td className="whitespace-nowrap px-2 py-3 text-right align-top tabular-nums text-[#34483c]">{r.suv ?? <span aria-label="ไม่มีบริการ SUV">–</span>}</td>}<td className="whitespace-nowrap px-3 py-3 text-right align-top font-bold tabular-nums text-[#0a2d20] sm:px-4">{r.van}</td></tr>)}</tbody>)}</Fragment>;
+function Rates({ rows }: { rows: Row[] }) {
+  return <dl className="divide-y divide-[#e6e0d4]">
+    {rows.map(row => <div key={row.id} data-city-price-row={row.id} className="grid gap-2 py-4 sm:grid-cols-2">
+      <dt className="font-semibold">{formatRouteLabel(row.name)}
+        <span className="block font-normal text-[#52645b]">{row.duration}</span>
+        {row.note && <span className="block font-normal">{row.note}</span>}
+      </dt>
+      <dd className="flex flex-wrap gap-x-6 gap-y-2 sm:justify-end">
+        {row.suv && <span>เก๋ง/SUV <strong className="text-lg text-[#79540c]">{row.suv}</strong></span>}
+        <span>รถตู้ <strong className="text-lg text-[#79540c]">{row.van}</strong></span>
+      </dd>
+    </div>)}
+  </dl>;
+}
+
+const term = (title:string) => PRICE_TERMS.find(item => item.title === title)?.detail;
+
+export default function CityPriceTables({city,vanOnly=false,localOnly=false,title}:Props){
+  const cities = Object.values(CITY_SERVICES).filter(c => (!city || c.slug===city) && (!localOnly || c.slug!=="vientiane"));
+  return <div data-city-price-tables className="text-base leading-7 text-[#123629]">
+    {title && <h2 className="mb-4 text-2xl font-bold">{title}</h2>}
+    {cities.length>1 && <p className="mb-4">เลือกเมืองที่เริ่มเดินทางเพื่อดูราคาและเงื่อนไขของแต่ละพื้นที่</p>}
+    <CityPriceTabs cities={cities} panels={cities.map(c=>{
+      const capital=c.slug==="vientiane";
+      const rows=rowsFor(c.slug).map(row=>vanOnly?{...row,suv:null}:row);
+      return <section key={c.slug} id={"city-price-"+c.slug} className="scroll-mt-28 rounded-2xl border border-[#ddd4c1] bg-white p-4 sm:p-7">
+        <h3 className="font-serif-th text-2xl font-bold">เริ่มรับใน{c.name}</h3>
+        <p className="mt-2">{capital?"รถตู้ 10–13 ที่นั่ง":LOCAL_VAN_TERMS.vehicle} · เต็มวัน {capital?term("เวลาบริการ"):LOCAL_VAN_TERMS.fullDay}</p>
+        <p>จำนวนที่นั่งที่ใช้ได้ขึ้นอยู่กับสัมภาระและรถที่ยืนยัน</p>
+        <p className="mt-4 font-semibold">ราคาต่อคัน (บาท)</p>
+        {(["charter"] as const).map(category=>{
+          const list=rows.filter(row=>row.category===category).sort((a,b)=>Number(["vientiane-city-1d","vv-day"].includes(b.id))-Number(["vientiane-city-1d","vv-day"].includes(a.id)));
+          const label="เหมารถเที่ยว";
+          return <div key={category}>
+            <h4 className="mt-4 rounded-lg bg-[#f6f1e6] px-3 py-2 text-lg font-bold">{label}</h4>
+            <Rates rows={list.slice(0,3)} />
+            {list.length>3 && <details><summary className="cursor-pointer py-3 font-semibold underline">ดู{label}เพิ่มอีก {list.length-3} รายการ</summary><Rates rows={list.slice(3)} /></details>}
+          </div>;
         })}
-      </table></div>
-    </section>)} />
-    <BookingActions />
-    <section data-common-price-terms className="mt-8" aria-labelledby="common-price-terms-title">
-      <h3 id="common-price-terms-title" className="font-serif-th text-xl font-bold text-[#0a2d20]">สิ่งที่รวมและเงื่อนไขบริการ</h3>
-      <div className="mt-5"><ServiceTermsList items={[
-          ["รวมในราคา", "รถพร้อมคนขับ น้ำมัน และค่าอาหารคนขับ"],
-          ["ไม่รวม", "ค่าเข้าสถานที่ กิจกรรม อาหารและที่พักของลูกค้า"],
-          ["เวลาเหมาเต็มวัน", "08.00–18.00 น."],
-          ["เกินเวลาที่ตกลง", PRICE_TERMS.find(t => t.title === "เกินเวลาบริการ")!.detail],
-          ["มัดจำ", PRICE_TERMS.find(t => t.title === "มัดจำ")!.detail],
-        ]} /></div>
-    </section>
+        <p className="mt-5">{c.routes[0]}</p>
+        <h4 className="mb-2 mt-6 text-xl font-bold">ก่อนจองรถที่{c.name}</h4>
+        <div className="divide-y divide-[#ddd4c1] border-y border-[#ddd4c1] pb-1 [&_summary]:cursor-pointer [&_summary]:py-3 [&_summary]:font-semibold [&_p]:pb-3">
+          <details><summary>ราคานี้รวมอะไรบ้าง</summary><p>{capital?"ค่ารถ "+PRICE_INCLUDES:LOCAL_VAN_TERMS.includes}</p><p>ไม่รวมค่าเข้าสถานที่ กิจกรรม อาหารและที่พักของผู้เดินทาง</p></details>
+          <details><summary>ค่าล่วงเวลาและขอบเขตเส้นทาง</summary><p>เกินเวลาที่ตกลง {capital?term("เกินเวลาบริการ"):LOCAL_VAN_TERMS.overtime+" บาท/ชั่วโมง"}</p><p>{c.scope}</p></details>
+          {capital && <details><summary>รับเพิ่มจากหนองคายหรืออุดรธานี</summary><p>เฉพาะทริปเริ่มในเวียงจันทน์ คิดเพิ่มจากราคาทริปต่อคัน</p>{THAI_SIDE_PICKUP_FEES.map(item=><p key={item.label}>{item.label} +{formatPrice(item.price)}</p>)}</details>}
+          <details><summary>การจองและมัดจำ</summary><p>แจ้งวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร ทีมงานจะยืนยันรถ จุดรับ และราคาก่อนจอง</p><p>มัดจำ {term("มัดจำ")}</p></details>
+        </div>
+        <div data-placement={"price_end_"+c.slug} className="mt-6 flex flex-wrap items-start gap-3">
+          <a href={SITE.lineUrl} className="hl-button-primary">ขอราคาผ่าน LINE OA</a>
+          <PhoneMenu />
+        </div>
+        <details className="mt-6 border-t border-[#ddd4c1]"><summary className="cursor-pointer py-4 font-semibold">ดูราคารับ–ส่งเที่ยวเดียวที่{c.name}</summary><Rates rows={rows.filter(row=>row.category==="transfer")} /></details>
+      </section>;
+    })}/>
   </div>;
 }

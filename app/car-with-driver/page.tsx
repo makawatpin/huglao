@@ -1,6 +1,7 @@
 import CityServiceLinks from "@/components/CityServiceLinks";
 import CityPriceTables from "@/components/CityPriceTables";
-import ServicePriceOverview from "@/components/ServicePriceOverview";
+import VanCities from "@/components/VanCities";
+import BookingActions from "@/components/BookingActions";
 import VehicleTypeCards from "@/components/VehicleTypeCards";
 import VehicleAlbums from "@/components/VehicleAlbums";
 import type { Metadata } from "next";
@@ -24,8 +25,8 @@ import {
 const PAGE_PATH = "/car-with-driver";
 const SEDAN_FROM = getStartingPrice("sedanSuv").toLocaleString("en-US");
 const VAN_FROM = getStartingPrice("standardVan").toLocaleString("en-US");
-const TITLE = `เช่ารถเที่ยวลาวพร้อมคนขับ ราคาเริ่ม ${SEDAN_FROM} บาท | เก๋ง SUV รถตู้ มินิบัส`;
-const DESCRIPTION = `จองรถเที่ยวลาวพร้อมคนขับจากเวียงจันทน์ รถเก๋ง/SUV เริ่ม ${SEDAN_FROM} บาท รถตู้เริ่ม ${VAN_FROM} บาท รับ–ส่งด่านท่านาแล้ง สนามบินวัตไต สถานีรถไฟ และเหมาเที่ยววังเวียง เมืองเฟือง น้ำงึม ราคา${PRICE_INCLUDES_SHORT}`;
+const TITLE = "เหมารถเที่ยวลาวพร้อมคนขับ | ราคาเหมาเที่ยวรายวันและหลายวัน";
+const DESCRIPTION = "เปรียบเทียบราคาเหมารถเที่ยวเวียงจันทน์ วังเวียง และหลวงพระบาง พร้อมคนขับส่วนตัว เลือกเส้นทางรายวันหรือขอราคาทริปหลายวัน";
 
 const term = (title: (typeof PRICE_TERMS)[number]["title"]) => PRICE_TERMS.find((priceTerm) => priceTerm.title === title)!.detail;
 const prices = (rowId: string) => getPriceRow(rowId).prices;
@@ -47,7 +48,7 @@ const CAR_FAQS = [
   },
   {
     question: "รับจากฝั่งไทยได้ไหม?",
-    answer: `ได้ทั้งรถเก๋ง/SUV และรถตู้ คิดเพิ่มจากราคาทริป: ${THAI_SIDE_PICKUP_NOTE}`,
+    answer: `สำหรับทริปเริ่มในเวียงจันทน์ รับได้ทั้งรถเก๋ง/SUV และรถตู้ คิดเพิ่มจากราคาทริป: ${THAI_SIDE_PICKUP_NOTE}`,
   },
   {
     question: "ราคารวมอะไรบ้าง และมีค่าใช้จ่ายเพิ่มไหม?",
@@ -113,28 +114,15 @@ export default function CarWithDriverPage() {
           ]),
         }}
       />
-      <PageHero
+      <PageHero actions={<BookingActions dark />}
         eyebrow="Private car with driver"
-        title="จองรถพร้อมคนขับ เที่ยวลาวตามแผนของคุณ"
-        description="เลือกเมืองเริ่มรับให้ตรงกับแผน เวียงจันทน์มีเก๋ง/SUV รถตู้ และมินิบัส/รถบัส ส่วนวังเวียงและหลวงพระบางให้บริการรถตู้ HUGLAO ช่วยตรวจรถและประสานพาร์ตเนอร์ก่อนจอง"
+        title="เหมารถเที่ยวลาวพร้อมคนขับ"
+        description="เหมารถเที่ยวเต็มวันเริ่ม 2,000 บาทต่อคัน หรือขอราคาหลายวันตามเส้นทาง เวียงจันทน์มีเก๋ง/SUV รถตู้ และมินิบัส/รถบัส ส่วนวังเวียงและหลวงพระบางให้บริการรถตู้ HUGLAO ช่วยตรวจรถและประสานพาร์ตเนอร์ก่อนจอง"
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "จองรถพร้อมคนขับ" }]}
       />
 
-      <section className="bg-[#071d13] pb-8 text-white">
-        <div className="hl-shell">
-          <ServicePriceOverview />
-          <div className="mt-6"><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary">ขอราคาผ่าน LINE</a></div>
-          <Link href="/vientiane/" className="inline-flex rounded-full border border-[#d8af4a]/60 px-5 py-3 text-sm font-bold text-[#efd276] hover:bg-white/10">
-            เช่ารถเวียงจันทน์พร้อมคนขับ: ดูจุดรับและราคา →
-          </Link>
-        </div>
-      </section>
-
-      
-
-      <VehicleTypeCards />
-      <CityServiceLinks expanded />
-      <section id="pricing" className="bg-[#efe8d9] py-[clamp(52px,9vw,110px)]">
+      <VanCities showSedan />
+      <section style={{scrollMarginTop:96}} id="pricing" className="bg-[#efe8d9] py-[clamp(52px,9vw,110px)]">
         <div className="hl-shell">
           <span className="hl-kicker">ตารางราคาปัจจุบัน</span>
           <h2 className="mt-5 font-serif-th text-[clamp(2.2rem,5vw,4rem)] font-bold leading-tight text-[#071d13]">ราคารถพร้อมคนขับที่ยืนยันแล้ว</h2>

@@ -577,3 +577,30 @@ body.huglao-review-page .bus-fleet-hero { padding-top:40px; }
   .hl-home > section:not(:first-of-type) { padding-block:32px; }
   .hl-home .city-heading { font-size:1.65rem; }
 }
+
+/* LINE booking buttons */
+a:is([href*="line.me/"],[href*="lin.ee/"]):is(.hl-button-primary,.rounded-full) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  background:#fffdf7;
+  color:#10382b;
+  border:1px solid #c9d6cc;
+  box-shadow:0 2px 5px rgb(7 29 19 / 7%);
+  font-weight:700;
+}
+a:is([href*="line.me/"],[href*="lin.ee/"]):is(.hl-button-primary,.rounded-full):hover {
+  background:#edf5ed;
+  border-color:#86a991;
+  color:#0a3021;
+}
+a:is([href*="line.me/"],[href*="lin.ee/"]):is(.hl-button-primary,.rounded-full)::before {
+  content:"";
+  width:25px;
+  height:25px;
+  flex:none;
+  background:#06b853;
+  clip-path:polygon(50% 3%,68% 5%,83% 13%,94% 25%,99% 40%,96% 55%,87% 68%,70% 82%,44% 97%,47% 78%,30% 75%,15% 67%,5% 55%,1% 40%,5% 26%,16% 14%,31% 6%);
+  background-image:radial-gradient(circle at 31% 41%,white 1.4px,transparent 1.6px),radial-gradient(circle at 50% 41%,white 1.4px,transparent 1.6px),radial-gradient(circle at 69% 41%,white 1.4px,transparent 1.6px);
+}

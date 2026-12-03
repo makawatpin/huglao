@@ -27,17 +27,17 @@ const PAGE_PATH = "/van-laos";
 const VAN_SEATS = VEHICLE_GROUPS.find((vehicle) => vehicle.slug === "van")!.capacity;
 const van = (rowId: string) => formatPrice(getPriceRow(rowId).prices.standardVan);
 const [NONG_KHAI, UDON] = THAI_SIDE_PICKUP_FEES;
-const THAI_PICKUP_TEXT = `รับจาก${NONG_KHAI.label} +${formatPrice(NONG_KHAI.price)} · ${UDON.label} +${formatPrice(UDON.price)}`;
+
 const VAN_FROM = getStartingPrice("standardVan").toLocaleString("en-US");
 const TITLE = `เหมารถตู้เที่ยวลาวพร้อมคนขับ | ราคาและเส้นทาง 3 เมือง`;
-const DESCRIPTION = `เหมารถตู้เที่ยวลาวพร้อมคนขับ ${VAN_SEATS} รับ–ส่งเริ่ม ${VAN_FROM} บาท เที่ยวเวียงจันทน์ 1 วัน ${van("vientiane-city-1d")} ไปวังเวียง เมืองเฟือง น้ำงึม รับจากด่านหนองคายหรืออุดรธานีได้ ราคา${PRICE_INCLUDES_SHORT}`;
+const DESCRIPTION = `เหมารถตู้เที่ยวลาวพร้อมคนขับ ${VAN_SEATS} เลือกเหมาเต็มวันหรือจัดทริปหลายวัน เที่ยวเวียงจันทน์ 1 วัน ${van("vientiane-city-1d")} ไปวังเวียง เมืองเฟือง น้ำงึม รับจากด่านหนองคายหรืออุดรธานีได้ ราคา${PRICE_INCLUDES_SHORT}`;
 
 /** Plain-text price summary near the top, so the key numbers can be read (and quoted) without the full table. */
 
 const term = (title: (typeof PRICE_TERMS)[number]["title"]) => PRICE_TERMS.find((priceTerm) => priceTerm.title === title)!.detail;
 const SERVICE_HOURS = `เวลาบริการ${term("เวลาบริการ")} เกินเวลา ${term("เกินเวลาบริการ")}`;
 
-const PRICE_FACTS = [`รถตู้ ${VAN_SEATS}`, SERVICE_HOURS, THAI_PICKUP_TEXT] as const;
+
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -104,7 +104,7 @@ const VAN_FAQS = [
   },
   {
     question: "รับจากฝั่งไทยได้ไหม?",
-    answer: `ได้ รับจาก${NONG_KHAI.label} บวกเพิ่ม ${formatPrice(NONG_KHAI.price)} และรับจาก${UDON.label} บวกเพิ่ม ${formatPrice(UDON.price)} จากราคาทริปในตาราง เช่น เหมาเที่ยวเวียงจันทน์ 1 วันและรับจากด่านหนองคาย รวม ${formatPrice(getPriceRow("vientiane-city-1d").prices.standardVan + NONG_KHAI.price)}`,
+    answer: `สำหรับทริปที่เริ่มในเวียงจันทน์ รับจาก${NONG_KHAI.label} บวกเพิ่ม ${formatPrice(NONG_KHAI.price)} และรับจาก${UDON.label} บวกเพิ่ม ${formatPrice(UDON.price)} จากราคาทริปในตาราง เช่น เหมาเที่ยวเวียงจันทน์ 1 วันและรับจากด่านหนองคาย รวม ${formatPrice(getPriceRow("vientiane-city-1d").prices.standardVan + NONG_KHAI.price)}`,
   },
   {
     question: "ราคารถตู้เที่ยวลาวรวมอะไรบ้าง?",
@@ -162,11 +162,22 @@ export default function VanLaosPage() {
         eyebrow="Van travel in Laos"
         title="เหมารถตู้เที่ยวลาวพร้อมคนขับ"
         actions={<div data-placement="van_hero"><BookingActions dark /><a href="#van-album" className="underline">ดูภาพรถจริง</a></div>}
-        description={`รับที่เวียงจันทน์ วังเวียง หรือหลวงพระบาง รถตู้จากด่านท่านาแล้งไปตัวเมืองเวียงจันทน์ ${van("thanaleng-city")} ต่อคัน`}
+        description={`จัดทริปส่วนตัวรายวันหรือหลายวัน รถตู้เที่ยวในเมืองหลวงพระบาง 2,000 บาท เวียงจันทน์และวังเวียง ${van("vientiane-city-1d")} ต่อคันต่อวัน`}
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "รถตู้เที่ยวลาว" }]}
       />
 
       <VanCities />
+      <section className="bg-[#f7f3e9] py-[clamp(44px,8vw,104px)]" style={{scrollMarginTop:96}} id="pricing" aria-labelledby="van-pricing-title">
+        <div className="hl-shell">
+          <span className="hl-kicker">ราคารถตู้เที่ยวลาว</span>
+          <h2 id="van-pricing-title" className="mt-4 max-w-[880px] font-serif-th text-[clamp(2rem,5vw,3.8rem)] font-bold leading-tight text-[#071d13]">
+            ราคารถตู้เที่ยวลาว แยกเมืองและเส้นทาง
+          </h2>
+          <p className="mb-8 mt-4 max-w-[820px] leading-8 text-[#59645d]">ตารางนี้แสดงราคารถตู้เที่ยวลาวตามเส้นทางที่ยืนยันแล้ว รุ่นรถ ผังที่นั่ง และพื้นที่สัมภาระจริงจะตรวจตามรถที่ว่างในวันเดินทาง</p>
+          <CityPriceTables vanOnly />
+        </div>
+      </section>
+
       <section className="bg-white py-[clamp(44px,7vw,92px)]" id="van-album" aria-labelledby="van-album-title">
         <div className="hl-shell">
           <span className="hl-kicker">อัลบั้มรถตู้</span>
@@ -180,17 +191,6 @@ export default function VanLaosPage() {
               }),
             }))}
           />
-        </div>
-      </section>
-
-      <section className="bg-[#f7f3e9] py-[clamp(44px,8vw,104px)]" style={{scrollMarginTop:96}} id="pricing" aria-labelledby="van-pricing-title">
-        <div className="hl-shell">
-          <span className="hl-kicker">ราคารถตู้เที่ยวลาว</span>
-          <h2 id="van-pricing-title" className="mt-4 max-w-[880px] font-serif-th text-[clamp(2rem,5vw,3.8rem)] font-bold leading-tight text-[#071d13]">
-            ราคารถตู้เที่ยวลาว แยกเมืองและเส้นทาง
-          </h2>
-          <p className="mb-8 mt-4 max-w-[820px] leading-8 text-[#59645d]">ตารางนี้แสดงราคารถตู้เที่ยวลาวตามเส้นทางที่ยืนยันแล้ว รุ่นรถ ผังที่นั่ง และพื้นที่สัมภาระจริงจะตรวจตามรถที่ว่างในวันเดินทาง</p>
-          <p className="mb-5">เมื่อเริ่มรับในเวียงจันทน์ · {PRICE_FACTS.join(" · ")}</p><CityPriceTables vanOnly /><div data-placement="van_price_end" className="mt-6"><a className="hl-button-primary" href={SITE.lineUrl}>ขอราคาผ่าน LINE OA</a></div>
         </div>
       </section>
 
