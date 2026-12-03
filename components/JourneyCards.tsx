@@ -10,13 +10,13 @@ const JOURNEYS = [
   { slug: "vientiane-nam-ngum", title: "น้ำงึม", tag: "วิวอ่างเก็บน้ำ" },
 ] as const;
 
-export default function JourneyCards({ allRoutes = false, id = "journeys", title = "เลือกเส้นทาง แล้วเติมสไตล์ของคุณ" }: { allRoutes?: boolean; id?: string; title?: string }) {
-  const journeys = allRoutes ? ROUTE_GROUPS.map(route => JOURNEYS.find(j => j.slug === route.slug) ?? { slug: route.slug, title: route.name.replace(/^เวียงจันทน์–/, ""), tag: route.highlights[0] }) : JOURNEYS;
+export default function JourneyCards({ focusCharters = false, allRoutes = false, id = "journeys", title = "เลือกเส้นทาง แล้วเติมสไตล์ของคุณ" }: { focusCharters?: boolean; allRoutes?: boolean; id?: string; title?: string }) {
+  const journeys = allRoutes ? ROUTE_GROUPS.map(route => JOURNEYS.find(j => j.slug === route.slug) ?? { slug: route.slug, title: route.name.replace(/^เวียงจันทน์–/, ""), tag: route.highlights[0] }) : focusCharters ? JOURNEYS.filter(j => j.slug !== "vientiane-nam-ngum") : JOURNEYS;
   return <section id={id} className="scroll-mt-24 bg-[#0a2d20] py-14 text-white sm:py-20"><div className="hl-shell">
     <p className="text-xs font-bold tracking-widest text-[#efd276]">ไอเดียสำหรับทริปครั้งต่อไป</p>
     <h2 className="city-heading mt-3 text-white">{title}</h2>
     <p className="mt-3 text-sm leading-7 text-[#d5ddd7]">เริ่มรับจากเวียงจันทน์ เลือกจุดหมายที่ชอบ แล้วคุยแผนและจุดแวะกับเรา</p>
-    <div className="mt-6 grid gap-4 lg:grid-cols-2">{journeys.map(j => {
+    <div className={focusCharters ? "mt-6 grid gap-4 lg:grid-cols-3" : "mt-6 grid gap-4 lg:grid-cols-2"}>{journeys.map(j => {
       const route = ROUTE_GROUPS.find(r => r.slug === j.slug)!;
       const media = getMedia(route.mediaId);
       return <Link key={j.slug} href={`/routes/${j.slug}/`} className="group flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-white/15 bg-white/[.055] p-2.5 transition hover:border-[#efd276] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efd276] sm:gap-4 sm:p-3" aria-label={`ดูเส้นทาง${route.name}`}>

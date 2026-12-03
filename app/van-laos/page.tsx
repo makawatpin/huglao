@@ -194,7 +194,7 @@ export default function VanLaosPage() {
         </div>
       </section>
 
-      <JourneyCards id="van-routes" title="เลือกเส้นทาง แล้วปรับจังหวะให้เป็นของคุณ" />
+      <JourneyCards focusCharters id="van-routes" title="เลือกเส้นทาง แล้วปรับจังหวะให้เป็นของคุณ" />
 
       <aside className="hl-shell py-8"><Link className="text-xl font-semibold underline" href="/articles/review-one-day-trip-vientiane-2500/">ดูรีวิวทริปจริง · เที่ยวเวียงจันทน์หนึ่งวันด้วยรถตู้ →</Link></aside>
       <section className="bg-[#efe8d9] py-[clamp(44px,7vw,88px)]" aria-labelledby="van-booking-title">

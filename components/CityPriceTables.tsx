@@ -18,8 +18,8 @@ function rowsFor(city: CitySlug): Row[] {
 
 function Rates({ rows }: { rows: Row[] }) {
   return <dl className="divide-y divide-[#e6e0d4]">
-    {rows.map(row => <div key={row.id} data-city-price-row={row.id} className="grid gap-2 py-4 sm:grid-cols-2">
-      <dt className="font-semibold">{formatRouteLabel(row.name)}
+    {rows.map((row,index) => <div key={row.id} data-city-price-row={row.id} className="grid gap-2 py-4 sm:grid-cols-2">
+      <dt className="font-semibold">{rows[index-1]?.name === row.name ? <span className="sr-only">{row.name}</span> : formatRouteLabel(row.name)}
         <span className="block font-normal text-[#52645b]">{row.duration}</span>
         {row.note && <span className="block font-normal">{row.note}</span>}
       </dt>
@@ -41,21 +41,30 @@ export default function CityPriceTables({city,vanOnly=false,localOnly=false,titl
     <CityPriceTabs cities={cities} panels={cities.map(c=>{
       const capital=c.slug==="vientiane";
       const rows=rowsFor(c.slug).map(row=>vanOnly?{...row,suv:null}:row);
+      const priority = (row: Row) => row.name.includes("น้ำงึม") ? 2 : Number(row.id === "vv-half");
+      rows.sort((a,b) => priority(a) - priority(b));
+      const transfers = rows.filter(row => row.category === "transfer");
+      const charters = rows.filter(row => row.category === "charter");
+      const daily = charters.filter(row => !row.duration.includes("คืน"));
+      const overnight = charters.filter(row => row.duration.includes("คืน"));
       return <section key={c.slug} id={"city-price-"+c.slug} className="scroll-mt-28 rounded-2xl border border-[#ddd4c1] bg-white p-4 sm:p-7">
         <h3 className="font-serif-th text-2xl font-bold">เริ่มรับใน{c.name}</h3>
         <p className="mt-2">{capital?"รถตู้ 10–13 ที่นั่ง":LOCAL_VAN_TERMS.vehicle} · เต็มวัน {capital?term("เวลาบริการ"):LOCAL_VAN_TERMS.fullDay}</p>
         <p>จำนวนที่นั่งที่ใช้ได้ขึ้นอยู่กับสัมภาระและรถที่ยืนยัน</p>
         <p className="mt-4 font-semibold">ราคาต่อคัน (บาท)</p>
-        {(["charter"] as const).map(category=>{
-          const list=rows.filter(row=>row.category===category).sort((a,b)=>Number(["vientiane-city-1d","vv-day"].includes(b.id))-Number(["vientiane-city-1d","vv-day"].includes(a.id)));
-          const label="เหมารถเที่ยว";
-          return <div key={category}>
-            <h4 className="mt-4 rounded-lg bg-[#f6f1e6] px-3 py-2 text-lg font-bold">{label}</h4>
-            <Rates rows={list.slice(0,3)} />
-            {list.length>3 && <details><summary className="cursor-pointer py-3 font-semibold underline">ดู{label}เพิ่มอีก {list.length-3} รายการ</summary><Rates rows={list.slice(3)} /></details>}
-          </div>;
-        })}
-        <p className="mt-5">{c.routes[0]}</p>
+        <h4 className="mt-5 rounded-lg bg-[#f6f1e6] px-4 py-3 text-xl font-bold">เหมารถเที่ยวรายวัน{c.slug==="vang-vieng" && "และครึ่งวัน"}</h4>
+        <Rates rows={daily} />
+        <h4 className="mt-7 rounded-lg bg-[#f6f1e6] px-4 py-3 text-xl font-bold">เหมารถหลายวันและค้างคืน</h4>
+        {overnight.length ? <>
+          <p className="mt-3">ราคาต่อคันตลอดทริปตามจำนวนวันที่ระบุ ที่พักของผู้เดินทางคิดแยก</p>
+          <Rates rows={overnight} />
+        </> : <p className="my-4">ทริปค้างคืนเริ่มจาก{c.name} คิดราคาตามเส้นทางและจำนวนวัน ขอราคาทริปของคุณได้ทาง LINE</p>}
+        <div data-placement={"charter_end_"+c.slug} className="my-5 flex flex-wrap items-start gap-3">
+          <a href={SITE.lineUrl} className="hl-button-primary">ขอราคาผ่าน LINE OA</a>
+          <PhoneMenu />
+        </div>
+        <h4 className="mt-7 rounded-lg bg-[#f6f1e6] px-4 py-3 text-xl font-bold">บริการรับ–ส่งเที่ยวเดียว</h4>
+        <Rates rows={transfers} />
         <h4 className="mb-2 mt-6 text-xl font-bold">ก่อนจองรถที่{c.name}</h4>
         <div className="divide-y divide-[#ddd4c1] border-y border-[#ddd4c1] pb-1 [&_summary]:cursor-pointer [&_summary]:py-3 [&_summary]:font-semibold [&_p]:pb-3">
           <details><summary>ราคานี้รวมอะไรบ้าง</summary><p>{capital?"ค่ารถ "+PRICE_INCLUDES:LOCAL_VAN_TERMS.includes}</p><p>ไม่รวมค่าเข้าสถานที่ กิจกรรม อาหารและที่พักของผู้เดินทาง</p></details>
@@ -63,11 +72,7 @@ export default function CityPriceTables({city,vanOnly=false,localOnly=false,titl
           {capital && <details><summary>รับเพิ่มจากหนองคายหรืออุดรธานี</summary><p>เฉพาะทริปเริ่มในเวียงจันทน์ คิดเพิ่มจากราคาทริปต่อคัน</p>{THAI_SIDE_PICKUP_FEES.map(item=><p key={item.label}>{item.label} +{formatPrice(item.price)}</p>)}</details>}
           <details><summary>การจองและมัดจำ</summary><p>แจ้งวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร ทีมงานจะยืนยันรถ จุดรับ และราคาก่อนจอง</p><p>มัดจำ {term("มัดจำ")}</p></details>
         </div>
-        <div data-placement={"price_end_"+c.slug} className="mt-6 flex flex-wrap items-start gap-3">
-          <a href={SITE.lineUrl} className="hl-button-primary">ขอราคาผ่าน LINE OA</a>
-          <PhoneMenu />
-        </div>
-        <details className="mt-6 border-t border-[#ddd4c1]"><summary className="cursor-pointer py-4 font-semibold">ดูราคารับ–ส่งเที่ยวเดียวที่{c.name}</summary><Rates rows={rows.filter(row=>row.category==="transfer")} /></details>
+
       </section>;
     })}/>
   </div>;
