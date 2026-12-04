@@ -61,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: url(path),
     })),
     // Exclude the van alias and the bus page while its metadata remains noindex.
-    ...VEHICLE_GROUPS.filter((vehicle) => vehicle.slug !== "van" && vehicle.slug !== "minibus-bus").map((vehicle) => ({
+    ...VEHICLE_GROUPS.filter((vehicle) => vehicle.slug !== "van").map((vehicle) => ({
       url: url(`/car-with-driver/${vehicle.slug}`),
     })),
     ...ROUTE_GROUPS.map((route) => ({
