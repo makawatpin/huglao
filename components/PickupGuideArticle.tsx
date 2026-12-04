@@ -1,3 +1,5 @@
+import {StationRail} from './RailPages'
+import {urls,media} from '@/data/rail'
 import BookingActions from "@/components/BookingActions";
 import { TRANSFERS } from "@/data/transfers";
 import type { Metadata } from "next";
@@ -9,10 +11,12 @@ import { CITY_NAMES, getPickupPhotos, PICKUP_GUIDES, type PickupGuide } from "@/
 import { SITE } from "@/data/site";
 
 export function pickupMetadata(guide: PickupGuide): Metadata {
+  const railIndex=urls.indexOf("/articles/"+guide.slug+"/");
   return {
+    ...(railIndex>=0?{twitter:{card:"summary_large_image" as const,title:guide.name,description:guide.description,images:["/photo-set/"+media[railIndex].n+".jpg"]}}:{}),
     title: `${guide.name}: แผนที่ ประวัติ และข้อมูลนัดรับรถ`, description: guide.description,
     alternates: { canonical: `/articles/${guide.slug}/` },
-    openGraph: { title: guide.name, description: guide.description, url: `/articles/${guide.slug}/`, type: "article", images: [{ url: getPickupPhotos(guide)[0].src, alt: getPickupPhotos(guide)[0].alt }] },
+    openGraph: { title: guide.name, description: guide.description, url: `/articles/${guide.slug}/`, type: "article", images: [{ url: urls.includes(`/articles/${guide.slug}/`) ? "/photo-set/"+media[urls.indexOf(`/articles/${guide.slug}/`)].n+".jpg" : getPickupPhotos(guide)[0].src, alt: getPickupPhotos(guide)[0].alt }] },
   };
 }
 
@@ -43,7 +47,7 @@ export default function PickupGuideArticle({ guide }: { guide: PickupGuide }) {
     <article className="bg-[#f7f3e9] py-7 sm:py-12"><div className="hl-shell max-w-[1000px]">
       {transfer && <aside className="mb-6 rounded-2xl border border-[#ddd4c1] bg-white p-5"><p className="leading-8">ต้องการเดินทางต่อ? <Link href={transfer.path} className="font-semibold text-[#86611a] underline">{transfer.title}</Link> ดูราคาและขอบเขตบริการก่อนจอง</p><BookingActions priceHref={`${transfer.path}#pricing`} /></aside>}
       <p className="mb-4 text-sm text-[#59645d]">ชื่อสำหรับค้นหา: {guide.english}</p>
-      <figure><Image src={images[0].src} alt={images[0].alt} width={1280} height={800} priority sizes="(max-width: 1000px) 94vw, 960px" className="max-h-[480px] w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-xs leading-6 text-[#59645d]">{images[0].caption} · <a href={images[0].source} className="underline">ต้นฉบับและเครดิต</a></figcaption></figure>
+      {urls.includes(`/articles/${guide.slug}/`) ? <StationRail i={urls.indexOf(`/articles/${guide.slug}/`)}/> : <figure><Image src={images[0].src} alt={images[0].alt} width={1280} height={800} priority sizes="(max-width: 1000px) 94vw, 960px" className="max-h-[480px] w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-xs leading-6 text-[#59645d]">{images[0].caption} · <a href={images[0].source} className="underline">ต้นฉบับและเครดิต</a></figcaption></figure>}
       <nav aria-label="หัวข้อในบทความ" className="my-6 flex flex-wrap gap-2">{[["location", "แผนที่"], ["history", "ประวัติ"], ["pickup", "วิธีนัดรับ"], ["conditions", "ข้อควรรู้"]].map(([id, label]) => <a key={id} href={`#${id}`} className="rounded-full border border-[#ddd4c1] bg-white px-4 py-3 text-sm font-semibold text-[#0a2d20]">{label}</a>)}</nav>
       <div className="space-y-5 text-[#0a2d20]">
         <section id="location" className="scroll-mt-28 rounded-2xl border border-[#ddd4c1] bg-white p-5 sm:p-7"><h2 className="font-serif-th text-2xl font-bold">ที่ตั้งและแผนที่</h2><p className="mt-3 leading-8">{guide.location}</p><iframe title={`แผนที่${guide.name}`} src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="mt-4 h-64 w-full rounded-xl border-0 sm:h-80" /><a href={mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#86611a] underline">เปิดแผนที่ใน Google Maps →</a><p className="text-xs leading-6 text-[#59645d]">พิกัดสถานที่โดยประมาณ ไม่ใช่ตำแหน่งนัดพบรถ ตรวจเส้นทางเข้าพื้นที่และจุดรับกับทีมอีกครั้ง</p></section>

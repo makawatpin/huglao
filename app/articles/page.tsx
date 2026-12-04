@@ -1,3 +1,4 @@
+import {RailLinks} from '@/components/RailPages'
 import type { Metadata } from "next";
 import ArticleGrid from "@/components/ArticleGrid";
 import PageHero from "@/components/PageHero";
@@ -29,7 +30,7 @@ export default async function ArticlesPage() {
             <h2 className="mt-3 font-serif-th text-[clamp(1.65rem,4vw,3.2rem)] font-bold leading-tight text-[#071d13] sm:mt-5">อ่านก่อนออกเดินทาง</h2>
             <p className="mt-2 text-[.95rem] leading-7 text-[#59645d] sm:mt-4 sm:text-base sm:leading-8">รีวิวทริปจริง เอกสารข้ามแดน และสถานที่น่าเที่ยวในลาว เลือกหมวดที่สนใจได้เลย</p>
           </div>
-          <ArticleGrid articles={articles} />
+          <details className="mb-6"><summary className="cursor-pointer font-bold">คู่มือรถไฟลาว–จีน ตารางเวลาและสถานี</summary><RailLinks start={0}/></details><ArticleGrid articles={articles} />
         </div>
       </section>
     </main>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import {contactForPage} from "@/data/booking";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/data/site";
 
@@ -76,7 +77,7 @@ export default function BottomTabBar() {
         );
       })}
       <a
-        href={SITE.lineUrl}
+        href={contactForPage(pathname,SITE.lineUrl)}
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 flex flex-col items-center gap-[3px] pt-2 min-h-[44px] text-xs no-underline"

@@ -8,6 +8,14 @@ import { ROUTE_GROUPS, SERVICE_GROUPS, SITE, VEHICLE_GROUPS } from "@/data/site"
 export const dynamic = "force-static";
 
 const STATIC_PATHS = [
+"/services/train-ticket/vientiane-vang-vieng",
+"/services/train-ticket/vientiane-luang-prabang",
+"/services/train-ticket/vang-vieng-luang-prabang",
+"/articles/rail-ticket-steps",
+"/articles/rail-seat-classes",
+"/articles/rail-train-types",
+"/articles/rail-booking-window",
+"/articles/rail-luggage",
   "/articles/ban-tha-heua-nam-ngum",
   "/articles/muang-feuang-day-or-overnight",
   "/articles/blue-lagoon-3-vang-vieng",

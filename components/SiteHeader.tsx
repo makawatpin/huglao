@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import {contactForPage} from "@/data/booking";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MAIN_NAV, SITE } from "@/data/site";
@@ -61,7 +62,7 @@ export default function SiteHeader() {
             >
               ดูราคา
             </Link>
-            <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full bg-[#d8af4a] px-5 py-2.5 text-sm font-bold text-[#0b271b] shadow-[0_10px_26px_rgba(216,175,74,.25)] transition hover:-translate-y-0.5 hover:bg-[#efd276]">ขอราคาผ่าน LINE OA</a>
+            <a href={contactForPage(pathname,SITE.lineUrl)} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full bg-[#d8af4a] px-5 py-2.5 text-sm font-bold text-[#0b271b] shadow-[0_10px_26px_rgba(216,175,74,.25)] transition hover:-translate-y-0.5 hover:bg-[#efd276]">ขอราคาผ่าน LINE OA</a>
           </div>
 
           <button
@@ -123,7 +124,7 @@ export default function SiteHeader() {
           ดูราคาและบริการรถ
         </Link>
         <a
-          href={SITE.lineUrl}
+          href={contactForPage(pathname,SITE.lineUrl)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-3 rounded-full border border-white/20 px-5 py-3 text-center font-semibold text-white"
