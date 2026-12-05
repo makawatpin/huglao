@@ -29,3 +29,23 @@
 @media(min-width:800px){.tp-hero:has(img){grid-template-columns:1fr 1fr}.tp-hero img{height:100%;max-height:620px}.tp-cards>div{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.tp-day{grid-template-columns:40% 1fr}.tp-page{padding-top:90px}}
 
 @media(min-width:800px){.tp-cards>div:has(>a:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the original photographs intact. The caption remains selectable HTML. */
+.tour-cover{position:relative;isolation:isolate;margin:0;overflow:hidden;background:#14382e;color:white;container-type:inline-size}
+.tp-cards .tour-cover img,.tp-hero .tour-cover img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 50%}
+.tour-cover[data-cover^="muang-feuang"] img{object-position:50% 64%}
+.tour-cover[data-cover^="vientiane-"] img{object-position:50% 42%}
+.tour-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,22,16,.94),rgba(3,22,16,.66) 21%,transparent 63%);pointer-events:none}
+.tour-cover figcaption{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:5.5%;text-shadow:0 1px 5px #061810}
+.tour-cover figcaption>span{display:flex;align-items:center;gap:10px;font-size:clamp(15px,3.9cqw,20px);font-weight:600;color:#fff8e7}
+.tour-cover figcaption>span:before{content:"";width:32px;height:2px;background:#ebc36c}
+.tp-cards .tour-cover h3,.tp-hero .tour-cover h1{margin:3px 0 0;color:#fffdf6;font-family:var(--font-serif-thai),serif;font-weight:650;line-height:1.38;font-size:clamp(26px,9cqw,62px)}
+.tour-cover[data-cover^="vientiane-"] figcaption :is(h1,h3){font-size:clamp(22px,7.4cqw,50px)}
+.tp-cards .tour-cover{aspect-ratio:3/2}
+.tp-cards .tour-caption,.tour-lead .tour-caption{font-weight:600;font-size:1.08rem;margin:5px 0}
+.tp-hero.tour-lead>div{padding:clamp(18px,4vw,56px);margin:0}
+.tour-lead .tour-cover{aspect-ratio:4/3}
+.tour-lead .tp-from{margin:8px 0}
+.tour-lead .tp-line{margin:8px 10px 6px 0}
+@media(min-width:800px){.tour-lead .tour-cover{align-self:stretch;aspect-ratio:auto;min-height:440px}.tour-lead .tour-cover img{position:absolute;inset:0}}
+@media(max-width:799px){.tp-page:has(.tour-lead){padding-top:74px}.tour-lead .tour-cover{max-height:400px}}
