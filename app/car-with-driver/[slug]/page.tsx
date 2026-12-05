@@ -1,3 +1,4 @@
+import TourSuggestions from "@/components/TourSuggestions"
 import VehicleAlbums from "@/components/VehicleAlbums";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -114,6 +115,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
           </dl>
         </div>
       </section>
+    <div className="hl-shell"><TourSuggestions kind={vehicle.slug==="van"?"van":"car"} /></div>
 
       <section className="bg-white py-[clamp(52px,9vw,110px)]">
         <div className="hl-shell">

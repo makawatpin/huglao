@@ -1,3 +1,4 @@
+import TourSuggestions from "@/components/TourSuggestions"
 import { BorderRide } from "@/components/Contacts";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -176,6 +177,7 @@ export default function BorderPassVsPassportArticlePage() {
               <p>นครหลวงเวียงจันทน์มีจุดเที่ยวพอสำหรับทริปสั้น เช่น ประตูชัย พระธาตุหลวง วัดสีสะเกด วัดสีเมือง และย่านริมแม่น้ำโขง ส่วนวังเวียง น้ำงึม และเมืองเฟืองอยู่ในแขวงเวียงจันทน์ซึ่งอยู่นอกนครหลวง จึงต้องใช้พาสปอร์ต</p>
             </div>
           </section>
+    <TourSuggestions kind="border" />
 
           <section className="mt-14 rounded-[28px] bg-[#0a2d20] p-[clamp(26px,5vw,46px)] text-white">
             <span className="hl-kicker !text-[#efd276]">เดินทางกับเด็ก</span>

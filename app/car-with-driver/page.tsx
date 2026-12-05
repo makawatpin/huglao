@@ -1,3 +1,4 @@
+import TourSuggestions from "@/components/TourSuggestions"
 import CityServiceLinks from "@/components/CityServiceLinks";
 import CityPriceTables from "@/components/CityPriceTables";
 import VanCities from "@/components/VanCities";
@@ -121,6 +122,7 @@ export default function CarWithDriverPage() {
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "จองรถพร้อมคนขับ" }]}
       />
 
+      <div className="hl-shell"><a href="#private-trips" style={{display:"inline-block",padding:"12px",background:"#faf7ee",color:"#154637",borderRadius:12}}>เที่ยวค้างคืน? ดูแพ็กเกจรถพร้อมที่พัก ↓</a></div>
       <VanCities showSedan />
       <section style={{scrollMarginTop:96}} id="pricing" className="bg-[#efe8d9] py-[clamp(52px,9vw,110px)]">
         <div className="hl-shell">
@@ -130,6 +132,7 @@ export default function CarWithDriverPage() {
           <CityPriceTables />
         </div>
       </section>
+    <div className="hl-shell"><TourSuggestions kind="car" /></div>
       <VehicleAlbums />
 
       <section className="bg-white py-[clamp(52px,9vw,110px)]">
