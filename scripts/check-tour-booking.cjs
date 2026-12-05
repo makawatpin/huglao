@@ -57,9 +57,9 @@ const slugs = ["vang-vieng-2-days-1-night", "muang-feuang-2-days-1-night",
         }
         if(dir&&width===390){
           await p.evaluate(()=>Promise.all([...document.querySelectorAll("main img")].map(img=>{img.loading="eager";return img.decode()})));
-          await p.locator("#stay").screenshot({path:path.join(dir,"stay-"+i+".png")});
+          await p.evaluate(()=>document.querySelectorAll("body *").forEach(el=>{if(["fixed","sticky"].includes(getComputedStyle(el).position))el.style.visibility="hidden"}));await p.locator("#stay").screenshot({path:path.join(dir,"stay-"+i+".png")});
           await p.locator("#booking").screenshot({path:path.join(dir,"booking.png")});
-          await p.evaluate(()=>scrollTo(0,0));
+          await p.reload();await p.waitForLoadState("networkidle");await p.addStyleTag({content:"nextjs-portal{display:none!important}"});await p.evaluate(()=>Promise.all([...document.querySelectorAll("main img")].map(img=>{img.loading="eager";return img.decode()})));
           await p.screenshot({path:path.join(dir,(i+1)+".png"),fullPage:true});
         }
       }

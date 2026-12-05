@@ -7,7 +7,7 @@ export function fareSummary(t: Trip) {
   const sizes = rows.flatMap((a, j) => a.some(x => x.price === min) ? [j + 2] : []);
   const group = sizes.length === 1 ? String(sizes[0]) : sizes[0] + "–" + sizes[sizes.length - 1];
   return {
-    price: (t.slug === "vang-vieng-3-days-2-nights" ? "ราคาประมาณการเริ่มต้น " : "เริ่มต้น ") + money(min) + " บาท/คน",
+    price: "เริ่มต้น " + money(min) + " บาท/คน",
     terms: "รถตู้รับด่านฝั่งลาว · " + group + " คน",
   };
 }
