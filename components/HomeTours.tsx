@@ -1,5 +1,5 @@
-import {startingFare} from "@/data/tour-summary"
 "use client"
+import {startingFare} from "@/data/tour-summary"
 import Image from "next/image"
 import Link from "next/link"
 import {useParty,rideLabel,Picker,SelectedPrice} from "./TourCompare"
