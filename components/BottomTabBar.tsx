@@ -31,9 +31,9 @@ const TABS = [
     ),
   },
   {
-    label: "เส้นทาง",
-    href: "/travel-with-us",
-    match: (path: string) => path.startsWith("/travel-with-us"),
+    label: "แพ็กเกจ",
+    href: "/tours",
+    match: (path: string) => path.startsWith("/tours"),
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M6 3h9l3 3v15H6z" />
@@ -50,7 +50,7 @@ const LINE_ICON = (
 );
 
 export default function BottomTabBar() {
-  const pathname = usePathname();
+  const pathname = usePathname(); if(pathname.split("/")[1]==="tours" && pathname.split("/")[2])return null;
 
   return (
     <nav
@@ -61,7 +61,7 @@ export default function BottomTabBar() {
         paddingBottom: "calc(10px + env(safe-area-inset-bottom))",
       }}
     >
-      {TABS.map((tab) => {
+      {[TABS[0],TABS[2],TABS[1]].map((tab) => {
         const active = tab.match(pathname);
         return (
           <Link
