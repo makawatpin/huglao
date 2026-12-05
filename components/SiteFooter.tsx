@@ -16,6 +16,7 @@ const FOOTER_ROUTES = FOOTER_ROUTE_SLUGS.flatMap((slug) => ROUTE_GROUPS.filter((
 
 const INFORMATION_LINKS = [
   { href: "/car-with-driver/#city-services", label: "เหมารถตามเมือง" },
+  { href: "/tours/", label: "แพ็กเกจทัวร์" },
   { href: "/travel-with-us", label: "เที่ยวลาวกับ HUGLAO" },
   { href: "/car-with-driver/#pricing", label: "ราคารถพร้อมคนขับ" },
   { href: "/articles", label: "บทความเที่ยวลาว" },

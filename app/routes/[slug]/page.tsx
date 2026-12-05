@@ -1,3 +1,5 @@
+import TourLink from "next/link";
+import {trips,pathFor,duration} from "@/data/tours";
 import NamNgumStops from "@/components/NamNgumStops";
 import MuangFeuangGuide from "@/components/MuangFeuangGuide";
 import { JourneyReading } from "@/components/RouteReading";
@@ -230,6 +232,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       {route.slug === "vientiane-city" && <section className="city-section bg-[#f7f3e9]"><div className="hl-shell"><h2 className="city-heading">รู้จักสถานที่ก่อนแวะ</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{Object.values(LANDMARKS).map(p => <Link key={p.slug} href={`/articles/${p.slug}/`} className="flex items-center gap-4 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white p-3"><Image src={p.photos[0].src} alt={p.photos[0].alt} width={160} height={120} className="h-28 w-28 shrink-0 rounded-xl object-cover" /><div><h3 className="font-semibold text-[#0a2d20]">{p.name}</h3><p className="mt-2 text-sm leading-6 text-[#59645d]">ประวัติ ภาพ แผนที่ และข้อมูลเข้าชม</p><span className="mt-2 block text-sm font-semibold text-[#86611a]">อ่านก่อนแวะ →</span></div></Link>)}</div></div></section>}
       {isVangViengJourney && <VientianeVangViengSources />}
       <CityServiceLinks />
+    {trips.filter(t=>t.route===route.slug).map(t=><aside key={t.slug} className="hl-shell py-10"><TourLink className="hl-button-primary" href={pathFor(t)}>ดูแพ็กเกจรวมที่พัก {duration(t)} · {t.name}</TourLink></aside>)}
     </main>
   );
 }

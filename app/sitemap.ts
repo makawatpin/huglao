@@ -1,3 +1,4 @@
+import {trips} from "@/data/tours";
 import { TRANSFERS } from "@/data/transfers";
 import { PICKUP_GUIDES } from "@/data/pickup-guides";
 import type { MetadataRoute } from "next";
@@ -8,6 +9,7 @@ import { ROUTE_GROUPS, SERVICE_GROUPS, SITE, VEHICLE_GROUPS } from "@/data/site"
 export const dynamic = "force-static";
 
 const STATIC_PATHS = [
+  "/tours", ...trips.map(t=>"/tours/"+t.slug),
 "/services/train-ticket/vientiane-vang-vieng",
 "/services/train-ticket/vientiane-luang-prabang",
 "/services/train-ticket/vang-vieng-luang-prabang",

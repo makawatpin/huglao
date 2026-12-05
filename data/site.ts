@@ -15,6 +15,7 @@ export const SITE = {
 
 export const MAIN_NAV = [
   { href: "/", label: "หน้าแรก" },
+  { href: "/tours", label: "แพ็กเกจทัวร์" },
   { href: "/travel-with-us", label: "เที่ยวลาวกับเรา" },
   { href: "/car-with-driver", label: "จองรถเที่ยวลาว" },
   { href: "/van-laos", label: "รถตู้เที่ยวลาว" },

@@ -43,7 +43,7 @@ export default function SiteHeader() {
           </Link>
 
           <nav aria-label="เมนูหลัก" className="hidden items-center gap-5 xl:flex">
-            {MAIN_NAV.slice(1, 7).map((link) => (
+            {MAIN_NAV.slice(1).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
