@@ -18,10 +18,12 @@ export default function GoogleAnalytics() {
       const label = region?.querySelector("h1,h2,h3")?.textContent?.trim();
       const location = link.dataset.analyticsLocation || region?.dataset.placement ||
         region?.id || label || region?.tagName || "content";
+      const tour = window.location.pathname.match(/^\/tours\/([a-z0-9-]+)\/?$/);
       const details = {
+        ...(tour ? { service_type: "tour", tour_slug: tour[1] } : {}),
         page_path: window.location.pathname,
         link_location: location.slice(0,100),
-        button_label: link.innerText.trim().slice(0,80),
+        button_label: href.startsWith("tel:") ? "โทร" : link.innerText.trim().slice(0,80),
       };
 
       if (href.startsWith("tel:")) {

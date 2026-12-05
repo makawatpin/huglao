@@ -77,7 +77,7 @@ export default function BottomTabBar() {
         );
       })}
       <a
-        href={contactForPage(pathname,SITE.lineUrl)}
+        data-analytics-location="bottom_nav" href={contactForPage(pathname,SITE.lineUrl)}
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 flex flex-col items-center gap-[3px] pt-2 min-h-[44px] text-xs no-underline"

@@ -1,3 +1,4 @@
+import {StayDetails,BookingSteps} from "@/components/TourBooking"
 import TourCover from "@/components/TourCover"
 import {startingFare} from "@/data/tour-summary"
 import Image from "next/image"
@@ -6,7 +7,7 @@ import {notFound} from "next/navigation"
 import TourCards,{From} from "@/components/TourCards"
 import Calculator from "@/components/TourCalculator"
 import {trips,duration,pathFor,imageFor,border} from "@/data/tours"
-import {LINE_BOOKING_URL} from "@/data/booking"
+import {tourContact} from "@/data/booking"
 import {SITE} from "@/data/site"
 type Props={params:Promise<{slug:string}>}
 export const dynamicParams=false
@@ -22,6 +23,7 @@ export default async function Page(p:Props){
  ["รับที่หนองคายรวมค่าข้ามด่านไหม?",border],
  ["พักที่ไหนและรวมอาหารกี่มื้อ?",(i===3?"พักวังเวียงสองคืน วางแผนพักโรงแรมเดียวกัน โดยยืนยันชื่อโรงแรมและห้องว่างก่อนจอง":i===0?"พักวังเวียงหนึ่งคืน":i===1?"พักเมืองเฟืองหนึ่งคืน":"พักเมืองเฟืองคืนแรกและวังเวียงคืนที่สอง")+" รวมอาหารเช้าตามสิทธิ์ห้องพัก เลือกร้านและจ่ายมื้อกลางวันกับมื้อเย็นเอง ทีมจะแจ้งชื่อที่พักและประเภทห้องให้ตรวจสอบก่อนจอง ภาพประกอบแสดงบรรยากาศของเมือง"],
  ["ปรับจุดเที่ยวได้ไหม?","แจ้งจุดที่อยากไปและเวลาที่ต้องถึงจุดส่ง ทีมจะตรวจเส้นทาง รอบกิจกรรม และค่าใช้จ่ายเพิ่มเติมให้ก่อนยืนยัน หากฝนตกให้เลือกจุดพักในร่มและเลื่อนกิจกรรมทางน้ำตามสภาพหน้างาน"],
+ ["ต้องมัดจำเท่าไร ยกเลิกแล้วได้เงินคืนไหม?","ยอดมัดจำ กำหนดชำระ และการคืนเงินขึ้นกับใบเสนอราคาของแพ็กเกจตามวันเดินทาง ขอให้ทีมแจ้งเงื่อนไขเป็นลายลักษณ์อักษรก่อนโอน"],
  ["เริ่มจองอย่างไร?","แจ้งวันเดินทาง ประเภทรถ จำนวนผู้เดินทาง และเบอร์โทรผ่าน LINE OA ก่อนชำระเงินให้ตรวจจุดรับส่ง ห้องพัก วงเงินประกัน ยอดรวม เงื่อนไขมัดจำ การเลื่อนวันและการยกเลิกกับทีมงาน"]]
  const schema={"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":url+"#questions",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},{"@type":"TouristTrip",name:t.name+" "+duration(t),url,description:t.intro,image:SITE.website+imageFor(t.photo),provider:{"@type":"TravelAgency",name:"HUGLAO",url:SITE.website},itinerary:{"@type":"ItemList",itemListElement:t.days.map(([name,description],j)=>({"@type":"ListItem",position:j+1,name,description}))}},{"@type":"BreadcrumbList",itemListElement:[["หน้าแรก",SITE.website+"/"],["แพ็กเกจเที่ยวลาว",SITE.website+"/tours/"],[t.name,url]].map(([name,item],j)=>({"@type":"ListItem",position:j+1,name,item}))}]}
  return <main className="tp-page">
@@ -32,7 +34,7 @@ export default async function Page(p:Props){
 <Link href="/tours/">← แพ็กเกจเที่ยวลาว</Link>
 <p className="tour-caption">{t.coverLine} · ทริปส่วนตัว</p>
 <From trip={t}/>
-<a className="tp-line" href={LINE_BOOKING_URL}>ขอราคาผ่าน LINE OA</a> <a href="#tour-price">ดูราคากลุ่มของคุณ ↓</a>
+<a className="tp-line" data-analytics-location="tour_hero" href={tourContact(t)}>ขอราคาผ่าน LINE OA</a> <a href="#tour-price">ดูราคากลุ่มของคุณ ↓</a>
 <p>{t.intro}</p>
 </div>
 </header>
@@ -66,12 +68,14 @@ export default async function Page(p:Props){
 </div>
 </article>)}<Link href={'/routes/'+t.route+'/'}>ดูเส้นทางและราคาเฉพาะรถพร้อมคนขับ →</Link>
 </section>
+ <StayDetails trip={t}/>
+ <BookingSteps/>
  <section id="questions" className="tp-box">
 <h2>ก่อนออกเดินทาง</h2>{faq.map(([q,a])=>
 <details key={q}>
 <summary>{q}</summary>
 <p>{a}</p>
-</details>)}<a className="tp-line" href={LINE_BOOKING_URL}>ขอราคาผ่าน LINE OA</a>
+</details>)}<a className="tp-line" data-analytics-location="tour_faq" href={tourContact(t)}>ขอราคาผ่าน LINE OA</a>
 </section>
 <TourCards exclude={t.slug}/>
 </main>
