@@ -1,3 +1,4 @@
+import TravelDecision from "@/components/TravelDecision"
 import TourSuggestions from "@/components/TourSuggestions"
 import { BorderRide } from "@/components/Contacts";
 import type { Metadata } from "next";
@@ -174,9 +175,9 @@ export default function BorderPassVsPassportArticlePage() {
             <h2 className="mt-5 font-serif-th text-[clamp(2rem,4vw,3.2rem)] font-bold text-[#071d13]">บัตรผ่านแดนเที่ยวได้ที่ไหน อยู่ได้กี่วัน</h2>
             <div className="mt-6 space-y-5 text-[1.04rem] leading-8 text-[#4f5d54]">
               <p>บัตรผ่านแดนชั่วคราว (Temporary Border Pass) ใช้ได้เฉพาะเขตนครหลวงเวียงจันทน์ หรือพื้นที่ตามข้อตกลงของแต่ละด่านชายแดน สำหรับผู้ที่ข้ามที่ด่านหนองคาย พื้นที่ที่เที่ยวได้คือนครหลวงเวียงจันทน์ และพำนักใน สปป. ลาว ได้ครั้งละไม่เกิน 3 วัน</p>
-              <p>นครหลวงเวียงจันทน์มีจุดเที่ยวพอสำหรับทริปสั้น เช่น ประตูชัย พระธาตุหลวง วัดสีสะเกด วัดสีเมือง และย่านริมแม่น้ำโขง ส่วนวังเวียง น้ำงึม และเมืองเฟืองอยู่ในแขวงเวียงจันทน์ซึ่งอยู่นอกนครหลวง จึงต้องใช้พาสปอร์ต</p>
             </div>
           </section>
+          <TravelDecision kind="docs"/>
     <TourSuggestions kind="border" />
 
           <section className="mt-14 rounded-[28px] bg-[#0a2d20] p-[clamp(26px,5vw,46px)] text-white">

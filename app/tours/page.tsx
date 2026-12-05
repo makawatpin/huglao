@@ -1,3 +1,4 @@
+import TravelDecision from "@/components/TravelDecision"
 import Link from "next/link"
 import TourCards from "@/components/TourCards"
 import {SITE} from "@/data/site"
@@ -11,15 +12,13 @@ export default function Page(){
 <header className="tp-hero">
 <div>
 <small>HUGLAO · PRIVATE TRIPS</small>
-<h1>มีเวลาเที่ยวลาวกี่วัน?</h1>
+<h1>ทัวร์วังเวียงและเมืองเฟือง 2–3 วัน</h1>
 <p>เลือกจำนวนคนและจุดรับ เพื่อดูราคาต่อคนและยอดรวมทั้งกลุ่ม</p>
+<Link href="#trip-guide">ยังเลือกไม่ได้? ดูวิธีเลือกเมืองและจำนวนคืน ↓</Link>
 </div>
 </header>
 <TourCards eager/>
-<section className="tp-box">
-<h2>มีสามวัน เลือกพักที่ไหนดี?</h2>
-<p>ถ้าอยากเที่ยววังเวียงเต็มวันโดยไม่ย้ายโรงแรม ให้พักวังเวียงทั้งสองคืน ถ้าอยากตื่นริมแม่น้ำลิกด้วย ให้แบ่งพักเมืองเฟืองและวังเวียงเมืองละคืน</p>
-</section>
+<div className="hl-shell"><TravelDecision kind="compare"/></div>
 <section className="tp-box">
 <h2>เลือกรถและจุดรับ</h2>
 <p>2–3 คนใช้ SUV รับด่านฝั่งลาวเท่านั้น 4 คนเปรียบเทียบ SUV กับรถตู้ได้ ส่วน 5–10 คนใช้รถตู้พร้อมไกด์ รับฝั่งลาวหรือหนองคาย</p>

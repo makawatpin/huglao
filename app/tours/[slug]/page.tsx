@@ -8,7 +8,7 @@ import {notFound} from "next/navigation"
 import TourCards,{From} from "@/components/TourCards"
 import Calculator from "@/components/TourCalculator"
 import {trips,duration,pathFor,imageFor,border} from "@/data/tours"
-import {TripLine} from "@/components/TourCompare"
+import {TripLine,SelectedPrice} from "@/components/TourCompare"
 import {SITE} from "@/data/site"
 type Props={params:Promise<{slug:string}>}
 export const dynamicParams=false
@@ -24,6 +24,8 @@ export async function generateMetadata(p:Props){const t=await getTrip(p),title="
 export default async function Page(p:Props){
  const t=await getTrip(p),i=trips.indexOf(t),url=SITE.website+pathFor(t)
  const faq=[
+ ["เดินทาง 4 คน เลือกรถแบบไหนดี?","ถ้านัดรับฝั่งลาวและอยากเที่ยวกันเอง เลือก SUV พร้อมคนขับได้ ถ้าต้องการไกด์หรือให้ไปรับที่หนองคาย ให้เลือกรถตู้ ลองเปลี่ยนประเภทรถในตารางเพื่อเทียบยอดทั้งกลุ่ม"],
+ ["ดูห้องพักก่อนมัดจำได้ไหม?","ได้ แจ้งวันเดินทางทาง LINE OA ทีมจะตรวจห้องว่างและส่งภาพที่พักระดับ 3 ดาวขึ้นไป พร้อมแผนเที่ยวและยอดรวมให้พิจารณาก่อนมัดจำ 50% ส่วนที่เหลือชำระหลังจบทริป"],
  ["ทัวร์"+t.name+" "+duration(t)+" ราคาเท่าไร?",startingFare(t)+" ราคานี้รวมรถตู้พร้อมไกด์และที่พัก ค่าเข้า กิจกรรม และอาหารนอกเหนือจากอาหารเช้าที่โรงแรมจ่ายแยก ช่วงเทศกาลและวันหยุดยาวให้ตรวจราคาอีกครั้ง"],
  ["แพ็กเกจรวมไกด์ทุกกลุ่มไหม?","รถตู้สำหรับ 4–10 คนรวมไกด์ ส่วน SUV สำหรับ 2–4 คนรับที่ด่านฝั่งลาว มีคนขับและขอราคาไกด์เพิ่มได้"],
  ["ต้องจองล่วงหน้ากี่วัน?","สอบถามได้ทุกวัน ไม่มีจำนวนวันขั้นต่ำ ทีมตรวจรถและห้องว่างตามวันที่เลือก หากใบเสนอราคาเกิน 7 วัน ต้องตรวจราคาและความพร้อมอีกครั้งก่อนโอน"],
@@ -42,12 +44,14 @@ export default async function Page(p:Props){
 <div>
 <Link href="/tours/">← แพ็กเกจเที่ยวลาว</Link>
 <p className="tour-caption">{t.coverLine} · ทริปส่วนตัว</p>
-<From trip={t}/>
+<SelectedPrice index={i} fallback={<From trip={t}/>}/>
 <TripLine index={trips.indexOf(t)} location="tour_hero"/> <a href="#tour-price">ดูราคากลุ่มของคุณ ↓</a>
 <p>{t.intro}</p>
 </div>
 </header>
  <Calculator index={i}/>
+ <nav className="tp-box" aria-label="คู่มือก่อนจอง"><Link href="/articles/laos-private-trip-budget/">ค่าใช้จ่ายที่ควรเผื่อเพิ่ม</Link> · <Link href="/articles/vang-vieng-or-muang-feuang/">เทียบสองเมืองก่อนเลือกทริป</Link></nav>
+ <section className="tp-box"><h2>ตัวอย่างจุดแวะตามเส้นทาง</h2><div className="grid grid-cols-2 gap-3">{(i===1?[["muang-feuang/rice-fields","ทุ่งนาเมืองเฟือง"],["muang-feuang/limestone-fields","แนวเขาหินปูนเมืองเฟือง"]]:[[i===2?"muang-feuang/riverside-terrace":"tham-chang-vang-vieng/orange-bridge",i===2?"ระเบียงริมน้ำลิก":"สะพานส้มบริเวณถ้ำจัง"],["blue-lagoon-3-vang-vieng/waterside-seating","มุมนั่งพักริมน้ำที่บลูลากูน 3"]]).map(([img,alt])=><figure key={img}><Image src={imageFor(img)} width={600} height={400} alt={alt} className="aspect-[4/3] w-full rounded-xl object-cover"/><figcaption className="mt-2 text-sm">{alt}</figcaption></figure>)}</div><p>เลือกวันเดินทางแล้วทัก LINE เพื่อดูภาพห้องพักที่ว่างจริงก่อนมัดจำ</p></section>
  {i!==3&&<section className="tp-box">
 <h2>อ่านก่อนเลือกจุดแวะ</h2>{i!==0&&<p>
 <Link href="/articles/muang-feuang-day-or-overnight/">ไปเมืองเฟืองวันเดียวหรือค้างคืนริมน้ำลิกดี?</Link>

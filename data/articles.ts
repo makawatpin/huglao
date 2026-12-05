@@ -1,3 +1,4 @@
+import {guides} from "./trip-guides"
 import { readings } from "./route-reading";
 import { getMedia } from "./media";
 import { NEW_PLACE_ARTICLES } from "./new-place-articles";
@@ -30,6 +31,7 @@ export function getArticleCategory(article: ArticlePreview): ArticleCategory {
 }
 
 export const LOCAL_ARTICLES: ArticlePreview[] = [
+  ...guides,
   ...Object.entries(readings).map(([slug, guide]): ArticlePreview => ({ slug, title: guide.title, excerpt: guide.intro, cover: getMedia(guide.media).src, coverAlt: getMedia(guide.media).alt, category: "ที่เที่ยว", author: "HUGLAO", publishDate: "23 พฤศจิกายน 2569", tags: ["เที่ยวลาว"] })),
   { title: "บลูลากูน 3 วังเวียง และจุดชมวิว Pha Boun", slug: "blue-lagoon-3-vang-vieng", category: "ที่เที่ยว", cover: "/images/blue-lagoon-3-vang-vieng/lagoon-and-mountains.webp", coverAlt: "สระบลูลากูน 3 กับแนวภูเขาและพื้นที่พักริมสระ", author: "HUGLAO", publishDate: "12 พฤศจิกายน 2569", tags: ["วังเวียง", "บลูลากูน 3", "จุดชมวิว"], excerpt: "แวะเล่นน้ำ พักริมสระ และเดินขึ้นจุดชมวิว พร้อมแผนที่และข้อควรรู้ก่อนจัดแผนเที่ยว" },
   ...Object.entries(NEW_PLACE_ARTICLES).map(([slug,p]): ArticlePreview => ({title:p.title,slug,cover:p.photos[0].src,coverAlt:p.photos[0].alt,author:"HUGLAO",publishDate:"8 พฤศจิกายน 2569",tags:["เวียงจันทน์"],category:p.category,excerpt:p.description})),

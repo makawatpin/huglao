@@ -26,7 +26,10 @@ export default function GoogleAnalytics() {
         button_label: href.startsWith("tel:") ? "โทร" : link.innerText.trim().slice(0,80),
       };
 
-      if (href.startsWith("tel:")) {
+      const destination = link.origin === window.location.origin && link.pathname.match(/^\/tours\/([a-z0-9-]+)\/?$/);
+      if (destination) {
+        trackEvent("tour_select", { ...details, service_type: "tour", tour_slug: destination[1] });
+      } else if (href.startsWith("tel:")) {
         trackEvent("phone_click", { ...details, contact_person: link.dataset.contact || "other" });
       } else if (["lin.ee", "line.me"].includes(link.hostname)) {
         trackEvent("line_click", details);

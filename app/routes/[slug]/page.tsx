@@ -1,3 +1,4 @@
+import TravelDecision from "@/components/TravelDecision"
 import TourLink from "next/link";
 import {trips,pathFor,duration} from "@/data/tours";
 import NamNgumStops from "@/components/NamNgumStops";
@@ -106,6 +107,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>}
 
+      {(route.slug==="vientiane-muang-feuang"||route.slug==="muang-feuang-vang-vieng")&&<div className="hl-shell"><TravelDecision kind={route.slug==="vientiane-muang-feuang"?"day":"onward"}/></div>}
       {isVangViengJourney ? <VientianeVangViengGuide /> : route.slug === "vientiane-muang-feuang" ? <MuangFeuangGuide /> : route.slug === "vientiane-nam-ngum" ? <NamNgumStops /> : journeys[route.slug] ? <JourneyReading slug={route.slug} /> : <section className="bg-white py-[clamp(52px,9vw,110px)]">
         <div className="hl-shell grid gap-7 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-10">
           <div>

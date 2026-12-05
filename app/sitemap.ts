@@ -34,6 +34,8 @@ const STATIC_PATHS = [
   "/travel-with-us",
   "/van-laos",
   "/articles",
+  "/articles/vang-vieng-or-muang-feuang",
+  "/articles/laos-private-trip-budget",
   "/articles/farsai-mookata-vientiane",
   "/articles/patuxai-vientiane",
   "/articles/pha-that-luang-vientiane",
