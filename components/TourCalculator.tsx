@@ -1,44 +1,65 @@
 "use client"
-import {useState,useEffect} from "react"
 import Image from "next/image"
-import {Picker,PriceTable,useParty,rideLabel} from "./TourCompare"
+import {useEffect,useState,useSyncExternalStore} from "react"
+import {Picker,SelectedPrice,TripLine,useParty,rideLabel} from "./TourCompare"
+import {StayDetails,BookingSteps} from "./TourBooking"
+import {trips,money,imageFor,border,duration} from "@/data/tours"
+import library from "@/data/tour-library.json"
 import prices from "@/data/tour-prices.json"
-import {trips,imageFor,money,duration} from "@/data/tours"
-import {startingFare} from "@/data/tour-summary"
-import {lineBase} from "@/data/booking"
 import {trackEvent} from "@/lib/analytics"
-import {plans,stops,extras,routeInfo,dayInfo} from "@/data/programs"
+import "./journey.css"
 
+const sites:Record<string,string[]>=library.places
+const listen=(fn:()=>void)=>{window.addEventListener("hashchange",fn);window.addEventListener("popstate",fn);return()=>{window.removeEventListener("hashchange",fn);window.removeEventListener("popstate",fn)}}
+const snapshot=()=>location.hash+"|"+location.search
+const photo=(src:string,alt:string,first=false)=><Image src={src} width={760} height={475} alt={alt} priority={first} />
+const ideas=[
+ ["บอลลูนและพารามอเตอร์","ลอยชมแนวเขาจากบอลลูน หรือบินคู่กับนักบินพารามอเตอร์ รอบบินขึ้นกับสภาพลม","balloon"],
+ ["ถ้ำนางฟ้าและสะพานฟ้า","ลองจัดวันเที่ยวฝั่งเหนือ แวะถ้ำและถ่ายรูปสะพาน แล้วยังเลือกซิปไลน์ได้ตามรอบ",""],
+ ["บักกี้ชมชนบท","แบ่งเวลาครึ่งวันออกไปตามทางชนบทกับกลุ่มเพื่อน","buggy"],
+ ["ผาหอคำและผาเงิน","ถ้าอยากเปลี่ยนจากผาหนามไซ ลองถามถึงผาหอคำหรือจุดแรกของผาเงิน ทางยังมีช่วงชัน",""],
+ ["แฟรี่ คาเฟ่","เดินชมสวนดอกไม้ตามฤดู แล้วพักที่ระเบียงมองแนวเขา","fairy"],
+ ["วิวสวยโดยไม่ขึ้นผา","เลือกทางไม้กลางทุ่งที่ The Mini Cafe หรือชมแสงเย็นจากดาดฟ้าในเมือง","mini"],
+ ["ล่องน้ำลิก","แบ่งช่วงบ่ายไว้ชมแนวผาจากเรือ หากระดับน้ำไม่เหมาะเลือกพักริมฝั่ง","boat"],
+ ["เช้าในเมืองเฟือง","ร่วมตักบาตรทางน้ำตามรอบชุมชน แล้วค่อยออกไปชมทุ่งนา","morning"]]
 export default function Calculator({index:i}:{index:number}){
- const t=trips[i],list=plans[i],{n,vehicle}=useParty()
- const [id,set]=useState(0),[edits,edit]=useState<Record<string,boolean>>({}),[date,D]=useState(""),[phone,P]=useState(""),[note,N]=useState("")
- useEffect(()=>{function sync(){const k=list.findIndex(p=>"#"+p[0]===location.hash.replace(/(\d)$/,m=>list.some(a=>"#"+a[0]===location.hash)?m:""));if(k>=0)set(k)}sync();window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync)},[list])
- const [key,title,...days]=list[id],original=days.join(" ").split(" ")
- const allowed=Object.keys(stops).filter(k=>i===1?!'river cave blue near hill kayak buggy balloon mini cafe lake dinner resort'.split(' ').includes(k):i===2||!'wat lik boat field local'.split(' ').includes(k))
- const on=(k:string)=>edits[key+k]??original.includes(k)
- const labels=(ks:string[])=>ks.map(k=>stops[k][0]).join(" · ")||"ไม่มี"
- const price=prices[i][n-2]?.find(r=>r.vehicle===vehicle)?.price,total=price?price*n:0
- const msg=[t.name+" "+duration(t),"โปรแกรม "+title,"วันที่ "+(date||"ยังไม่กำหนด"),n===11?"11 คนขึ้นไป":n?n+" คน":"รอยืนยันจำนวนคน",vehicle?rideLabel(vehicle):"ขอคำแนะนำรถและจุดรับ","เพิ่ม "+labels(allowed.filter(k=>on(k)&&!original.includes(k))),"ตัด "+labels(original.filter(k=>!on(k))),total?"ราคาพื้นฐาน "+money(total)+" บาท ยังไม่รวมรายการเสริม":"ขอราคา",phone&&"โทร "+phone,note,"ขอเช็กวันว่าง ที่พัก และแผนก่อนจอง"].filter(Boolean).join("\n")
- const href=lineBase+encodeURIComponent(msg)
- const photo=(path:string,alt:string)=><Image src={imageFor(path)} alt={alt} width={640} height={400}/>
- const groups=extras.map(s=>s.split(" "));groups.unshift(allowed.filter(k=>!groups.flat().includes(k)))
- return <section className="hp plan" id="programs"><h2>อยากเที่ยวแบบไหน?</h2><p>เลือกแผนตั้งต้น แล้วปรับจุดแวะให้เข้ากับกลุ่มของคุณ</p>
- <div className="hpGrid">{list.map(([slug,name,...ds],j)=>{
- const pic=ds.join(" ").split(" ").map(k=>stops[k][3]).find(Boolean)||t.days[j%t.days.length][2]
- return <a key={slug} href={"#"+slug} aria-current={id===j?"true":undefined} onClick={()=>{set(j);trackEvent("program_select",{tour_slug:t.slug,program:slug})}}>{photo(pic,"")}<b>{id===j?"✓ ":""}{name}</b></a>})}</div>
- {list.map(([slug,name,...ds],j)=><article id={slug} key={slug} hidden={id!==j}><h2>{name}</h2><p>{routeInfo[i]}</p><small>แผนตัวอย่างหลังผ่านด่าน เวลาและลำดับปรับตามวันจริง หากฝนตกเปลี่ยนกิจกรรมกลางแจ้งเป็นคาเฟ่หรือพักที่โรงแรม</small>
- <nav>{ds.map((_,d)=><a key={d} href={"#"+slug+d}>วันที่ {d+1}</a>)}</nav>
- {ds.map((s,d)=><section key={d} id={slug+d}><h3>วันที่ {d+1} · {d===ds.length-1?"เดินทางกลับ":i===1||i===2&&!d?"พักเมืองเฟือง":"พักวังเวียง"}</h3><p>{dayInfo(i,d,d===ds.length-1)}</p>
- <ol>{s.split(" ").map(k=>{const [l,h,u,p]=stops[k];return <li key={k}><b>{l}{id===j&&!on(k)?" · ขอข้ามจุดนี้":""}</b>{p&&photo(p,l+" และบรรยากาศโดยรอบ")}<p>{h}</p>{u&&<a href={"/articles/"+u+"/"}>อ่านเพิ่มเติมเรื่อง{l} →</a>}</li>})}</ol></section>)}</article>)}
- <h2>ปรับแผนของคุณ</h2><p>เอาเครื่องหมายออกเพื่อข้ามจุดเดิม หรือติ๊กเพิ่มเพื่อให้ทีมจัดเส้นทาง การตัดจุดไม่ลดราคาพื้นฐานอัตโนมัติ</p>
- {groups.map((ks,j)=><details key={j}><summary>{["สถานที่","กิจกรรม · สอบถามราคา","ร้านอาหารและคาเฟ่"][j]} · เลือก {ks.filter(k=>allowed.includes(k)&&on(k)).length}</summary>{ks.filter(k=>allowed.includes(k)).map(k=><label key={k} className="hpOption"><input type="checkbox" checked={on(k)} onChange={e=>{edit({...edits,[key+k]:e.target.checked});trackEvent("activity_select",{tour_slug:t.slug,program:key,item_id:k,selected:Number(e.target.checked)})}}/>{stops[k][3]&&photo(stops[k][3],"")}<span>{stops[k][0]}<small>{stops[k][1]}</small></span></label>)}</details>)}
- <p>ทีมตรวจเวลาและแจ้งส่วนต่างสำหรับเส้นทางพิเศษก่อนจอง โรงแรม 3 ดาวขึ้นไป ส่งภาพและเสนอห้องผ่าน LINE ก่อนมัดจำ</p>
- <section id="tour-price"><h2>ราคาสำหรับกลุ่มของคุณ</h2><Picker index={i}/>
- <div className="hpBill" aria-live="polite">{total?<><strong>{money(price!)} บาท/คน</strong><p>{rideLabel(vehicle)} · {n===3?"1 ห้องพร้อมเตียงเสริม":Math.ceil(n/2)+" ห้อง"} ต่อคืน</p><b>รวม {n} คน {money(total)} บาท</b><p>มัดจำ 50% {money(total/2)} บาท หลังยืนยันแผน ส่วนที่เหลือชำระหลังจบทริป</p></>:n===11?"ขอราคาพิเศษผ่าน LINE":n?"เลือกรถและจุดรับเพื่อดูยอดรวม":startingFare(t)}</div>
- <p>รวมรถ ที่พัก อาหารเช้า น้ำดื่ม และประกัน ค่าเข้า กิจกรรม มื้อกลางวันและเย็นจ่ายเอง วันหยุดและเทศกาลโปรดเช็กราคาอีกครั้ง</p>
- <PriceTable index={i}/><a href="#booking">อ่านเงื่อนไขการจอง</a>
- <h3>ขอแผนและภาพที่พัก</h3><label>วันเริ่มทริป · เว้นว่างได้<input type="date" value={date} onChange={e=>D(e.target.value)}/></label><label>เบอร์โทร · ไม่บังคับ<input type="tel" maxLength={24} value={phone} onChange={e=>P(e.target.value)}/></label><label>ความต้องการเพิ่มเติม<textarea maxLength={300} value={note} onChange={e=>N(e.target.value)}/></label>
- <details><summary>ตรวจข้อความก่อนเปิด LINE</summary><p style={{whiteSpace:"pre-line"}}>{msg}</p></details>
- <button className="hpSend" onClick={()=>{trackEvent("line_click",{placement:"tour_plan",tour_slug:t.slug});window.open(href,"_blank","noopener,noreferrer")}}>ส่งแผนที่เลือกผ่าน LINE</button><small>ตรวจข้อความแล้วกดส่งใน LINE อีกครั้ง</small></section>
- <div className="hpDock"><span>{total?"รวม "+money(total):n?"เช็กราคา":startingFare(t).split(" · ")[0]}{total?" บาท":""}</span><a data-analytics-location="tour_dock" href="#tour-price">{total?"ดูยอดและส่ง LINE":"เลือกกลุ่มและดูราคา"}</a></div></section>
+ const t=trips[i],list=library.plans[i],nights=t.days.length-1
+ const {n,vehicle,update}=useParty()
+ const route=useSyncExternalStore(listen,snapshot,()=>"|")
+ const [hash,search]=route.split("|"),selected=new URLSearchParams(search).get("program")
+ const j=Math.max(0,list.findIndex(a=>hash==="#"+a.slug||(!list.some(b=>hash==="#"+b.slug)&&selected===a.slug)))
+ const current=list[j],letter="ABCD"[j],fare=prices[i][n-2]?.find(x=>x.vehicle===vehicle)?.price
+ const [copied,setCopied]=useState(""),[meal,M]=useState("150"),[fees,F]=useState("0")
+ useEffect(()=>{if(location.hash==="#"+current.slug)document.getElementById(current.slug)?.scrollIntoView()},[current.slug])
+ function choose(slug:string){const u=new URL(location.href);u.searchParams.set("program",slug);u.hash=slug;history.pushState(history.state,"",u);window.dispatchEvent(new Event("hashchange"));setCopied("");trackEvent("program_select",{tour_slug:t.slug,program:slug})}
+ async function share(){const u=new URL(location.href);u.hash=current.slug;u.searchParams.set("program",current.slug);try{await navigator.clipboard.writeText(u.href);setCopied("คัดลอกลิงก์แล้ว")}catch{setCopied(u.href)}}
+ const options=i===1?[6,7]:i===2?[6,7,4,1]:[0,1,2,3,4,5]
+ const highlights=Array.from(new Set(current.days.flat().map(x=>x.k).filter(k=>sites[k][2]&&!["f","pho"].includes(k)))).slice(0,4)
+ return <div className="journey" data-active-program={letter}>
+ <section className="jrHero">
+ {photo(imageFor(t.photo),t.alt,true)}
+ <div><span>ทัวร์ส่วนตัว · {duration(t)}</span><h1>{t.coverTitle}</h1>รถพร้อมคนขับ · ที่พัก 3 ดาวขึ้นไป · อาหารเช้า {nights} มื้อ</div>
+ </section>
+ <div className="jrBand"><SelectedPrice index={i} fallback={null}/><small>ราคาปกติ ค่าเข้า กิจกรรม และมื้อกลางวันกับเย็นจ่ายเอง</small><div className="jrActions"><a href="#tour-price">เทียบราคาตามจำนวนคน</a><TripLine index={i} location="tour_hero"/></div></div>
+ <p className="jrIntro">{library.intros[i]}</p>
+ <section id="programs"><h2>อยากเที่ยวแบบไหน?</h2><p>ดูเส้นทางตัวอย่างได้ {list.length} แบบ ราคาพื้นฐานเท่ากันสำหรับจำนวนคน รถ และจุดรับเดียวกัน</p>
+ <div className="jrGrid">{list.map((a,k)=><a key={a.slug} href={"?program="+a.slug+"#"+a.slug} aria-current={k===j?"true":undefined} onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(a.slug);requestAnimationFrame(()=>document.getElementById(a.slug)?.scrollIntoView())}}>{photo(imageFor(sites[a.cover][2]),sites[a.cover][0])}<div><small>โปรแกรม {"ABCD"[k]} {k===j?"✓":""}</small><strong>{a.name}</strong><span>{a.about}</span></div></a>)}</div></section>
+ {list.map((a,k)=><article key={a.slug} id={a.slug} hidden={k!==j}><small>โปรแกรม {"ABCD"[k]} · {duration(t)}</small><h2>{a.name}</h2>
+ {k===j&&<><div className="jrChips">{highlights.map(h=><span key={h}>{sites[h][0]}</span>)}</div><button onClick={share}>คัดลอกลิงก์โปรแกรมนี้</button><small role="status">{copied}</small></>}
+ <h2>แผนการเดินทาง</h2><p>เวลาโดยประมาณ เริ่มหลังผ่านด่านฝั่งลาว ปรับตามจุดรับ สภาพอากาศ และเวลาเดินทางกลับ ทีมยืนยันเวลารถช่วงเย็นและค่าใช้จ่ายก่อนจอง</p>
+ {a.days.map((day,d)=><details className="jrDay" key={d} open={d===0}><summary>วันที่ {d+1} · {d===nights?"กลับเวียงจันทน์":i===1||i===2&&d===0?"เมืองเฟือง":"วังเวียง"}<small>{day[0].t}–{day[day.length-1].t} น. · {day.filter(o=>sites[o.k][2]&&o.k!=="f").slice(0,3).map(o=>sites[o.k][0]).join(" · ")||"พักผ่อนตามแผน"}</small></summary>
+ <ol>{day.map(({k:key,t:time,stay},idx)=>{const [title,desc,img,link]=sites[key];return <li key={idx}><time>{time} น.</time><h3>{title}</h3><p>{desc}</p>{img&&photo(imageFor(img),title)}{stay>0&&<small>ประมาณ {stay} นาที </small>}{link&&<a href={link.replace(/^https:\/\/www\.huglao\.com/,"")}>อ่านเพิ่มเติมเกี่ยวกับ{title}</a>}</li>})}</ol><p>{d===nights?"หากต้องต่อรถหรือเครื่องบิน แจ้งเวลานัดส่งเพื่อวางแผนขากลับ":'คืนนี้พัก'+(i===1||i===2&&d===0?'เมืองเฟือง':'วังเวียง')+' รวมอาหารเช้าวันถัดไป'}</p></details>)}
+ <a href="#programs">กลับไปดูโปรแกรมอื่น ↑</a></article>)}
+ <section><h2>อยากแวะที่อื่นด้วยไหม?</h2><p>ถ้าอยากเที่ยวช้าลงหรือแวะเพิ่ม ทักมาคุยได้เลย เราช่วยดูว่าจุดไหนไปด้วยกันได้ในวันเดียว</p><div className="jrGrid">{options.map(id=>{const [title,desc,key]=ideas[id];return <div key={id}>{key&&photo(imageFor(sites[key][2]),sites[key][0])}<div><strong>{title}</strong>{desc}</div></div>})}</div><TripLine index={i} location="tour_ideas"/></section>
+ <section><h2>รถและที่พักสำหรับกลุ่มคุณ</h2><div className="jrGrid">{[["/assets/huglao-suv-vinfast-front-branded.webp","SUV · 2–4 คน"],["/assets/huglao-hiace-front-quarter.webp","รถตู้ · 4–10 คน"],...(i!==1?[[imageFor("trip13/stayV"),"ตัวอย่างห้องวังเวียง"]]:[]),...([1,2].includes(i)?[[imageFor("trip13/stayM"),"ตัวอย่างห้องเมืองเฟือง"]]:[])].map(([src,label])=><figure key={src}>{photo(src,label)}<figcaption>{label}</figcaption></figure>)}</div><small>ภาพตัวอย่าง รถ ห้องพัก และวิวขึ้นกับวันเดินทาง</small><StayDetails trip={t}/></section>
+ <section id="tour-price"><h2>ราคาสำหรับกลุ่มของคุณ</h2><Picker index={i}/><div className="jrBand" aria-live="polite"><SelectedPrice index={i} fallback={null}/>{fare&&<small>เฉลี่ย {money(Math.round(fare/t.days.length))} บาท/คน/วัน ก่อนค่าใช้จ่ายแยก</small>}</div>
+ <p>ราคาปกติสำหรับทริปส่วนตัว วันหยุดและเทศกาลกรุณายืนยันอีกครั้ง</p>
+ <table><caption>เปรียบเทียบราคา · บาทต่อคน</caption><thead><tr><th>คน</th><th>SUV<br/>ด่านลาว</th><th>รถตู้<br/>ด่านลาว</th><th>รถตู้<br/>หนองคาย</th></tr></thead><tbody>{prices[i].map((rows,b)=><tr key={b}><th>{b+2}</th>{["SUV ลาว","ตู้ ลาว","ตู้ หนองคาย"].map(v=>{const row=rows.find(x=>x.vehicle===v);return <td key={v}>{row?<button aria-label={(b+2)+" คน "+rideLabel(v)+" "+money(row.price)+" บาท"} aria-pressed={n===b+2&&vehicle===v} onClick={()=>{update(b+2,v);document.getElementById("tour-price")?.scrollIntoView()}}>{money(row.price)}</button>:"—"}</td>})}</tr>)}</tbody></table>
+ {fare&&<details><summary>ลองคำนวณงบกินและเที่ยวเพิ่ม</summary><label>ค่าอาหารต่อมื้อ (บาท/คน) <input type="number" min="0" value={meal} onChange={e=>M(e.target.value)}/></label><label>ค่าเข้าและกิจกรรมทั้งทริป (บาท/คน) <input type="number" min="0" value={fees} onChange={e=>F(e.target.value)}/></label><p>รวมประมาณ {money(fare+Math.max(0,+meal)*(2*nights+1)+Math.max(0,+fees))} บาท/คน รวมอาหารที่จ่ายเอง {2*nights+1} มื้อ ตัวเลขตัวอย่าง ยังไม่รวมค่าข้ามด่านและบริการเพิ่ม</p></details>}
+ <h3>รวมในราคา</h3><p>รถส่วนตัว คนขับ น้ำมันหรือค่าไฟ ทางด่วน ที่พัก อาหารเช้า และประกันการเดินทาง รถตู้มีไกด์ ส่วน SUV ไม่มีไกด์</p>
+ <h3>ค่าใช้จ่ายแยก</h3><p>ค่าเข้าชม กิจกรรม อาหารกลางวันและเย็น เครื่องดื่ม และค่าใช้จ่ายส่วนตัว ทิปตามสมัครใจ</p><p>{border}</p><TripLine index={i} location="tour_price"/></section>
+ <section><h2>เที่ยวกับฮักลาว</h2><p>เดินทางเฉพาะกลุ่มของคุณ เลือกร้านอาหารได้เอง และดูภาพห้องจริงที่ทีมเสนอก่อนจอง หากอยากเปลี่ยนเส้นทาง เราจะแจ้งเวลาและส่วนต่างให้ทราบก่อน</p></section>
+ <BookingSteps/>
+ <div className="jrDock"><a href="#tour-price">{letter} · {n===11?"11+":n} คน<br/><b>{fare?money(fare)+" บาท/คน":"ดูราคา"}</b></a><TripLine index={i} location="tour_mobile"/></div>
+ </div>
 }

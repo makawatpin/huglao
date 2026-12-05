@@ -20,7 +20,7 @@ export default function GoogleAnalytics() {
         region?.id || label || region?.tagName || "content";
       const tour = window.location.pathname.match(/^\/tours\/([a-z0-9-]+)\/?$/);
       const details = {
-        ...(tour ? { service_type: "tour", tour_slug: tour[1] } : {}),
+        ...(tour ? { service_type: "tour", tour_slug: tour[1], tour_program: document.querySelector("[data-active-program]")?.getAttribute("data-active-program") || "overview" } : {}),
         page_path: window.location.pathname,
         link_location: location.slice(0,100),
         button_label: href.startsWith("tel:") ? "โทร" : link.innerText.trim().slice(0,80),
