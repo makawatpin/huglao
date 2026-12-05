@@ -1,3 +1,4 @@
+import RelatedTours from "@/components/RelatedTours";
 import { PhoneMenu } from '@/components/Contacts';
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -48,6 +49,7 @@ export default function Page() {
         <section className="rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold">อยากเพิ่มบลูลากูน 3 ในแผนเที่ยววังเวียง?</h2><p className="mt-3 leading-7 text-[#d5ddd7]">แจ้งวันเดินทาง จุดเริ่มรับ จำนวนคน และสถานที่ที่อยากแวะ ให้ HUGLAO ช่วยจัดเส้นทางและตรวจรถกับพาร์ตเนอร์ บลูลากูน 3 เป็นเส้นทางที่ต้องตรวจขอบเขตและราคาก่อนยืนยัน ไม่รวมในราคาเหมาเที่ยววังเวียง 2,500 บาทโดยอัตโนมัติ ค่าเข้า อาหาร และกิจกรรมแยกจากค่ารถ ราคาที่แจ้งเป็นเบื้องต้น ต้องยืนยันตามวันเดินทางอีกครั้ง</p><Link href="/vang-vieng/" className="mt-4 flex min-h-11 items-center font-semibold text-[#efd276] underline">ดูบริการเริ่มรับในวังเวียง →</Link><PhoneMenu /></section>
         <aside className="grid gap-3 sm:grid-cols-2">{[["tham-chang-cave-vang-vieng", "ถ้ำจัง วังเวียง"], ["the-mini-cafe-vang-vieng", "The Mini Cafe & Restaurant"]].map(([slug,name]) => <Link key={slug} href={`/articles/${slug}/`} className={`${card} font-semibold text-[#0a2d20]`}>{name} →</Link>)}</aside>
       </div>
+      <RelatedTours city="vang" />
       <footer className="mt-6 space-y-2 text-xs leading-6 text-[#687169]"><p>ภาพ: HUGLAO · เรียบเรียง 12 พฤศจิกายน 2569</p><p>อ้างอิงชื่อสถานที่: <a href="https://www.google.com/maps/search/Blue%2BLagoon%2B3%2BVang%2BVieng" target="_blank" rel="noopener noreferrer" className="underline">Google Maps — Blue Lagoon 3 / Pha Boun Viewpoint</a> · ข้อมูลเส้นทาง: <a href="https://explorertom.com/vang-vieng-sehenswuerdigkeiten/" target="_blank" rel="noopener noreferrer" className="underline">Explorer Tom — Blue Lagoon 3 และ Phaboun Cave</a></p></footer>
     </div></article>
   </main>;

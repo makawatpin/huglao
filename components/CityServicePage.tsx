@@ -1,3 +1,4 @@
+import RelatedTours from "@/components/RelatedTours";
 import { getPriceRow, formatPrice } from "@/data/pricing";
 import { CITY_PRICES as localRates } from "@/data/city-services";
 import BookingActions from "@/components/BookingActions";
@@ -64,7 +65,7 @@ export default function CityServicePage({ slug }: { slug: CitySlug }) {
       { slug: "farsai-mookata-vientiane", name: "ฟ้าใสหมูกระทะ เวียงจันทน์", image: "/images/farsai-vientiane/table-and-grill.webp", alt: "เตาชิ้นดาดและจานเนื้อที่ร้านฟ้าใส", detail: "มื้อเย็นล้อมเตาชิ้นดาด พร้อมข้อมูลร้านและการเดินทาง" },
     ].map(restaurant => <Link key={restaurant.slug} href={`/articles/${restaurant.slug}/`} className="flex gap-4 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-[#f7f3e9] p-3"><Image src={restaurant.image} alt={restaurant.alt} width={160} height={120} className="h-28 w-28 shrink-0 rounded-xl object-cover" /><div><h3 className="font-semibold text-[#0a2d20]">{restaurant.name}</h3><p className="mt-2 text-sm leading-6 text-[#59645d]">{restaurant.detail}</p><span className="mt-2 block text-sm font-semibold text-[#86611a]">อ่านบทความ →</span></div></Link>)}</div></div></section>}
     {slug === "vientiane" && <section className="city-section bg-[#f7f3e9]"><div className="hl-shell"><h2 className="city-heading">รู้จักสถานที่ก่อนแวะ</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{Object.values(LANDMARKS).map(p => <Link key={p.slug} href={`/articles/${p.slug}/`} className="flex items-center gap-4 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white p-3"><Image src={p.photos[0].src} alt={p.photos[0].alt} width={160} height={120} className="h-28 w-28 shrink-0 rounded-xl object-cover" /><div><h3 className="font-semibold text-[#0a2d20]">{p.name}</h3><p className="mt-2 text-sm leading-6 text-[#59645d]">ประวัติ ภาพ แผนที่ และข้อมูลเข้าชม</p><span className="mt-2 block text-sm font-semibold text-[#86611a]">อ่านก่อนแวะ →</span></div></Link>)}</div></div></section>}
-    {slug === "vang-vieng" && <VangViengJourneySources />}
+    {slug === "vang-vieng" && <><div className="hl-shell"><RelatedTours city="vang" /></div><VangViengJourneySources /></>}
     <CityServiceLinks />
   </main>;
 }

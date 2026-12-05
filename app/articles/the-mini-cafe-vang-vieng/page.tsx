@@ -1,3 +1,4 @@
+import RelatedTours from "@/components/RelatedTours";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,7 +54,8 @@ export default function MiniCafeArticle() {
         <section id="mini-contact" className="mt-10 rounded-2xl border border-[#ddd4c1] bg-white p-5 sm:p-7"><h2 className={heading}>เวลาเปิดและการเดินทาง</h2><dl className="mt-4 divide-y divide-[#e8e4db] text-sm">{[["เวลาเปิดตามรายการออนไลน์", "ทุกวัน 07.10–21.00 น."], ["ก่อนเดินทาง", "ตรวจเวลาเปิด เมนู และการใช้พื้นที่กับร้านอีกครั้ง"]].map(([label, value]) => <div key={label} className="py-3"><dt className="font-semibold text-[#0a2d20]">{label}</dt><dd className="mt-1 leading-6 text-[#59645d]">{value}</dd></div>)}</dl><div className="mt-4 flex flex-wrap gap-3"><a href={MAP} target="_blank" rel="noopener noreferrer" className="hl-button-primary">แผนที่ร้าน ↗</a><a href="tel:+8562077672190" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#0a2d20] underline">โทรร้าน +856 20 77 672 190</a></div><a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#0a2d20] underline">Facebook: The Mini Cafe & Restaurant ↗</a></section>
 
         <section className="mt-10 rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold">เพิ่ม The Mini ไว้ในแผนเที่ยววังเวียง</h2><p className="mt-3 text-sm leading-7 text-[#d5ddd7]">เลือกเป็นจุดพักระหว่างเที่ยวบลูลากูนหรือจุดชมวิว โดยตกลงจุดแวะและเวลากับทีมก่อนเดินทาง ค่าอาหาร เครื่องดื่ม และกิจกรรมไม่รวมในค่ารถ</p><Link href="/vang-vieng/" className="hl-button-primary mt-5">ดูรถพร้อมคนขับในวังเวียง</Link><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex min-h-11 items-center text-sm font-semibold text-[#efd276] underline">คุยแผนเที่ยวกับ HUGLAO ผ่าน LINE ↗</a></section>
-        <footer className="mt-8 space-y-2 text-xs leading-6 text-[#687169]"><p>ภาพ: HUGLAO</p><p>ข้อมูลเวลาเปิดและโทรศัพท์: <a href={LISTING} target="_blank" rel="noopener noreferrer" className="underline">รายการร้านบน Restaurant Guru</a> · เมนู ราคา และเวลาเปิดอาจเปลี่ยนแปลง โปรดตรวจสอบกับร้านก่อนเดินทาง</p></footer>
+        <RelatedTours city="vang" />
+      <footer className="mt-8 space-y-2 text-xs leading-6 text-[#687169]"><p>ภาพ: HUGLAO</p><p>ข้อมูลเวลาเปิดและโทรศัพท์: <a href={LISTING} target="_blank" rel="noopener noreferrer" className="underline">รายการร้านบน Restaurant Guru</a> · เมนู ราคา และเวลาเปิดอาจเปลี่ยนแปลง โปรดตรวจสอบกับร้านก่อนเดินทาง</p></footer>
       </div>
     </article>
   </main>;

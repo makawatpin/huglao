@@ -1,3 +1,4 @@
+import RelatedTours from "@/components/RelatedTours";
 import { PhoneMenu } from '@/components/Contacts';
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -65,6 +66,7 @@ export default function BanNamCafeArticle() {
       <section id="bannam-map" className="mt-10 scroll-mt-24 rounded-2xl border border-[#ddd4c1] bg-white p-5 sm:p-7"><h2 className={heading}>แผนที่และเวลาเปิดบริการ</h2><p className="mt-4 text-sm leading-7 text-[#46534a]">ชื่อสำหรับค้นหา: BanNam Cafe &amp; Restaurant, Vang Vieng เลือกผลการค้นหาในวังเวียงและตรวจเส้นทางก่อนนำทาง</p><a href={MAP} target="_blank" rel="noopener noreferrer" className="hl-button-primary mt-4">ค้นหาบ้านน้ำคาเฟ่ในแผนที่ ↗</a><p className="mt-4 text-sm leading-7 text-[#59645d]">ตรวจเวลาเปิดและวันหยุดกับร้านก่อนออกเดินทาง โดยเฉพาะหากตั้งใจแวะแต่เช้าหรือไปเป็นคณะ</p></section>
       <section className="mt-10 rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold">แวะคาเฟ่วังเวียงในแบบของคุณกับ HUGLAO</h2><p className="mt-4 text-sm leading-7 text-[#d5ddd7]">บางคนชอบเริ่มวันด้วยกาแฟ บางคนอยากแวะหลังเที่ยวธรรมชาติ หรือมีเวลานั่งพักโดยไม่ต้องเร่งไปทุกจุด HUGLAO ช่วยจัดหาและประสานรถส่วนตัวพร้อมคนขับ รวมถึงวางเส้นทางให้เหมาะกับที่พัก จุดเที่ยว และเวลาของคุณ</p><p className="mt-4 font-semibold text-[#efd276]">เที่ยวลาวในแบบคุณ<br />คุณเลือกที่เที่ยว เราช่วยดูแลการเดินทาง</p><div className="mt-5 flex flex-wrap gap-3"><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary">คุยแผนเที่ยวผ่าน LINE</a><PhoneMenu /></div><Link href="/vang-vieng/" className="mt-4 inline-flex min-h-11 items-center text-sm text-[#efd276] underline">ดูรถพร้อมคนขับในวังเวียง →</Link></section>
       <aside className="mt-6 rounded-2xl border border-[#ddd4c1] bg-white p-4"><Link href="/articles/the-mini-cafe-vang-vieng/" className="flex min-h-12 items-center justify-between gap-4 text-sm font-semibold text-[#0a2d20]">คาเฟ่วังเวียงอีกแห่ง: The Mini Cafe &amp; Restaurant <span aria-hidden="true">→</span></Link></aside>
+      <RelatedTours city="vang" />
       <footer className="mt-7 text-xs leading-6 text-[#687169]">ภาพ: HUGLAO · เมนู ราคา และเวลาเปิดอาจเปลี่ยนแปลง กรุณาตรวจสอบกับร้านก่อนเดินทาง</footer>
     </div></article>
   </main>;
