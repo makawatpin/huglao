@@ -13,10 +13,10 @@ export function railMessage(route = "") {
     ...(/\d{2}:\d{2}/.test(route) ? [] : ["ช่วงเวลาที่สะดวก ..."])
   ].join("\n"))
 }
-export function tourContact(t: Trip, guests?: number) {
+export function tourContact(t: Trip, guests?: number, ride?: string) {
   const message = [
     "ขอราคาแพ็กเกจ " + t.name + " " + duration(t),
-    "วันเดินทาง: ", "ประเภทรถ: ",
+    "วันเดินทาง: ", "ประเภทรถ: " + (ride ?? ""),
     "จำนวนผู้เดินทาง: " + (guests ? guests + " คน" : ""),
     "เบอร์โทร: ",
   ];

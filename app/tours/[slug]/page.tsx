@@ -8,7 +8,7 @@ import {notFound} from "next/navigation"
 import TourCards,{From} from "@/components/TourCards"
 import Calculator from "@/components/TourCalculator"
 import {trips,duration,pathFor,imageFor,border} from "@/data/tours"
-import {tourContact} from "@/data/booking"
+import {TripLine} from "@/components/TourCompare"
 import {SITE} from "@/data/site"
 type Props={params:Promise<{slug:string}>}
 export const dynamicParams=false
@@ -43,7 +43,7 @@ export default async function Page(p:Props){
 <Link href="/tours/">← แพ็กเกจเที่ยวลาว</Link>
 <p className="tour-caption">{t.coverLine} · ทริปส่วนตัว</p>
 <From trip={t}/>
-<a className="tp-line" data-analytics-location="tour_hero" href={tourContact(t)}>ขอราคาผ่าน LINE OA</a> <a href="#tour-price">ดูราคากลุ่มของคุณ ↓</a>
+<TripLine index={trips.indexOf(t)} location="tour_hero"/> <a href="#tour-price">ดูราคากลุ่มของคุณ ↓</a>
 <p>{t.intro}</p>
 </div>
 </header>
@@ -84,7 +84,7 @@ export default async function Page(p:Props){
 <details key={q}>
 <summary>{q}</summary>
 <p>{a}</p>
-</details>)}<a className="tp-line" data-analytics-location="tour_faq" href={tourContact(t)}>ขอราคาผ่าน LINE OA</a>
+</details>)}<TripLine index={trips.indexOf(t)} location="tour_faq"/>
 </section>
 <TourCards exclude={t.slug}/>
 </main>

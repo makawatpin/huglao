@@ -1,0 +1,19 @@
+.tc{background:#fff;border:1px solid #cbd9cf;border-radius:20px;padding:clamp(15px,3vw,28px);margin:16px 0 34px;color:#14392e;line-height:1.55}
+.tc label,.tc-head,.tc a.tc-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tc label{font-size:1.15rem;font-weight:700}
+.tc select,.tc button{min-height:45px;border:1px solid #9bb3a6;border-radius:12px;background:white;color:#163b30;font:inherit;padding:7px 12px;cursor:pointer}
+.tc select{min-width:110px;background:#f6f8f5}
+.tc fieldset{margin:14px 0 0;border:none;padding:0}
+.tc legend{font-weight:650}
+.tc button{margin:6px 6px 0 0;font-size:1rem}
+.tc button[aria-pressed=true]{background:#153e31;color:white;border-color:#153e31}
+.tp-cards .tc p{font-size:.96rem;color:#41574e;margin:12px 0;line-height:1.6}
+.tc-head{background:#f6f1e3;padding:10px;border-radius:9px;font-size:.92rem;font-weight:650}
+.tp-cards .tc a.tc-row{padding:13px 5px;border-bottom:1px solid #dce4dd;text-decoration:none;color:#123b2e;font-weight:700}
+.tc-row span:last-child{text-align:right;font-size:1.35rem;flex-shrink:0}
+.tc-row small{display:block;color:#496056;font-size:.91rem;font-weight:400}
+.tc-row:hover{background:#f3f8f4}
+.tp-cards .tc a.tc-line{display:block;text-align:center;background:#076441;color:white;text-decoration:none;border-radius:14px;padding:14px;font-weight:700}
+.tc :focus-visible{outline:3px solid #b77f14;outline-offset:2px}
+@media(max-width:370px){.tc-row small{font-size:.82rem}.tc-head{font-size:.82rem}.tc-row span:first-child{max-width:48%}}
+.tp-cards .tc a.tc-line{margin:12px 0 0}.tp-cards .tc p:last-child{margin-bottom:0}.tc a.tc-row span:first-child{overflow-wrap:anywhere}
