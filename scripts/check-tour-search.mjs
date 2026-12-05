@@ -25,6 +25,8 @@ for (const path of ["/tours/", vv, long, mf, both]) {
   }
 }
 const sources = [
+  ["/articles/", [vv,long,mf,both]],
+  ["/articles/vang-vieng-railway-station/", [vv,long]],
   ...["bannam-cafe-vang-vieng","blue-lagoon-3-vang-vieng","tham-chang-cave-vang-vieng","the-mini-cafe-vang-vieng"]
     .map(slug => ["/articles/" + slug + "/", [vv,long]]),
   ["/articles/muang-feuang-day-or-overnight/", [mf,both]],

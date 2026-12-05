@@ -14,16 +14,24 @@ type Props={params:Promise<{slug:string}>}
 export const dynamicParams=false
 export function generateStaticParams(){return trips.map(({slug})=>({slug}))}
 async function getTrip(p:Props){const {slug}=await p.params;return trips.find(t=>t.slug===slug)??notFound()}
-export async function generateMetadata(p:Props){const t=await getTrip(p),title="ทัวร์"+t.name+" "+duration(t)+" ส่วนตัว 2–10 คน | HUGLAO",url=SITE.website+pathFor(t),description=startingFare(t)+" รวมรถและที่พัก ค่าเข้าและกิจกรรมจ่ายเอง ดูแผนรายวันและราคาแยกตามจำนวนคน";return {title:{absolute:title},description,alternates:{canonical:url},openGraph:{title,description,url,images:[{url:SITE.website+"/images/tour-covers/"+t.slug+".jpg",width:1200,height:630,alt:t.name+" "+duration(t)+" · "+t.alt}]}}}
+const searchIntro: Record<string,string> = {
+ "vang-vieng-2-days-1-night":"จากเวียงจันทน์ไปวังเวียง แวะถ้ำจังและบลูลากูน",
+ "muang-feuang-2-days-1-night":"เที่ยวเมืองเฟืองจากเวียงจันทน์ พักหนึ่งคืนริมลำน้ำลิก",
+ "vientiane-muang-feuang-vang-vieng-3-days":"จากเวียงจันทน์ พักเมืองเฟืองและวังเวียงเมืองละคืน",
+ "vang-vieng-3-days-2-nights":"เที่ยววังเวียงจากเวียงจันทน์ พักสองคืน มีวันเต็มให้เลือกเที่ยวลากูนหรือพายคายัก",
+}
+export async function generateMetadata(p:Props){const t=await getTrip(p),title="ทัวร์"+t.name+" "+duration(t)+" ส่วนตัว 2–10 คน | HUGLAO",url=SITE.website+pathFor(t),description=(searchIntro[t.slug] ?? t.name)+" · "+duration(t)+" · "+startingFare(t)+" รวมรถ ที่พัก และอาหารเช้า ค่าเข้าและกิจกรรมจ่ายเอง";return {title:{absolute:title},description,alternates:{canonical:url},openGraph:{title,description,url,images:[{url:SITE.website+"/images/tour-covers/"+t.slug+".jpg",width:1200,height:630,alt:t.name+" "+duration(t)+" · "+t.alt}]}}}
 export default async function Page(p:Props){
  const t=await getTrip(p),i=trips.indexOf(t),url=SITE.website+pathFor(t)
  const faq=[
- ["ทริปนี้เริ่มต้นเท่าไร และต้องไปกี่คน?",startingFare(t)+" รวมรถพร้อมไกด์และที่พักตามโปรแกรม ค่าเข้าชม กิจกรรม มื้อกลางวันและเย็นชำระเอง เลือกจำนวนคนด้านบนเพื่อดูยอดรวม"],
+ ["ทัวร์"+t.name+" "+duration(t)+" ราคาเท่าไร?",startingFare(t)+" ราคานี้รวมรถตู้พร้อมไกด์และที่พัก ค่าเข้า กิจกรรม และอาหารนอกเหนือจากอาหารเช้าที่โรงแรมจ่ายแยก ช่วงเทศกาลและวันหยุดยาวให้ตรวจราคาอีกครั้ง"],
+ ["แพ็กเกจรวมไกด์ทุกกลุ่มไหม?","รถตู้สำหรับ 4–10 คนรวมไกด์ ส่วน SUV สำหรับ 2–4 คนรับที่ด่านฝั่งลาว มีคนขับและขอราคาไกด์เพิ่มได้"],
+ ["ต้องจองล่วงหน้ากี่วัน?","สอบถามได้ทุกวัน ไม่มีจำนวนวันขั้นต่ำ ทีมตรวจรถและห้องว่างตามวันที่เลือก หากใบเสนอราคาเกิน 7 วัน ต้องตรวจราคาและความพร้อมอีกครั้งก่อนโอน"],
  ...(i===3?[["ต่างจากทริปเมืองเฟือง 3 วันอย่างไร?","ทริปนี้พักวังเวียงทั้งสองคืนและมีวันเต็มสำหรับเที่ยวรอบเมือง หากอยากพักริมน้ำลิกด้วย ให้เลือกทริปเวียงจันทน์–เมืองเฟือง–วังเวียงที่แบ่งพักเมืองละคืน"]]:[]),
- ["เดินทาง 4 คนเลือกรถแบบไหนได้บ้าง?","เลือก SUV รับที่ด่านลาวโดยไม่มีไกด์ หรือรถตู้พร้อมไกด์รับได้ทั้งฝั่งลาวและหนองคาย หากมีกระเป๋าใบใหญ่หลายใบ แจ้งทีมก่อนเลือกรถ"],
+ ["เดินทาง 4 คนเลือกรถแบบไหนได้บ้าง?","เลือกได้ทั้งสองแบบ หากต้องการให้รับที่หนองคาย ให้เลือกรถตู้และเตรียมค่าใช้จ่ายข้ามด่านเอง หากมีกระเป๋าใบใหญ่หลายใบ แจ้งทีมก่อนเลือกรถ"],
  ["รับที่หนองคายรวมค่าข้ามด่านไหม?",border],
  ["พักที่ไหนและรวมอาหารกี่มื้อ?",(i===3?"พักวังเวียงสองคืน วางแผนพักโรงแรมเดียวกัน โดยยืนยันชื่อโรงแรมและห้องว่างก่อนจอง":i===0?"พักวังเวียงหนึ่งคืน":i===1?"พักเมืองเฟืองหนึ่งคืน":"พักเมืองเฟืองคืนแรกและวังเวียงคืนที่สอง")+" พักโรงแรม 3 ดาวขึ้นไป รวมอาหารเช้าคืนละ 1 มื้อ เลือกร้านและจ่ายมื้อกลางวันกับมื้อเย็นเอง ทีมจะแจ้งชื่อที่พักและประเภทห้องให้ตรวจสอบก่อนจอง ภาพประกอบแสดงบรรยากาศของเมือง"],
- ["ปรับจุดเที่ยวได้ไหม?","แจ้งจุดที่อยากไปและเวลาที่ต้องถึงจุดส่ง ทีมจะตรวจเส้นทาง รอบกิจกรรม และค่าใช้จ่ายเพิ่มเติมให้ก่อนยืนยัน หากฝนตกให้เลือกจุดพักในร่มและเลื่อนกิจกรรมทางน้ำตามสภาพหน้างาน"],
+ ["ปรับจุดเที่ยวได้ไหม?","เปลี่ยนจุดเที่ยวในเส้นทางเดิมได้ฟรีสำหรับกลุ่มส่วนตัว แจ้งทีมเพื่อนัดเวลาและตรวจรอบกิจกรรม ค่าเข้าและกิจกรรมชำระเอง หากออกนอกเส้นทางให้สอบถามราคาก่อน หากฝนตกให้เลือกจุดพักในร่มและเลื่อนกิจกรรมทางน้ำตามสภาพหน้างาน"],
  ["ต้องมัดจำเท่าไร ยกเลิกแล้วได้เงินคืนไหม?","มัดจำ 50% ชำระส่วนที่เหลือหลังจบทริป "+transferTerms],
  ["เริ่มจองอย่างไร?","แจ้งวันเดินทาง ประเภทรถ จำนวนผู้เดินทาง และเบอร์โทรผ่าน LINE OA ก่อนชำระเงินให้ตรวจจุดรับส่ง ห้องพัก ประกัน ยอดรวม เงื่อนไขมัดจำ การเลื่อนวันและการยกเลิกกับทีมงาน"]]
  const schema={"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":url+"#questions",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},{"@type":"TouristTrip",name:t.name+" "+duration(t),url,description:t.intro,image:SITE.website+imageFor(t.photo),provider:{"@type":"TravelAgency",name:"HUGLAO",url:SITE.website},itinerary:{"@type":"ItemList",itemListElement:t.days.map(([name,description],j)=>({"@type":"ListItem",position:j+1,name,description}))}},{"@type":"BreadcrumbList",itemListElement:[["หน้าแรก",SITE.website+"/"],["แพ็กเกจเที่ยวลาว",SITE.website+"/tours/"],[t.name,url]].map(([name,item],j)=>({"@type":"ListItem",position:j+1,name,item}))}]}

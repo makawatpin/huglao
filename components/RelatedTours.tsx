@@ -21,8 +21,8 @@ export default function RelatedTours({ city }: { city: "river" | "vang" }) {
           <span className="block text-sm">{startingFare(t)}</span>
         </Link>
       ))}
-      <p className="text-sm">รวมรถและที่พัก ค่าเข้าชม กิจกรรม มื้อกลางวันและเย็นจ่ายเอง</p>
-      <Link className="mt-3 inline-block underline" href="/tours/">เปรียบเทียบทั้ง 4 โปรแกรม</Link>
+      <p className="text-sm">เริ่มจากเวียงจันทน์ รวมรถ ที่พัก และอาหารเช้า ค่าเข้า กิจกรรม และมื้ออื่นจ่ายเอง ช่วงเทศกาลและวันหยุดยาวสอบถามราคาอีกครั้ง</p>
+      <Link className="mt-3 inline-block underline" href="/tours/">ดูทัวร์วังเวียงและเมืองเฟืองทั้ง 4 โปรแกรม</Link>
     </aside>
   );
 }

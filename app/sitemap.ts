@@ -56,13 +56,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = await getAllArticles();
   const url = (path: string) => `${SITE.website}${path || ""}/`;
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     ...TRANSFERS.map(t => ({ url: `${SITE.website}${t.path}` })),
     ...PICKUP_GUIDES.map(p => ({ url: url(`/articles/${p.slug}`) })),
     ...STATIC_PATHS.map((path) => ({
       url: url(path),
     })),
-    // Exclude the van alias and the bus page while its metadata remains noindex.
+    // Exclude the van alias.
     ...VEHICLE_GROUPS.filter((vehicle) => vehicle.slug !== "van").map((vehicle) => ({
       url: url(`/car-with-driver/${vehicle.slug}`),
     })),
@@ -75,7 +75,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...articles.filter((article) => !LOCAL_ARTICLES.some((local) => local.slug === article.slug)).map((article) => ({
       url: url(`/articles/${article.slug}`),
-      lastModified: article.publishDate ? new Date(article.publishDate) : new Date(),
+      // Publication date alone does not establish the last significant update.
     })),
   ];
+  return Array.from(new Map(entries.map(entry => [entry.url, entry])).values());
 }
