@@ -1,3 +1,4 @@
+import TripReading from '@/components/TripReading';
 import TravelDecision from "@/components/TravelDecision"
 import Link from "next/link"
 import TourCards from "@/components/TourCards"
@@ -26,4 +27,5 @@ export default function Page(){
 <p>ทุกโปรแกรมให้เลือกร้านและจ่ายมื้อกลางวันกับมื้อเย็นเอง อาหารเช้าตามสิทธิ์ที่พัก</p>
 <Link href="/car-with-driver/">มีที่พักแล้ว? ดูราคาเหมารถพร้อมคนขับต่อคัน →</Link>
 </section>
+<TripReading />
 </main>}
