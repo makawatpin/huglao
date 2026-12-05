@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 const SERVICES = [
+  { title: "ตั๋วรถไฟลาว–จีน", text: "เช็กเส้นทางและวันเดินทาง", href: "/services/train-ticket/", icon: "M9 4h14a3 3 0 0 1 3 3v16H6V7a3 3 0 0 1 3-3ZM6 15h20M11 28l3-5m7 5-3-5M11 19h1m8 0h1" },
+  { title: "รถรับส่งและรถพร้อมคนขับ", text: "เลือกรถและจุดรับที่เหมาะกับคุณ", href: "/car-with-driver/", icon: "M5 16 7 9h18l2 7M4 16h24v9H4zM8 25v3m16-3v3M9 21h1m12 0h1" },
+  { title: "เหมารถมินิบัสและรถบัส", text: "ดูรถสำหรับหมู่คณะ", href: "/car-with-driver/minibus-bus/", icon: "M5 16 7 9h18l2 7M4 16h24v9H4zM8 25v3m16-3v3M9 21h1m12 0h1" },
   { title: "ตั๋วเครื่องบิน", text: "ตรวจเที่ยวบินภายในลาวและสัมภาระ", href: "/services/laos-domestic-flights/", icon: "m3 17 11-3V5l4-2v11l11 3v3l-11-1v6l4 2v2l-6-1-6 1v-2l4-2v-6L3 20Z" },
-  { title: "รถพร้อมคนขับ", text: "เลือกรถและจุดรับที่เหมาะกับคุณ", href: "/car-with-driver/", icon: "M5 16 7 9h18l2 7M4 16h24v9H4zM8 25v3m16-3v3M9 21h1m12 0h1" },
-  { title: "ตั๋วรถไฟ", text: "เช็กเส้นทางและวันเดินทาง", href: "/services/train-ticket/", icon: "M9 4h14a3 3 0 0 1 3 3v16H6V7a3 3 0 0 1 3-3ZM6 15h20M11 28l3-5m7 5-3-5M11 19h1m8 0h1" },
   { title: "ไกด์ท้องถิ่น", text: "เลือกภาษาและแผนเที่ยวที่ต้องการ", href: "/services/local-guide/", icon: "M25 13c0 7-9 15-9 15S7 20 7 13a9 9 0 0 1 18 0ZM19 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" },
   { title: "วางแผนทริป", text: "จัดเส้นทางตามความสนใจของคุณ", href: "/services/private-trip-planning/", icon: "m4 7 8-3 8 3 8-3v21l-8 3-8-3-8 3V7Zm8-3v21m8-18v21M8 15l5-3 5 5 6-7" },
   { title: "บัตรผ่านแดน", text: "ดูเอกสารและขั้นตอนข้ามแดน", href: "/services/temporary-border-pass/", icon: "M8 3h12l6 6v20H8V3Zm12 0v7h6M12 16h10m-10 5h10m-10 4h6" },
