@@ -19,6 +19,6 @@ export default function TourSuggestions({kind}:{kind:"border"|"car"|"van"}) {
  <b>{money(prices[i][n-2][0].price)} ฿ ›</b>
  </Link>)}</div>
  <p>รวมที่พักและอาหารเช้า ลูกค้าจ่ายมื้อกลางวัน มื้อเย็น ค่าเข้าและกิจกรรมเอง</p>
- <Link className={s.go} href={"/tours/"+query}>เลือกจำนวนคนและเทียบราคา 4 ทริป →</Link>
+ <Link className={s.go} href={"/tours/"+query}>เลือกจำนวนคนและเทียบราคา 5 ทริป →</Link>
  </section>
 }

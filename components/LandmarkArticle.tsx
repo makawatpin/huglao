@@ -1,3 +1,4 @@
+import VientianeTourLink from "@/components/VientianeTourLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,6 +34,7 @@ export default function LandmarkArticle({ placeKey }: { placeKey: LandmarkKey })
       <section className="mt-6"><h2 className={heading}>จัดไว้ช่วงไหนของวันเที่ยวดี?</h2><p className="mt-3 leading-8 text-[#364b3d]">{place.plan}</p><Link href={`/articles/${other.slug}/`} className="mt-4 flex items-center gap-4 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white p-3"><Image src={other.photos[0].src} alt={other.photos[0].alt} width={160} height={120} className="h-24 w-28 shrink-0 rounded-xl object-cover" /><div><h3 className="font-semibold text-[#0a2d20]">อ่านต่อ: {other.name}</h3><p className="mt-2 text-sm text-[#86611a]">ประวัติ ภาพ และข้อมูลก่อนแวะ →</p></div></Link><Link href="/articles/pho-zap-vientiane/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#86611a] underline">หามื้อพักระหว่างวัน: เฝอแซ่บใกล้ประตูชัย →</Link></section>
       <section className="mt-7 rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold">เที่ยวเวียงจันทน์ตามจังหวะของคุณ</h2><p className="mt-3 leading-8 text-[#d5ddd7]">เลือกจุดที่อยากแวะและเวลาที่มี ให้ HUGLAO ช่วยเรียงเส้นทางและประสานรถพร้อมคนขับ ไม่ต้องเร่งเที่ยวให้ครบทุกจุด ค่าเข้าชมสถานที่ชำระแยกจากบริการรถตามรายการที่ตกลง</p><div className="mt-5 flex flex-wrap gap-3"><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary">คุยแผนผ่าน LINE</a><Link href="/routes/vientiane-city/" className="hl-button-secondary">ดูเส้นทางเที่ยวในเมือง</Link></div></section>
       <footer className="mt-6 text-xs leading-6 text-[#687169]"><p>ภาพหลักและภาพอัลบั้ม: เจ้าของ HUGLAO ส่งให้ใช้ในบทความ ย่อขนาดและแปลง WebP</p><p className="mt-2">ประวัติ เวลาเปิด และค่าเข้า: <a href={LANDMARK_SOURCE} className="underline" target="_blank" rel="noopener noreferrer">Tourism Laos — Vientiane Capital</a>{placeKey === "that-luang" && <> · <a href="https://kpl.gov.la/EN/detail.aspx?id=19180" target="_blank" rel="noopener noreferrer" className="underline">สำนักข่าวลาว: ประวัติและงานบุญธาตุหลวง</a></>}</p></footer>
-    </div></article>
+    </div><VientianeTourLink/>
+</article>
   </main>;
 }
