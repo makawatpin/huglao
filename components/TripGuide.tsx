@@ -59,7 +59,7 @@ export default function TripGuide({index:i}:{index:number}){
  <h2>ดูโปรแกรมและเงื่อนไขก่อนจอง</h2>
  {trips.map(t=><Link className={s.row} key={t.slug} href={pathFor(t)}>{t.coverTitle} · {duration(t)} →</Link>)}
  <p>ทีมตรวจรถและห้องตามวันเดินทาง ส่งภาพที่พักและแผนให้ดูก่อนยืนยันการจอง <Link href="/terms/">อ่านเงื่อนไข</Link></p>
- <Link className={s.cta} href="/tours/">เทียบราคา 4 ทริป</Link>
+ <Link className={s.cta} href="/tours/">เทียบราคา 5 ทริป</Link>
  <a className={s.cta} data-analytics-location={(i?"budget":"cities")+"_guide"} href={lineBase+encodeURIComponent("สนใจทริปส่วนตัว\nวันเดินทาง: \nประเภทรถ: \nจำนวนผู้เดินทาง: \nเบอร์โทร: ")}>ขอราคาผ่าน LINE OA</a>
  <h2>อ่านต่อ</h2><Link href={guidePath(1-i)}>{guides[1-i].title}</Link>
  </article></main>

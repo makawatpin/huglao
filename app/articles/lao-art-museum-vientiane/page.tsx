@@ -1,3 +1,4 @@
+import VientianeTourLink from "@/components/VientianeTourLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,6 +54,7 @@ export default function LaoArtMuseumArticle() {
         <section><h2 className={heading}>เลือกเที่ยวต่อในเวียงจันทน์</h2><p className="mb-4">ตัวอย่างแผน: ที่พัก → ลาวอาร์ต → พักอาหาร → พระธาตุหลวงหรือประตูชัย → ส่งที่พัก เลือกจุดแวะให้เหมาะกับเวลาจริง อ่านรายละเอียดของแต่ละจุดเพื่อเลือกแผนที่เหมาะกับคุณ</p><div className="grid gap-3 sm:grid-cols-2">{[LANDMARKS["that-luang"], LANDMARKS.patuxai].map(place=><Link key={place.slug} href={`/articles/${place.slug}/`} className="flex overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white"><div className="relative w-[38%] shrink-0"><Image src={place.photos[0].src} alt={place.photos[0].alt} fill sizes="(max-width: 640px) 35vw, 180px" className="object-cover" /></div><div className="p-4"><h3 className="font-bold text-[#0a2d20]">{place.name}</h3><p className="mt-1 text-sm">อ่านข้อมูลและวางจุดแวะ</p><span className="mt-2 block text-sm font-bold text-[#86611a]">ดูรายละเอียด →</span></div></Link>)}</div></section>
         <section className={card}><h2 className={heading}>ข้อมูลอ้างอิงและภาพประกอบ</h2><p className="text-sm">ตรวจข้อมูล 7 พฤศจิกายน 2569 ราคาและบริการของสถานที่อาจเปลี่ยน ควรยืนยันก่อนเดินทาง</p><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-[#86611a] underline">{source.name}</a></li>)}</ul><p className="mt-3 text-xs">ภาพพิพิธภัณฑ์ การแต่งชุดลาว และสถานที่เที่ยวต่อ: HUGLAO</p></section>
       </div>
-    </div></article>
+    </div><VientianeTourLink/>
+</article>
   </main>;
 }

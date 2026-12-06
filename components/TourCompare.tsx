@@ -48,10 +48,10 @@ export function TripLine({location}: {index:number;location:string}){return <a c
 export function PriceTable({index}:{index:number}){return <details className="hp"><summary>ดูราคาทุกจำนวนคน · บาท/คน</summary>{fares[index].map((rows,j)=><div key={j}><b>{j+2} คน</b>{rows.map(r=><div className="hpRate" key={r.vehicle}>{rideLabel(r.vehicle)} <b>{money(r.price)}</b></div>)}</div>)}<p>{border}</p></details>}
 export default function TourCompare({covers}:{covers:ReactNode[]}){
  const {query,n}=useParty()
- return <section id="compare-price" className="tp-cards"><h2>เทียบราคา 4 ทริปส่วนตัว</h2>
+ return <section id="compare-price" className="tp-cards"><h2>เทียบราคา 5 ทริปส่วนตัว</h2>
  <section><Picker/></section><p>ราคาช่วงปกติ กรุณายืนยันวันเดินทางและที่พักก่อนจอง ค่าเข้า กิจกรรม มื้อกลางวันและเย็นจ่ายเอง</p>
  <a className="tp-line" data-analytics-location="tour_compare" href={lineBase+encodeURIComponent("สนใจเทียบทริปส่วนตัว "+(n===11?"11 คนขึ้นไป":n?n+" คน":""))}>สอบถามผ่าน LINE OA</a>
- <div>{[0,1,3,2].map(i=><Link key={i} href={pathFor(trips[i])+query}>{covers[i]}<div><p>{duration(trips[i])}</p><SelectedPrice index={i} fallback={<p>{startingFare(trips[i])}</p>}/><b>เลือกโปรแกรม →</b></div></Link>)}</div>
+ <div>{[0,1,3,2,4].map(i=><Link key={i} href={pathFor(trips[i])+query}>{covers[i]}<div><p>{duration(trips[i])}</p><SelectedPrice index={i} fallback={<p>{startingFare(trips[i])}</p>}/><b>เลือกโปรแกรม →</b></div></Link>)}</div>
  {trips.map((t,i)=><section key={i}><h3>{t.coverTitle} · {duration(t)}</h3><PriceTable index={i}/></section>)}</section>
 }
 

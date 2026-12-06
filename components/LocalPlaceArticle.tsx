@@ -1,3 +1,4 @@
+import VientianeTourLink from "@/components/VientianeTourLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,6 +39,7 @@ export default function LocalPlaceArticle({ slug }: { slug: NewPlaceKey }) {
         <aside className="grid gap-3 sm:grid-cols-2">{p.related.map(item => <Link key={item.href} href={item.href} className={`${card} flex min-h-16 items-center justify-between gap-3 font-semibold text-[#0a2d20]`}>{item.title}<span aria-hidden="true">→</span></Link>)}</aside>
       </div>
       <footer className="mt-6 space-y-2 text-xs leading-6 text-[#687169]"><p>ภาพ: HUGLAO · เรียบเรียง 8 พฤศจิกายน 2569</p>{p.sources.length > 0 && <p>แหล่งข้อมูล: {p.sources.map((source,index) => <span key={source.url}>{index > 0 && " · "}<a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.title}</a></span>)}</p>}</footer>
-    </div></article>
+    </div>{slug==="wat-sisaket-vientiane"&&<VientianeTourLink/>}
+</article>
   </main>;
 }

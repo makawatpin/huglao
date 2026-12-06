@@ -1,3 +1,4 @@
+import VientianeTourLink from "@/components/VientianeTourLink";
 import TravelDecision from "@/components/TravelDecision"
 
 import { getPriceRow, formatPrice } from "@/data/pricing";
@@ -51,6 +52,7 @@ export default function CityServicePage({ slug }: { slug: CitySlug }) {
     {slug==="vang-vieng"&&<nav aria-label="เลือกข้อมูลวังเวียง" className="hl-shell flex flex-wrap gap-5 py-4 underline"><a href="#pricing">ราคาเหมารถ</a><a href="#trip-guide">เลือกจำนวนคืนและดูงบ</a><Link href="/vang-vieng/train-station-transfer/">รถรับสถานี</Link></nav>}
     <section className="bg-[#f7f3e9] py-6"><div className="hl-shell"><h2 className="text-lg font-bold text-[#0a2d20]">บริการรับ–ส่งใน{city.name}</h2><ul className="mt-3 space-y-2">{TRANSFERS.filter(t => t.city === slug).map(t => <li key={t.path}><Link href={t.path} className="inline-flex min-h-11 items-center font-semibold text-[#86611a] underline">{t.title} →</Link></li>)}</ul></div></section>
     {!local && <VientianeVehicleCards />}
+{!local&&<VientianeTourLink/>}
     <section id="pricing" className="city-section scroll-mt-24 bg-white"><div className="hl-shell"><h2 className="city-heading mb-6">ราคาและเงื่อนไขบริการ</h2><CityPriceTables city={slug} vanOnly={local} />{slug === "vientiane" && <Link href="/articles/lao-art-museum-vientiane/" className="mt-5 inline-block font-bold text-[#86611a] underline">อยากแวะลาวอาร์ต? ดูค่าเข้า ภาพ และราคาเต็มวันรวมพิพิธภัณฑ์ →</Link>}</div></section>
     {!local ? <VientianeVehicleOptions /> : <section id="vehicles" className="city-section scroll-mt-24 bg-[#f7f3e9]"><div className="hl-shell"><h2 className="city-heading">อัลบั้มรถใน{city.name}</h2><p className="mt-4 leading-8">{LOCAL_VAN_TERMS.vehicle} {LOCAL_VAN_TERMS.luggage}</p><p className="mt-3 text-sm leading-7">เลื่อนดูรูปบนมือถือ แตะภาพเพื่อขยาย และปัดซ้าย–ขวาเพื่อดูรูปถัดไป</p><VanAlbum label={`อัลบั้มรถ${city.name}`} imageFit="contain" groups={[{ title: `รถตู้${city.name} · ภายนอกและภายใน`, items: city.photos.map(p => ({ ...p, caption: p.alt })) }]} /><p className="mt-5 text-sm leading-7">ภาพตัวอย่างรถในทีม ยืนยันรถคันจริงก่อนจอง</p></div></section>}
     {!local ? <VientianePickupPoints /> : <section className="city-section bg-white"><div className="hl-shell"><h2 className="city-heading">จุดรับบริการใน{city.name}</h2><PickupGuideCards city={slug} /><div className="mt-8 grid gap-4 md:grid-cols-2">{city.pickups.map(p => <p key={p} className="rounded-2xl border border-[#ddd4c1] bg-[#f7f3e9] p-6 leading-8">{p}</p>)}</div></div></section>}

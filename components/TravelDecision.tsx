@@ -79,6 +79,6 @@ export default function TravelDecision({kind}:{kind:keyof typeof plans}){
  <p>ราคาปกติต่อคนเมื่อเดินทาง 4 คน รับด่านฝั่งลาวด้วย SUV ไม่มีไกด์ รวมรถ ที่พักและอาหารเช้า</p>
  <div className={s.cards}>{p.ids.map(i=><Link key={i} href={pathFor(trips[i])+"?"+new URLSearchParams({guests:"4",ride:fares[i][2][0].vehicle})}><span>{duration(trips[i])}<small>{nights[i]}</small></span><b>{money(fares[i][2][0].price)} บาท ›</b></Link>)}</div>
  <small>จ่ายค่าเข้า กิจกรรม มื้อกลางวันและเย็นเอง วันหยุดยาวโปรดตรวจราคาอีกครั้ง</small>
- <Link className={s.go} href="/tours/">เปลี่ยนจำนวนคนและเทียบราคา 4 ทริป →</Link></>}
+ <Link className={s.go} href="/tours/">เปลี่ยนจำนวนคนและเทียบราคา 5 ทริป →</Link></>}
  </section>
 }

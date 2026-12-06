@@ -1,3 +1,4 @@
+import VientianeTourLink from "@/components/VientianeTourLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -272,7 +273,8 @@ export default function WatSiMuangArticlePage() {
                   <span className="text-xs font-bold text-[#86611a]">0{i + 1}</span>
                   <h3 className="mt-3 font-serif-th text-lg font-bold text-[#0a2d20]">{b.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-[#59645d]">{b.body}</p>
-                </article>
+                <VientianeTourLink/>
+</article>
               ))}
             </div>
           </section>

@@ -1,3 +1,4 @@
+import VientianeTourLink from "@/components/VientianeTourLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,6 +60,7 @@ export default function PhoZapArticle() {
         <section className="rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold sm:text-3xl">คุณเลือกร้านที่อยากแวะ เราช่วยดูแผนเดินทาง</h2><p className="mt-3 leading-8 text-[#d5ddd7]">อยากเที่ยวประตูชัย พระธาตุหลวง แล้วพักกินเฝอระหว่างวัน บอกสถานที่ที่สนใจ จุดรับ และเวลาที่มี ให้ HUGLAO ช่วยเรียงเส้นทางส่วนตัวตามจังหวะของคุณ ค่าอาหารชำระแยกจากบริการรถ เว้นแต่มีข้อตกลงระบุไว้</p><div className="mt-5 flex flex-wrap gap-3"><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary">คุยแผนผ่าน LINE</a><Link href="/routes/vientiane-city/" className="hl-button-secondary">ดูเส้นทางเที่ยวเวียงจันทน์</Link></div></section>
       </div>
       <footer className="mt-6 space-y-2 text-xs leading-6 text-[#687169]"><p>ภาพอาหารและเมนู: HUGLAO</p><p>ข้อมูลสาขา: <a href={LISTING} className="underline" target="_blank" rel="noopener noreferrer">Wongnai</a> ตรวจทาน 8 พฤศจิกายน 2569</p></footer>
-    </div></article>
+    </div><VientianeTourLink/>
+</article>
   </main>;
 }
