@@ -19,7 +19,15 @@ export default function GoogleAnalytics() {
       const location = link.dataset.analyticsLocation || region?.dataset.placement ||
         region?.id || label || region?.tagName || "content";
       const tour = window.location.pathname.match(/^\/tours\/([a-z0-9-]+)\/?$/);
+      const path = window.location.pathname;
+      const service = path.startsWith("/tours/") ? "tour" :
+        /^\/(van-laos|car-with-driver)(\/|$)/.test(path) ? "car_rental" :
+        path.startsWith("/articles/") ? "article" :
+        path.startsWith("/services/") ? path.split("/")[2] || "services" :
+        path === "/" ? "home" : "other";
       const details = {
+        service_type: link.dataset.serviceType || service,
+        source_section: link.closest("[data-placement]")?.getAttribute("data-placement") || location.slice(0,100),
         ...(tour ? { service_type: "tour", tour_slug: tour[1], tour_program: document.querySelector("[data-active-program]")?.getAttribute("data-active-program") || "overview" } : {}),
         page_path: window.location.pathname,
         link_location: location.slice(0,100),
@@ -27,11 +35,15 @@ export default function GoogleAnalytics() {
       };
 
       const destination = link.origin === window.location.origin && link.pathname.match(/^\/tours\/([a-z0-9-]+)\/?$/);
-      if (destination) {
+      if (link.getAttribute("href") === "#private-trips" && service === "car_rental") {
+        trackEvent("rental_tour_view", details);
+      } else if (link.origin === window.location.origin && link.pathname === "/tours/" && service === "car_rental") {
+        trackEvent("rental_tour_compare", details);
+      } else if (destination) {
         trackEvent("tour_select", { ...details, service_type: "tour", tour_slug: destination[1] });
       } else if (href.startsWith("tel:")) {
         trackEvent("phone_click", { ...details, contact_person: link.dataset.contact || "other" });
-      } else if (["lin.ee", "line.me"].includes(link.hostname)) {
+      } else if (["lin.ee", "line.me", "liff.line.me"].includes(link.hostname) || link.protocol === "line:") {
         trackEvent("line_click", details);
       }
     }

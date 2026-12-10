@@ -18,9 +18,9 @@ export default async function ArticlesPage() {
 
   return (
     <main>
-      <PageHero
+      <PageHero actions={<a className="hlJump" href="#guides">ค้นหาบทความ ↓</a>}
         eyebrow="บทความและคู่มือ"
-        title="ข้อมูลที่ช่วยให้วางแผนทริปได้มั่นใจกว่าเดิม"
+        title="คู่มือเที่ยวลาว"
         description="คู่มือและประสบการณ์จริงจากทีม HUGLAO ตั้งแต่เตรียมเอกสาร ข้ามด่าน ไปจนถึงเลือกเส้นทางและรถให้เหมาะกับทริปของคุณ"
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "บทความ" }]}
       />
@@ -37,7 +37,7 @@ export default async function ArticlesPage() {
             <p className="my-3 leading-7">สองวันเลือกพักวังเวียงหรือเมืองเฟือง ถ้ามีสามวัน เลือกพักวังเวียงทั้งสองคืนหรือแบ่งพักเมืองละคืนได้</p>
             <div className="grid gap-2 md:grid-cols-2">{trips.map(t=><Link className="rounded-xl bg-[#eef4ee] p-4 font-semibold underline underline-offset-4" key={t.slug} href={pathFor(t)}>ทัวร์{t.name} {duration(t)}</Link>)}</div>
           </nav>
-          <details className="mb-6"><summary className="cursor-pointer font-bold">คู่มือรถไฟลาว–จีน ตารางเวลาและสถานี</summary><RailLinks start={0}/></details><ArticleGrid articles={articles} />
+          <details className="mb-6"><summary className="cursor-pointer font-bold">คู่มือรถไฟลาว–จีน ตารางเวลาและสถานี</summary><RailLinks start={0}/></details><div id="guides"/><ArticleGrid articles={articles} />
         </div>
       </section>
     </main>

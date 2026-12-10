@@ -5,7 +5,8 @@ import {useParty,rideLabel} from "./TourCompare"
 import {trips,pathFor,imageFor,duration,money} from "@/data/tours"
 import {lineBase} from "@/data/booking"
 import fares from "@/data/tour-prices.json"
-import {plans} from "@/data/tour-library.json"
+import library from "@/data/tour-library.json"
+const {plans}=library
 import s from "./HomeTours.module.css"
 
 const stories=[
@@ -36,12 +37,12 @@ export default function HomeTours(){
  <p className={s.fare}>เริ่ม <b>{money(price(lead))}</b> บาท/คน</p>
  <p>{trips[lead].coverTitle} {duration(trips[lead])} · {group} · รวม {money(price(lead)*n)} บาท</p>
  <small>{rideLabel(vehicle||fares[lead][n-2].reduce((a,b)=>a.price<b.price?a:b).vehicle)}</small></>}</div>
- <div className={s.fields}>
+ <details className="partyAdjust"><summary>เปลี่ยนจำนวนคนและจุดรับ</summary><div className={s.fields}>
  <label>ผู้เดินทาง<select value={n} onChange={e=>{const count=+e.target.value,rows=fares[0][count-2]||[];update(count,rows.some(r=>r.vehicle===vehicle)?vehicle:rows.length===1?rows[0].vehicle:"")}}>{Array.from({length:10},(_,j)=><option key={j} value={j+2}>{j===9?"11+":j+2} คน</option>)}</select></label>
  {!quote&&<label>รถและจุดรับ<select value={vehicle} disabled={options.length===1} onChange={e=>update(n,e.target.value)}>{options.length>1&&<option value="">ทุกตัวเลือก</option>}{options.map(r=><option key={r.vehicle} value={r.vehicle}>{pickup(r.vehicle)}</option>)}</select></label>}
  </div>
- {vehicle.includes("หนองคาย")&&<p>รวมรถรับแล้ว ผู้เดินทางชำระค่าข้ามด่านเอง</p>}
- <div className={s.actions}><a href="#trip-list">ดูทั้ง 5 ทริป ↓</a><a href={line}>ขอราคาทาง LINE</a></div>
+ </details>{vehicle.includes("หนองคาย")&&<p>รวมรถรับแล้ว ผู้เดินทางชำระค่าข้ามด่านเอง</p>}
+ <div className={s.actions}><a href="#trip-list">ดู 5 ทริป ↓</a><a href={line}>ขอราคาทาง LINE</a></div>
  </div>
  <div id="trip-list" className={s.heading}><h2 className="font-serif-th">เลือกทริปของคุณ</h2><p>{quote?"ทีมงานจัดรถและเสนอราคาตามจำนวนคนจริง":"ราคาช่วงปกติสำหรับ "+group+" · ค่าเข้า กิจกรรม มื้อกลางวันและเย็นจ่ายเอง"}</p></div>
  <div className={s.grid}>{[0,3,1,2,4].map(i=>{const t=trips[i];return <Link key={t.slug} href={pathFor(t)+query}>
@@ -55,3 +56,5 @@ export default function HomeTours(){
  <Link className={s.car} href="/car-with-driver/">มีที่พักแล้ว? ดูบริการเหมารถพร้อมคนขับ →</Link>
  </section></>
 }
+
+

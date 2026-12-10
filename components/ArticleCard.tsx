@@ -1,3 +1,4 @@
+import {publishedVisit} from "@/data/visits";
 import Image from "next/image";
 import Link from "next/link";
 import type { ArticlePreview } from "@/data/articles";
@@ -39,6 +40,7 @@ function cityLabel(article: ArticlePreview) {
 export default function ArticleCard({ article }: { article: ArticlePreview }) {
   return <Link href={`/articles/${article.slug}/`} className="group flex min-w-0 overflow-hidden rounded-[18px] border border-[#e4ddcd] bg-white shadow-[0_4px_18px_rgba(10,45,32,.045)] transition-colors hover:border-[#b18a2f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b18a2f]">
     <div className="relative w-[34%] shrink-0 overflow-hidden bg-[#e9e3d7]">{article.cover && <Image src={article.cover} alt={article.coverAlt || article.title} fill sizes="(max-width: 639px) 32vw, 20vw" className="object-cover transition duration-500 group-hover:scale-105" />}</div>
-    <div className="flex min-w-0 flex-1 flex-col px-4 py-3 sm:py-4"><span className="mb-1 text-[11px] font-semibold leading-5 text-[#687169]">{cityLabel(article)}</span><h3 className="line-clamp-2 text-[15px] font-bold leading-6 text-[#0a2d20] sm:text-base sm:leading-7">{CARD_TITLES[article.slug] || article.title}</h3><span className="mt-2 inline-flex items-center gap-2 text-xs font-bold leading-6 text-[#86611a]">อ่านต่อ <span aria-hidden="true">→</span></span></div>
+    <div className="flex min-w-0 flex-1 flex-col px-4 py-3 sm:py-4"><span className="mb-1 text-[11px] font-semibold leading-5 text-[#687169]">{cityLabel(article)}{publishedVisit(article.slug) ? " · ฮักลาวไปมาแล้ว" : ""}</span><h3 className="line-clamp-2 text-[15px] font-bold leading-6 text-[#0a2d20] sm:text-base sm:leading-7">{CARD_TITLES[article.slug] || article.title}</h3><span className="mt-2 inline-flex items-center gap-2 text-xs font-bold leading-6 text-[#86611a]">อ่านต่อ <span aria-hidden="true">→</span></span></div>
   </Link>;
 }
+
