@@ -655,3 +655,56 @@ a:is([href*="line.me/"],[href*="lin.ee/"]):is(.hl-button-primary,.rounded-full):
  .coach-showcase {grid-area:1/2/3/3}
  .coach-sizes,.coach-tabs button {font-size:17px}
 }
+html{scroll-padding-block:94px 92px}
+:focus-visible{outline:3px solid #be8424;outline-offset:3px}
+main :is(h1,h2,h3){text-wrap:balance;overflow-wrap:anywhere}
+.hlEditorial{background:#0b352b}
+.hlEditorial nav{color:#f4eee1}
+.hlScene{position:absolute;inset:0;background-size:cover;background-position:center}
+.hlScene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05251ff7,#05251fc9 46%,#05251f44)}
+.hlJump{display:inline-flex;background:#f3cc70;color:#102f25;padding:12px 20px;border-radius:12px;font-weight:700}
+body .journey .jrDock,body .hp .hpDock{display:none}
+@media(max-width:767px){
+ body #main-content{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .hlEditorial{padding:96px 20px 30px}
+ .hlEditorial:has(.hlScene){padding-top:clamp(228px,65vw,340px)}
+ .hlScene{height:clamp(270px,78vw,390px);background-position:center 42%}
+ .hlScene:after{background:linear-gradient(transparent 42%,#0b352b 99%)}
+ .hlEditorial nav{margin-bottom:14px}
+ .hlEditorial h1{font-size:clamp(26px,7vw,32px);line-height:1.35}
+ .hlEditorial p{line-height:1.65}
+ .journey .jrBand{background:#fff6df;padding:20px;border-radius:0 0 18px 18px}
+ .journey .jrBand strong{font-size:1.45rem}
+ .journey .tp-line{display:flex;justify-content:center;min-height:48px;align-items:center}
+}
+.hlJump{margin-top:14px}
+@media(max-width:767px){
+.hlScene{top:72px;height:clamp(196px,58vw,312px);background-position:center 28%}
+.hlScene:after{background:linear-gradient(transparent 35%,#0b352be8 80%,#0b352b 100%)}
+.hlEditorial:has(.hlScene){padding-top:calc(72px + clamp(160px,47vw,250px))}
+}
+@media(max-width:767px){.hlScene[style*="silver-van"]{background-position:center top}}
+
+.partyAdjust summary{cursor:pointer;padding:12px 0;min-height:48px;color:#095740;font-weight:650;text-decoration:underline;text-underline-offset:4px}.partyAdjust[open]{padding-bottom:14px}
+
+.hlChannels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 4px;max-width:460px}
+.hlChannels a{display:flex;justify-content:center;gap:6px;padding:8px 3px;font-size:14px;border-color:#a1977766;border-radius:12px}
+footer .hlChannels{grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}
+.directory{padding-block:28px;color:#103b30}
+.directory section{margin:12px 0 36px}
+.directory h2{font:700 clamp(24px,4vw,36px)/1.45 var(--font-serif-thai),serif;margin:0 0 16px}
+.directory nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.directory nav a{border:1px solid #a8b9af;padding:10px 14px;border-radius:28px;background:white;font-weight:600}
+.hlTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hlTiles a{background:white;overflow:hidden;border-radius:15px;border:1px solid #e5dfd1;padding-bottom:16px}
+.hlTiles a:hover,.directory nav a:hover{border-color:#926718;background:#fff8e7}
+.hlTiles img{width:100%;aspect-ratio:1.5;object-fit:cover}
+.hlTiles strong,.hlTiles span{display:block;padding:0 12px}
+.hlTiles strong{font-size:17px;margin:13px 0 4px}
+.hlTiles span{font-size:14px;line-height:1.55;color:#485951}
+@media(min-width:800px){.hlTiles{grid-template-columns:repeat(4,minmax(0,1fr))}.hlTiles:has(>a:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.hlTiles img{max-height:250px}}
+main.tp-page .tp-hero{background:linear-gradient(90deg,#05291fe8,#05291f87),url('/images/vang-vieng-scenery/river-limestone-mountains.webp') center/cover}
+footer section,footer nav,footer ul,footer li,footer .hlChannels{min-width:0;max-width:100%;overflow-wrap:anywhere}
+footer .hlChannels{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:639px){footer .grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:640px){footer .hlChannels{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}}

@@ -18,7 +18,7 @@ const searchIntro: Record<string,string> = {"vientiane-2-days-1-night":"เท�
  "vientiane-muang-feuang-vang-vieng-3-days":"จากเวียงจันทน์ พักเมืองเฟืองและวังเวียงเมืองละคืน",
  "vang-vieng-3-days-2-nights":"เที่ยววังเวียงจากเวียงจันทน์ พักสองคืน มีวันเต็มให้เลือกเที่ยวลากูนหรือพายคายัก",
 }
-export async function generateMetadata(p:Props){const t=await getTrip(p),title="ทัวร์"+t.name+" "+duration(t)+" ส่วนตัว 2–10 คน | HUGLAO",url=SITE.website+pathFor(t),description=(searchIntro[t.slug] ?? t.name)+" · "+duration(t)+" · "+startingFare(t)+" รวมรถ ที่พัก และอาหารเช้า ค่าเข้าและกิจกรรมจ่ายเอง";return {title:{absolute:title},description,alternates:{canonical:url},openGraph:{title,description,url,images:[{url:SITE.website+(t.slug==="vientiane-2-days-1-night"?imageFor(t.photo):"/images/tour-covers/"+t.slug+".jpg"),alt:t.name+" "+duration(t)+" · "+t.alt}]}}}
+export async function generateMetadata(p:Props){const t=await getTrip(p),title="ทัวร์"+(t.slug.startsWith("vang-vieng-")?"วังเวียงจากเวียงจันทน์":t.name)+" "+duration(t)+" ส่วนตัว 2–10 คน | HUGLAO",url=SITE.website+pathFor(t),description=(searchIntro[t.slug] ?? t.name)+" · "+duration(t)+" · "+startingFare(t)+" รวมรถ ที่พัก และอาหารเช้า ค่าเข้าและกิจกรรมจ่ายเอง";return {title:{absolute:title},description,alternates:{canonical:url},openGraph:{title,description,url,images:[{url:SITE.website+(t.slug==="vientiane-2-days-1-night"?imageFor(t.photo):"/images/tour-covers/"+t.slug+".jpg"),alt:t.name+" "+duration(t)+" · "+t.alt}]}}}
 export default async function Page(p:Props){
  const t=await getTrip(p),i=trips.indexOf(t),url=SITE.website+pathFor(t)
  const faq=[
@@ -38,6 +38,11 @@ export default async function Page(p:Props){
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
 <Link href="/tours/">← แพ็กเกจเที่ยวลาว</Link>
  <Calculator index={i}/>
+ {(i===0||i===3)&&<section className="tp-box">
+ <h2>{i===0?"อยากเที่ยวเพิ่มอีกวัน?":"สองคืนที่วังเวียง ได้เวลาเพิ่มตรงไหน?"}</h2>
+ <p>{i===0?"ทริปหนึ่งคืนต้องเผื่อเวลาเดินทางทั้งขาไปและขากลับ ถ้าอยากขึ้นจุดชมวิว เล่นน้ำ และนั่งคาเฟ่แบบไม่เร่ง แนะนำเพิ่มอีกหนึ่งคืน":"วันที่สองไม่ต้องย้ายโรงแรมหรือรีบกลับเวียงจันทน์ เลือกใช้ช่วงเช้าขึ้นจุดชมวิว แล้วพักที่คาเฟ่ หรือเก็บแรงไว้เล่นน้ำที่บลูลากูนช่วงบ่ายได้"}</p>
+ <Link href={pathFor(trips[i===0?3:0])}><strong>{i===0?"ดูวังเวียง 3 วัน 2 คืน":"มีเวลาน้อยลง? ดูวังเวียง 2 วัน 1 คืน"} →</strong></Link>
+ </section>}
  <nav className="tp-box" aria-label="คู่มือก่อนจอง"><Link href="/articles/laos-private-trip-budget/">ค่าใช้จ่ายที่ควรเผื่อเพิ่ม</Link> · <Link href="/articles/vang-vieng-or-muang-feuang/">เทียบสองเมืองก่อนเลือกทริป</Link></nav>
  {i===4&&<section className="tp-box"><h2>อ่านก่อนเที่ยวเวียงจันทน์</h2><Link href="/articles/pha-that-luang-vientiane/">พระธาตุหลวง</Link> · <Link href="/articles/patuxai-vientiane/">ประตูชัย</Link> · <Link href="/articles/lao-art-museum-vientiane/">พิพิธภัณฑ์ศิลปะลาว</Link></section>}
  {i<3&&<section className="tp-box">

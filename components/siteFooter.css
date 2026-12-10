@@ -1,0 +1,30 @@
+.endSite{background:#faf7ef;color:#113c30;border-top:2px solid #c9a459;font-size:16px;line-height:1.5}
+.endWrap{max-width:1140px;margin:auto;padding:22px clamp(18px,4vw,44px) 12px}
+.endSite a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.endSite a:hover{text-decoration:underline;text-underline-offset:4px}
+.endHead,.endHead a,.endSite address a,.endSocial,.endLinks summary{display:flex;align-items:center;justify-content:space-between}
+.endHead{margin-bottom:20px}
+.endHead a:first-child{gap:8px;font:700 22px Georgia,serif;letter-spacing:.04em}
+.endHead small{display:block;font:12px var(--font-sans-thai,sans-serif);letter-spacing:0;color:#64583d}
+.endHead a:last-child{font-size:14px}
+.endSite .endLine{justify-content:center;border-radius:12px;background:#086047;color:white;font-weight:700;min-height:48px}
+.endSite address{font-style:normal;margin:10px 0}
+.endSite address a{border-bottom:1px solid #dedfd5;min-height:46px;flex-wrap:wrap;gap:4px}
+.endSite address strong{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.endSite address a:last-child{font-size:14px;border:none;overflow-wrap:anywhere}
+.endSocial{gap:5px;margin:0 0 18px}
+.endSocial a{gap:5px;font-size:14px;font-weight:600}
+.endLinks{border-top:1px solid #d6dbd1}
+.endLinks details{border-bottom:1px solid #d6dbd1}
+.endLinks summary{min-height:52px;cursor:pointer;list-style:none;color:#123c30;font-weight:650}
+.endLinks summary::-webkit-details-marker{display:none}
+.endLinks summary:after{content:"+";font:22px Arial;color:#346451}
+.endLinks details[open] summary:after{content:"−"}
+.endLinks a,.endLinks p{padding:6px 14px;color:#38564d;font-size:15px}
+.endLinks p{padding-bottom:18px}
+.endCopyright{text-align:center;padding:18px 0 6px;color:#52665d;font-size:13px}
+@media(min-width:768px){.endColumns{display:grid;grid-template-columns:minmax(310px,1fr) 1.35fr;gap:8%}.endWrap{padding-block:32px}.endCopyright{border-top:1px solid #d6dbd1}}
+@media(max-width:350px){.endSocial a{flex-direction:column;justify-content:center;font-size:13px}}
+nav[aria-label="เมนูลัด"] a{position:relative;font-size:13px;line-height:1.35;min-height:50px}
+nav[aria-label="เมนูลัด"] a[aria-current]:after{content:"";position:absolute;top:0;width:32px;height:3px;background:#f4cc70;border-radius:0 0 4px 4px}
+nav[aria-label="เมนูลัด"] a[aria-current]{font-weight:700}

@@ -60,7 +60,7 @@ export default function Calculator({index:i}:{index:number}){
  <h3>ค่าใช้จ่ายแยก</h3><p>ค่าเข้าชม กิจกรรม อาหารกลางวันและเย็น เครื่องดื่ม และค่าใช้จ่ายส่วนตัว ทิปตามสมัครใจ</p><p>{border}</p><TripLine index={i} location="tour_price"/></section>
  <section><h2>เที่ยวกับฮักลาว</h2><p>เดินทางเฉพาะกลุ่มของคุณ เลือกร้านอาหารได้เอง และดูภาพห้องจริงที่ทีมเสนอก่อนจอง หากอยากเปลี่ยนเส้นทาง เราจะแจ้งเวลาและส่วนต่างให้ทราบก่อน</p></section>
  <BookingSteps/>
- <div className="jrDock"><a href="#tour-price">{letter} · {n===11?"11+":n} คน<br/><b>{fare?money(fare)+" บาท/คน":"ดูราคา"}</b></a><TripLine index={i} location="tour_mobile"/></div>
+ <div className="jrDock"><a href="#tour-price">โปรแกรม {letter} · {n===11?"11+":n} คน<br/><b>{fare?money(fare)+" บาท/คน":"ดูราคา"}</b></a><TripLine index={i} location="tour_mobile"/></div>
  </div>
 }
 

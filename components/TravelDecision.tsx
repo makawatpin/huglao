@@ -65,6 +65,7 @@ const plans={
 const nights=["วังเวียง 1 คืน · ถ้ำจังและลากูน","เมืองเฟือง 1 คืน · พักริมน้ำลิก","เมืองละ 1 คืน · เปลี่ยนที่พัก","วังเวียง 2 คืน · เที่ยวเต็มวัน"]
 export default function TravelDecision({kind}:{kind:keyof typeof plans}){
  const p=plans[kind]
+ const useGroupRate=["stay","onward","vv","day"].includes(kind)
  const map=kind==="day"?["Vientiane, Laos","Muang Fuang, Laos"]:kind==="onward"?["Muang Fuang, Laos","Vang Vieng, Laos"]:null
  return <section id="trip-guide" className={s.panel} data-kind={kind} data-placement={"guide_"+kind}>
  <small>{p.tag}</small><h2>{p.title}</h2><p>{p.intro}</p>
@@ -73,11 +74,12 @@ export default function TravelDecision({kind}:{kind:keyof typeof plans}){
  {p.rows.map(([title,body])=><div className={s.row} key={title}><h3>{title}</h3><p>{body}</p></div>)}
  {kind==="gate"&&<div className={s.row}><h3>ตัวอย่างรับหนองคาย 4 คน</h3><p>วังเวียง 2 วัน 1 คืน รถตู้พร้อมไกด์ ราคาปกติ {money(fares[0][2].find(r=>r.vehicle.includes("หนองคาย"))!.price)} บาทต่อคน รวมรถ ที่พักและอาหารเช้า ค่าเข้าชม กิจกรรม มื้อกลางวัน มื้อเย็นและค่าข้ามด่านจ่ายเอง</p></div>}
  {kind==="docs"&&<p>ตรวจเอกสารอ้างอิง 5 ธันวาคม 2569 โปรดยืนยันข้อกำหนดล่าสุดกับด่านก่อนออกเดินทาง</p>}
- {kind==="compare"&&<nav aria-label="โปรแกรมแยกตามคืนที่พัก" className={s.links}>{[0,1,3,2].map(i=><Link key={i} href={pathFor(trips[i])}>{nights[i]} →</Link>)}</nav>}
+
+ {kind==="compare"&&<nav aria-label="โปรแกรมแยกตามคืนที่พัก" className={s.links}>{[0,1,3,2].map(i=><Link key={i} href={pathFor(trips[i])}>{trips[i].coverTitle} · {duration(trips[i])} →</Link>)}</nav>}
  <div className={s.links}><Link href="/articles/vang-vieng-or-muang-feuang/">เทียบวังเวียงกับเมืองเฟือง →</Link><Link href="/articles/laos-private-trip-budget/">คำนวณงบเที่ยวลาว 2–10 คน →</Link>{p.links.map(([url,name])=><Link key={url} href={url}>{name} →</Link>)}</div>
  {p.ids.length>0&&<><h3>ตัวอย่างแพ็กเกจส่วนตัวจากเวียงจันทน์</h3>
- <p>ราคาปกติต่อคนเมื่อเดินทาง 4 คน รับด่านฝั่งลาวด้วย SUV ไม่มีไกด์ รวมรถ ที่พักและอาหารเช้า</p>
- <div className={s.cards}>{p.ids.map(i=><Link key={i} href={pathFor(trips[i])+"?"+new URLSearchParams({guests:"4",ride:fares[i][2][0].vehicle})}><span>{duration(trips[i])}<small>{nights[i]}</small></span><b>{money(fares[i][2][0].price)} บาท ›</b></Link>)}</div>
+ <p>ราคาปกติต่อคนเมื่อเดินทาง {useGroupRate?"10 คน รับด่านฝั่งลาวด้วยรถตู้พร้อมไกด์":"4 คน รับด่านฝั่งลาวด้วย SUV ไม่มีไกด์"} รวมรถ ที่พักและอาหารเช้า</p>
+ <div className={s.cards}>{p.ids.map(i=><Link key={i} href={useGroupRate?pathFor(trips[i]):pathFor(trips[i])+"?"+new URLSearchParams({guests:"4",ride:fares[i][2][0].vehicle})}><span>{duration(trips[i])}<small>{nights[i]}</small></span><b>{money(fares[i][useGroupRate?8:2][0].price)} บาท ›</b></Link>)}</div>
  <small>จ่ายค่าเข้า กิจกรรม มื้อกลางวันและเย็นเอง วันหยุดยาวโปรดตรวจราคาอีกครั้ง</small>
  <Link className={s.go} href="/tours/">เปลี่ยนจำนวนคนและเทียบราคา 5 ทริป →</Link></>}
  </section>

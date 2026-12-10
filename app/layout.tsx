@@ -1,3 +1,4 @@
+import {channels,lineProfile} from "@/data/channels";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -63,7 +64,7 @@ const organizationSchema = {
   url: SITE.website,
   logo: `${SITE.website}/assets/huglao-emblem.png`,
   slogan: SITE.slogan,
-  sameAs: [SITE.lineUrl],
+  sameAs: [lineProfile,...channels.map(c=>c.url)],
   areaServed: [
     { "@type": "City", name: "Vientiane" },
     { "@type": "Country", name: "Laos" },

@@ -5,10 +5,12 @@ import Link from "next/link";
 import {contactForPage} from "@/data/booking";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import {cities,groups} from "@/data/directory";
 import { MAIN_NAV, SITE } from "@/data/site";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [expanded,setExpanded]=useState("");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -69,7 +71,7 @@ export default function SiteHeader() {
             type="button"
             aria-label="เปิดเมนู"
             aria-expanded={open}
-            onClick={() => setOpen(true)}
+            aria-controls="mobile-drawer" onClick={() => {setExpanded("");setOpen(true)}}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d8cfbb] bg-white/70 text-[#12382a] transition-colors hover:bg-[#eee8d9] xl:hidden"
           >
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h11" /></svg>
@@ -85,51 +87,57 @@ export default function SiteHeader() {
         className={`fixed inset-0 z-[140] bg-[#031009]/70 backdrop-blur-sm transition-opacity xl:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
 
-      <aside
+      <aside id="mobile-drawer"
         aria-hidden={!open}
         inert={!open}
         className={`fixed inset-y-0 right-0 z-[150] flex w-[min(88vw,390px)] flex-col bg-[#0a261a] p-6 text-white transition-[transform,visibility,box-shadow] duration-300 xl:hidden ${open ? "visible translate-x-0 shadow-[-24px_0_70px_rgba(0,0,0,.4)]" : "invisible translate-x-full shadow-none"}`}
       >
-        <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-5">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <span className="text-sm font-semibold tracking-[.18em] text-[#e7c875]">เมนู HUGLAO</span>
           <button
             type="button"
             aria-label="ปิดเมนู"
             onClick={() => setOpen(false)}
-            className="h-10 w-10 rounded-full bg-white/10 text-lg"
+            className="h-11 w-11 rounded-full bg-white/10 text-lg"
           >
             ×
           </button>
         </div>
 
-        <nav aria-label="เมนูมือถือ" className="flex flex-1 flex-col overflow-y-auto">
-          {MAIN_NAV.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              aria-current={pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`)) ? "page" : undefined}
-              className={`border-b border-white/[.08] py-3.5 text-[1rem] ${pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`)) ? "font-semibold text-[#efd276]" : "text-[#f5f0e4]"}`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav key={open?"open":"closed"} aria-label="เมนูมือถือ" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          {MAIN_NAV.filter(link=>link.href!=="/car-with-driver").map(link=>{
+            const services=link.href==="/services";
+            const city=link.href==="/#start-city";
+            const items=services
+              ? [{href:"/services/",label:"ดูบริการทั้งหมด"},...groups.filter(g=>g.id!=="trips").map(g=>({
+                  href:g.id==="cars"?"/car-with-driver/":"/services/#"+g.id,
+                  label:g.id==="tickets"?"ตั๋วรถไฟและเครื่องบิน":g.title
+                }))]
+              :city?[{href:"/#start-city",label:"ดูทุกเมือง"},...cities.map(([label,,href])=>({label,href}))]:[];
+            const shown=expanded===link.href;
+            const id=services?"drawer-services":"drawer-cities";
+            const current=pathname.replace(/\/$/,"")||"/";
+            const active=current===link.href||link.href!=="/"&&current.startsWith(link.href+"/");
+            return <div key={link.href} className="border-b border-white/15">
+              {items.length ? <>
+                <button type="button" aria-expanded={shown} aria-controls={id}
+                  onClick={()=>setExpanded(shown?"":link.href)}
+                  className="flex min-h-13 w-full items-center justify-between text-left text-base font-medium text-white">
+                  {link.label}
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={shown?"rotate-180":""}><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div id={id} hidden={!shown} className="mb-2 border-l-2 border-[#d8af4a] pl-4">
+                  {items.map(item=><Link key={item.href} href={item.href} className="flex min-h-11 items-center text-[15px] text-white" onClick={()=>setOpen(false)}>{item.label}</Link>)}
+                </div>
+              </>:<Link href={link.href} onClick={()=>setOpen(false)} aria-current={current===link.href?"page":undefined}
+                  className={"flex min-h-13 items-center text-base font-medium "+(active?"text-[#f6d480]":"text-white")}>{link.label}</Link>}
+            </div>
+          })}
         </nav>
-
-        <Link
-          href="/car-with-driver/#pricing"
-          onClick={() => setOpen(false)}
-          className="mt-5 rounded-full bg-[#d8af4a] px-5 py-4 text-center font-bold text-[#0b271b]"
-        >
-          ดูราคาและบริการรถ
-        </Link>
-        <a
-          data-analytics-location="header_mobile" href={contactForPage(pathname,SITE.lineUrl)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 rounded-full border border-white/20 px-5 py-3 text-center font-semibold text-white"
-        >
-          ติดต่อ LINE OA
+        <a data-analytics-location="header_mobile" href={contactForPage(pathname,SITE.lineUrl)}
+          target="_blank" rel="noopener noreferrer" style={{marginBottom:"env(safe-area-inset-bottom)"}}
+          className="mt-4 rounded-xl bg-[#f2cc70] px-4 py-3 text-center font-bold text-[#0b271b]">
+          ปรึกษาทริปผ่าน LINE
         </a>
       </aside>
     </>

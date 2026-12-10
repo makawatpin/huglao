@@ -167,7 +167,7 @@ export default function VanLaosPage() {
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "รถตู้เที่ยวลาว" }]}
       />
 
-      <div className="hl-shell"><a href="#private-trips" style={{display:"inline-block",padding:"12px",background:"#faf7ee",color:"#154637",borderRadius:12}}>เที่ยวค้างคืน? ดูแพ็กเกจรถพร้อมที่พัก ↓</a></div>
+      <div className="hl-shell"><a href="#private-trips" style={{display:"inline-block",padding:"12px",background:"#faf7ee",color:"#154637",borderRadius:12}}>เทียบ 5 ทริปพร้อมรถและที่พัก ↓</a></div>
       <VanCities />
       <section className="bg-[#f7f3e9] py-[clamp(44px,8vw,104px)]" style={{scrollMarginTop:96}} id="pricing" aria-labelledby="van-pricing-title">
         <div className="hl-shell">

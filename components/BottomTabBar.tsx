@@ -7,7 +7,7 @@ import { SITE } from "@/data/site";
 
 const TABS = [
   {
-    label: "หน้าหลัก",
+    label: "หน้าแรก",
     href: "/",
     match: (path: string) => path === "/",
     icon: (
@@ -50,7 +50,7 @@ const LINE_ICON = (
 );
 
 export default function BottomTabBar() {
-  const pathname = usePathname(); if(pathname.split("/")[1]==="tours" && pathname.split("/")[2])return null;
+  const pathname = usePathname();
 
   return (
     <nav
@@ -61,14 +61,14 @@ export default function BottomTabBar() {
         paddingBottom: "calc(10px + env(safe-area-inset-bottom))",
       }}
     >
-      {[TABS[0],TABS[2],TABS[1]].map((tab) => {
+      {[TABS[0],TABS[2],{...TABS[1],label:"บริการ",href:"/services/",match:(p:string)=>/^\/(services|car-with-driver|van-laos)(\/|$)/.test(p)},{label:"คู่มือเที่ยว",href:"/articles/",match:(p:string)=>p.startsWith("/articles"),icon:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>}].map((tab) => {
         const active = tab.match(pathname);
         return (
           <Link
             key={tab.href}
             href={tab.href}
             className="flex-1 flex flex-col items-center gap-[3px] pt-2 min-h-[44px] text-xs no-underline"
-            style={{ color: active ? "#e3bd63" : "#8a9c90" }}
+            style={{ color: active ? "#e3bd63" : "#eef4ed" }}
             aria-current={active ? "page" : undefined}
           >
             <span className="w-5 h-5">{tab.icon}</span>
@@ -81,10 +81,10 @@ export default function BottomTabBar() {
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 flex flex-col items-center gap-[3px] pt-2 min-h-[44px] text-xs no-underline"
-        style={{ color: "#8a9c90" }}
+        style={{ color: "#eef4ed" }}
       >
         <span className="w-5 h-5">{LINE_ICON}</span>
-        คุยทาง LINE
+        LINE
       </a>
     </nav>
   );

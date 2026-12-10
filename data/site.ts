@@ -14,14 +14,13 @@ export const SITE = {
 } as const;
 
 export const MAIN_NAV = [
-  { href: "/", label: "หน้าแรก" },
-  { href: "/tours", label: "แพ็กเกจทัวร์" },
-  { href: "/travel-with-us", label: "เที่ยวลาวกับเรา" },
-  { href: "/car-with-driver", label: "จองรถเที่ยวลาว" },
-  { href: "/van-laos", label: "รถตู้เที่ยวลาว" },
-  { href: "/services", label: "บริการเดินทาง" },
-  { href: "/articles", label: "บทความ" },
-  { href: "/about", label: "เกี่ยวกับและติดต่อ" },
+ {href:"/",label:"หน้าแรก"},
+ {href:"/tours",label:"แพ็กเกจทัวร์"},
+ {href:"/services",label:"บริการทั้งหมด"},
+ {href:"/car-with-driver",label:"เหมารถเที่ยวลาว"},
+ {href:"/#start-city",label:"เที่ยวตามเมือง"},
+ {href:"/articles",label:"คู่มือเที่ยวลาว"},
+ {href:"/about",label:"เกี่ยวกับเราและติดต่อ"},
 ] as const;
 
 export const VEHICLE_GROUPS = [
