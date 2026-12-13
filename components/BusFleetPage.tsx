@@ -1,5 +1,5 @@
 import BusShowcase from "./BusShowcase";
-import { lineBase } from "@/data/booking";
+import { serviceLine } from "@/data/booking";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Script from "next/script";
@@ -40,7 +40,7 @@ const interior = [
   { id: 2, alt: "ห้องโดยสารรถพาร์ตเนอร์ เบาะลายสีส้มและม่านสีน้ำเงิน", caption: "เบาะคู่และม่านหน้าต่างในห้องโดยสาร" },
 ] as const;
 
-const quote = (vehicle = "รถบัสหรือมินิบัส") => lineBase + encodeURIComponent(["ขอราคาบริการ HUGLAO","วันเดินทาง: ","ประเภทรถ: "+vehicle,"จำนวนผู้โดยสาร: ","เบอร์โทร: "].join("\n"));
+const quote = (vehicle = "รถบัสหรือมินิบัส") => serviceLine("/car-with-driver/minibus-bus/", undefined, vehicle);
 function Quote({place}:{place:string}) {
   return <a href={quote()} data-analytics-location={"bus-"+place} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#086544] hover:bg-[#064b34] px-5 py-3 font-bold !text-white ring-1 ring-white/50 sm:w-auto">ขอราคาผ่าน LINE OA</a>;
 }

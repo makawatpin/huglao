@@ -1,3 +1,4 @@
+import { serviceLine } from "@/data/booking";
 import TourSuggestions from "@/components/TourSuggestions"
 import VehicleAlbums from "@/components/VehicleAlbums";
 import type { Metadata } from "next";
@@ -147,7 +148,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
             <h2 className="mb-4 mt-5 font-serif-th text-[clamp(1.4rem,3vw,2rem)] font-bold text-[#071d13]">ราคาในขณะนี้ยังไม่พร้อมให้แสดง</h2>
             <p className="max-w-[720px] mx-auto mt-3 text-[#59645d]">เราไม่พบราคาที่เผยแพร่สำหรับประเภทนี้ในตอนนี้ หากต้องการขอราคาให้ทีมงานตรวจสอบ กรุณาส่งรายละเอียดทริปผ่าน LINE หรือส่งคำขอราคาผ่านปุ่มด้านล่าง</p>
               <div className="mt-6 flex justify-center gap-4">
-              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#d8af4a] px-6 py-3 font-bold text-[#092217]">ส่งรายละเอียดผ่าน LINE</a>
+              <a href={serviceLine("/car-with-driver/"+vehicle.slug+"/", vehicle.name)} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#d8af4a] px-6 py-3 font-bold text-[#092217]">ส่งรายละเอียดผ่าน LINE</a>
               <Link href="/travel-with-us" className="rounded-full border border-[#0a2d20]/20 px-6 py-3 font-semibold text-[#0a2d20]">เที่ยวลาวกับเรา</Link>
             </div>
           </div>
@@ -170,7 +171,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
           </Link>
         </div>
       </section>
-      <LineCta title={`เที่ยวลาวกับเรา ${vehicle.name} สำหรับทริปของคุณ`} />
+      <LineCta lineUrl={serviceLine("/car-with-driver/"+vehicle.slug+"/", vehicle.name)} title={`เที่ยวลาวกับเรา ${vehicle.name} สำหรับทริปของคุณ`} />
     </main>
   );
 }

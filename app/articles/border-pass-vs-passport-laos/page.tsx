@@ -1,3 +1,4 @@
+import { serviceLine } from "@/data/booking";
 import TravelDecision from "@/components/TravelDecision"
 import TourSuggestions from "@/components/TourSuggestions"
 import { BorderRide } from "@/components/Contacts";
@@ -203,7 +204,7 @@ export default function BorderPassVsPassportArticlePage() {
                   </div>
                 </li>
               ))}
-            </ol><BorderRide />
+            </ol><BorderRide showMap={false} />
           </section>
 
           <section className="mt-14">
@@ -233,11 +234,11 @@ export default function BorderPassVsPassportArticlePage() {
           <span className="hl-kicker">ราคารถรับที่ด่าน</span>
           <h2 className="mt-5 font-serif-th text-[clamp(2.1rem,4.5vw,3.6rem)] font-bold text-[#071d13]">ด่านท่านาแล้งฝั่งลาว → ตัวเมืองเวียงจันทน์</h2>
           <p className="mb-8 mt-5 max-w-[820px] leading-8 text-[#59645d]">ราคาต่อคันต่อเที่ยว รวม{PRICE_INCLUDES}แล้ว ทีมงานจะตรวจรถที่ว่างและยืนยันจุดนัดหมายก่อนวันเดินทาง</p>
-          <PublishedPriceTable rows={prices} showCategoryHeadings={false} />
+          <PublishedPriceTable lineUrl={serviceLine("/vientiane/thanaleng-transfer/")} rows={prices} showCategoryHeadings={false} />
         </div>
       </section>
 
-      <LineCta title="ทำบัตรผ่านแดนพร้อมจองรถรับที่ด่าน" description="ส่งสำเนาบัตรประชาชน วันเดินทางไปและกลับ จำนวนผู้เดินทาง และจุดหมายในเวียงจันทน์ เพื่อให้ทีม HUGLAO ตรวจเอกสารและยืนยันรถ" />
+      <LineCta lineUrl={serviceLine("/services/temporary-border-pass/")} title="ทำบัตรผ่านแดนพร้อมจองรถรับที่ด่าน" description="ส่งสำเนาบัตรประชาชน วันเดินทางไปและกลับ จำนวนผู้เดินทาง และจุดหมายในเวียงจันทน์ เพื่อให้ทีม HUGLAO ตรวจเอกสารและยืนยันรถ" />
     </article>
   );
 }

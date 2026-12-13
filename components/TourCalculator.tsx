@@ -24,15 +24,15 @@ const ideas=[
  ["เช้าในเมืองเฟือง","ร่วมตักบาตรทางน้ำตามรอบชุมชน แล้วค่อยออกไปชมทุ่งนา","morning"]]
 export default function Calculator({index:i}:{index:number}){
  const t=trips[i],list=library.plans[i],nights=t.days.length-1
- const {n,vehicle,update}=useParty()
+ const {ready,n,vehicle,update}=useParty()
  const route=useSyncExternalStore(listen,snapshot,()=>"|")
  const [hash,search]=route.split("|"),selected=new URLSearchParams(search).get("program")
  const j=Math.max(0,list.findIndex(a=>hash==="#"+a.slug||(!list.some(b=>hash==="#"+b.slug)&&selected===a.slug)))
- const current=list[j],letter="ABCD"[j],fare=prices[i][n-2]?.find(x=>x.vehicle===vehicle)?.price
+ const current=list[j],letter="ABCD"[j],fare=ready?prices[i][n-2]?.find(x=>x.vehicle===vehicle)?.price:undefined
  const [copied,setCopied]=useState(""),[meal,M]=useState("150"),[fees,F]=useState("0")
  useEffect(()=>{if(location.hash==="#"+current.slug)document.getElementById(current.slug)?.scrollIntoView()},[current.slug])
- function choose(slug:string){const u=new URL(location.href);u.searchParams.set("program",slug);u.hash=slug;history.pushState(history.state,"",u);window.dispatchEvent(new Event("hashchange"));setCopied("");trackEvent("program_select",{tour_slug:t.slug,program:slug})}
- async function share(){const u=new URL(location.href);u.hash=current.slug;u.searchParams.set("program",current.slug);try{await navigator.clipboard.writeText(u.href);setCopied("คัดลอกลิงก์แล้ว")}catch{setCopied(u.href)}}
+ function choose(slug:string){const u=new URL(location.href);u.searchParams.set("program",slug);u.hash=slug;u.searchParams.set("guests",String(n));u.searchParams.set("ride",vehicle);history.pushState(history.state,"",u);window.dispatchEvent(new Event("hashchange"));setCopied("");trackEvent("program_select",{tour_slug:t.slug,program:slug})}
+ async function share(){const u=new URL(location.href);u.hash=current.slug;u.searchParams.set("guests",String(n));u.searchParams.set("ride",vehicle);u.searchParams.set("program",current.slug);try{await navigator.clipboard.writeText(u.href);setCopied("คัดลอกลิงก์แล้ว")}catch{setCopied(u.href)}}
  const options=i===4?[]:i===1?[6,7]:i===2?[6,7,4,1]:[0,1,2,3,4,5]
  const highlights=Array.from(new Set(current.days.flat().map(x=>x.k).filter(k=>sites[k][2]&&!["f","pho"].includes(k)))).slice(0,4)
  return <div className="journey" data-active-program={letter}>
@@ -43,6 +43,7 @@ export default function Calculator({index:i}:{index:number}){
  <div className="jrBand"><SelectedPrice index={i} fallback={null}/><small>ราคาปกติ ค่าเข้า กิจกรรม และมื้อกลางวันกับเย็นจ่ายเอง</small><div className="jrActions"><a href="#tour-price">เทียบราคาตามจำนวนคน</a><TripLine index={i} location="tour_hero"/></div></div>
  <p className="jrIntro">{library.intros[i]}</p>
  <section id="programs"><h2>อยากเที่ยวแบบไหน?</h2><p>ดูเส้นทางตัวอย่างได้ {list.length} แบบ ราคาพื้นฐานเท่ากันสำหรับจำนวนคน รถ และจุดรับเดียวกัน</p>
+ {i===4&&<aside className="my-4 rounded-xl bg-[#faf4e4] p-4 leading-7"><strong>ถ้าเริ่มทริปวันอาทิตย์</strong> วันที่สองตรงกับวันจันทร์ ซึ่งปกติพระธาตุหลวงปิดให้เข้าชมด้านใน ทีมงานจะตรวจสอบอีกครั้งและอาจสลับวันเที่ยวหรือพาชมด้านนอกหากเข้าถึงได้<p>เวลาเย็น 20.30–20.45 น. เป็นตัวอย่างในแผนเที่ยว กรุณาตกลงเวลารับส่งจริงกับทีมงานก่อนจอง</p></aside>}
  <div className="jrGrid">{list.map((a,k)=><a key={a.slug} href={"?guests="+n+"&ride="+encodeURIComponent(vehicle)+"&program="+a.slug+"#"+a.slug} aria-current={k===j?"true":undefined} onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(a.slug);requestAnimationFrame(()=>document.getElementById(a.slug)?.scrollIntoView())}}>{photo(imageFor(sites[a.cover][2]),sites[a.cover][0])}<div><small>โปรแกรม {"ABCD"[k]} {k===j?"✓":""}</small><strong>{a.name}</strong><span>{a.about}</span></div></a>)}</div></section>
  {list.map((a,k)=><article key={a.slug} id={a.slug} hidden={k!==j}><small>โปรแกรม {"ABCD"[k]} · {duration(t)}</small><h2>{a.name}</h2>
  {k===j&&<><div className="jrChips">{highlights.map(h=><span key={h}>{sites[h][0]}</span>)}</div><button onClick={share}>คัดลอกลิงก์โปรแกรมนี้</button><small role="status">{copied}</small></>}
@@ -60,7 +61,7 @@ export default function Calculator({index:i}:{index:number}){
  <h3>ค่าใช้จ่ายแยก</h3><p>ค่าเข้าชม กิจกรรม อาหารกลางวันและเย็น เครื่องดื่ม และค่าใช้จ่ายส่วนตัว ทิปตามสมัครใจ</p><p>{border}</p><TripLine index={i} location="tour_price"/></section>
  <section><h2>เที่ยวกับฮักลาว</h2><p>เดินทางเฉพาะกลุ่มของคุณ เลือกร้านอาหารได้เอง และดูภาพห้องจริงที่ทีมเสนอก่อนจอง หากอยากเปลี่ยนเส้นทาง เราจะแจ้งเวลาและส่วนต่างให้ทราบก่อน</p></section>
  <BookingSteps/>
- <div className="jrDock"><a href="#tour-price">โปรแกรม {letter} · {n===11?"11+":n} คน<br/><b>{fare?money(fare)+" บาท/คน":"ดูราคา"}</b></a><TripLine index={i} location="tour_mobile"/></div>
+ <div className="jrDock"><a href="#tour-price">โปรแกรม {letter}{ready&&(" · "+(n===11?"11+":n)+" คน")}<br/><b>{!ready?"กำลังคำนวณราคา":fare?money(fare)+" บาท/คน":"ดูราคา"}</b></a><TripLine index={i} location="tour_mobile"/></div>
  </div>
 }
 

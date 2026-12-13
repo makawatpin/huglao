@@ -16,6 +16,7 @@ import {
 } from "@/data/pricing";
 
 type PublishedPriceTableProps = {
+  lineUrl?: string;
   rows: PriceRow[];
   vehicleSlug?: string;
   showCategoryHeadings?: boolean;
@@ -123,6 +124,7 @@ function PriceGroup({ rows, vehicleSlug, RouteHeading }: { rows: PriceRow[]; veh
 }
 
 export default function PublishedPriceTable({
+  lineUrl,
   rows,
   vehicleSlug,
   showCategoryHeadings = true,
@@ -170,7 +172,7 @@ export default function PublishedPriceTable({
         ))}
       </div>
 
-      <BookingActions priceHref={groups.some(g => g.category === "transfer") ? "#price-transfer" : "#price-charter"} />
+      <BookingActions lineUrl={lineUrl} priceHref={groups.some(g => g.category === "transfer") ? "#price-transfer" : "#price-charter"} />
       <p className="mt-5 text-sm leading-7 text-[#687169]">ราคานี้ต้องตรวจสอบรถว่าง วันเดินทาง และรายละเอียดทริปก่อนยืนยันการจอง</p>
 
       <section className="mt-7" aria-labelledby="price-terms-title">

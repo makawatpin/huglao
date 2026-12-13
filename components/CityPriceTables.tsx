@@ -1,4 +1,5 @@
-import { SITE } from "@/data/site";
+import { serviceLine } from "@/data/booking";
+
 import { PhoneMenu } from "./Contacts";
 import { formatRouteLabel } from "@/lib/route-label";
 import { LOCAL_VAN_TERMS } from "@/data/city-services";
@@ -43,7 +44,9 @@ export default function CityPriceTables({city,vanOnly=false,localOnly=false,titl
       const rows=rowsFor(c.slug).map(row=>vanOnly?{...row,suv:null}:row);
       const priority = (row: Row) => row.name.includes("น้ำงึม") ? 2 : Number(row.id === "vv-half");
       rows.sort((a,b) => priority(a) - priority(b));
-      const transfers = rows.filter(row => row.category === "transfer");
+      const single = rows.filter(row => row.category === "transfer");
+      const transfers = single.filter(row => !row.id.startsWith("vientiane-"));
+      const intercity = single.filter(row => row.id.startsWith("vientiane-"));
       const charters = rows.filter(row => row.category === "charter");
       const daily = charters.filter(row => !row.duration.includes("คืน"));
       const overnight = charters.filter(row => row.duration.includes("คืน"));
@@ -60,11 +63,12 @@ export default function CityPriceTables({city,vanOnly=false,localOnly=false,titl
           <Rates rows={overnight} />
         </> : <p className="my-4">ทริปค้างคืนเริ่มจาก{c.name} คิดราคาตามเส้นทางและจำนวนวัน ขอราคาทริปของคุณได้ทาง LINE</p>}
         <div data-placement={"charter_end_"+c.slug} className="my-5 flex flex-wrap items-start gap-3">
-          <a href={SITE.lineUrl} className="hl-button-primary">ขอราคาผ่าน LINE OA</a>
+          <a data-city={c.slug} data-analytics-location="pricing_section" href={serviceLine("/"+c.slug+"/")} className="hl-button-primary">ขอราคาผ่าน LINE OA</a>
           <PhoneMenu />
         </div>
         <h4 className="mt-7 rounded-lg bg-[#f6f1e6] px-4 py-3 text-xl font-bold">บริการรับ–ส่งเที่ยวเดียว</h4>
         <Rates rows={transfers} />
+        {intercity.length>0&&<><h4 className="mt-7 rounded-lg bg-[#f6f1e6] px-4 py-3 text-xl font-bold">รถเที่ยวเดียวระหว่างเมืองและนอกตัวเมือง</h4><Rates rows={intercity} /></>}
         <h4 className="mb-2 mt-6 text-xl font-bold">ก่อนจองรถที่{c.name}</h4>
         <div className="divide-y divide-[#ddd4c1] border-y border-[#ddd4c1] pb-1 [&_summary]:cursor-pointer [&_summary]:py-3 [&_summary]:font-semibold [&_p]:pb-3">
           <details><summary>ราคานี้รวมอะไรบ้าง</summary><p>{capital?"ค่ารถ "+PRICE_INCLUDES:LOCAL_VAN_TERMS.includes}</p><p>ไม่รวมค่าเข้าสถานที่ กิจกรรม อาหารและที่พักของผู้เดินทาง</p></details>
