@@ -1,7 +1,7 @@
+import { serviceLine } from "@/data/booking";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE } from "@/data/site";
 import BreadcrumbStructuredData from "@/components/BreadcrumbStructuredData";
 
 const TITLE = "ที่จอดรถหน้าด่านหนองคาย ฝากรถไปลาวและค้างคืน | HUGLAO";
@@ -109,7 +109,7 @@ export default function XlParkingArticle() {
               <h2 className="text-xl font-bold text-[#0a2d20]">วางแผนก่อนถึงด่าน</h2>
               <p className="mt-3">ลานจอดเปิด 06:00–22:00 น.<br />ไป–กลับวันเดียว 50 บาท<br />ค้างคืน 100 บาท/คืน</p>
               <nav aria-label="สารบัญบทความ" className="my-5 grid gap-2"><a href="#parking-prices" className="underline underline-offset-4">ค่าจอดรถ</a><a href="#shuttle" className="underline underline-offset-4">รถรับส่งด่านไทย–ลาว</a><a href="#steps" className="underline underline-offset-4">ขั้นตอนใช้บริการ</a><a href="#parking-faq" className="underline underline-offset-4">คำถามที่พบบ่อย</a></nav>
-              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary w-full text-center">ให้ HUGLAO ช่วยประสาน</a>
+              <a href={serviceLine("/services/xl-parking/")} target="_blank" rel="noopener noreferrer" className="hl-button-primary w-full text-center">ให้ HUGLAO ช่วยประสาน</a>
               <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="mt-4 block font-semibold text-[#86611a] underline underline-offset-4">เปิดแผนที่ลานจอด ↗</a>
             </div>
           </aside>
@@ -121,7 +121,7 @@ export default function XlParkingArticle() {
 
         <section id="parking-faq" className="scroll-mt-24 bg-white py-12 sm:py-16"><div className="hl-shell max-w-[960px]"><h2 className="font-serif-th text-3xl font-bold text-[#071d13]">คำถามที่พบบ่อยเรื่องฝากรถข้ามไปลาว</h2><div className="mt-6 divide-y divide-[#ddd4c1]">{faqs.map((faq) => <details key={faq.question} className="py-5"><summary className="cursor-pointer text-lg font-bold leading-8 text-[#0a2d20]">{faq.question}</summary><p className="mt-3 leading-8 text-[#46534b]">{faq.answer}</p></details>)}</div></div></section>
 
-        <section className="bg-[#0a2d20] py-12 text-white sm:py-16"><div className="hl-shell max-w-[960px]"><h2 className="font-serif-th text-3xl font-bold leading-snug">ส่งแผนฝากรถให้ HUGLAO ช่วยประสาน</h2><p className="mt-5 max-w-[760px] leading-8 text-[#d5ddd6]">แจ้งวันเข้าจอด วันรับรถคืน จำนวนรถ จำนวนผู้เดินทาง และจุดหมายของรถรับส่ง ทีม HUGLAO จะช่วยประสานกับ XL parking และยืนยันรายละเอียดให้ก่อนเดินทาง</p><a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary mt-7">ติดต่อ HUGLAO ผ่าน LINE</a></div></section>
+        <section className="bg-[#0a2d20] py-12 text-white sm:py-16"><div className="hl-shell max-w-[960px]"><h2 className="font-serif-th text-3xl font-bold leading-snug">ส่งแผนฝากรถให้ HUGLAO ช่วยประสาน</h2><p className="mt-5 max-w-[760px] leading-8 text-[#d5ddd6]">แจ้งวันเข้าจอด วันรับรถคืน จำนวนรถ จำนวนผู้เดินทาง และจุดหมายของรถรับส่ง ทีม HUGLAO จะช่วยประสานกับ XL parking และยืนยันรายละเอียดให้ก่อนเดินทาง</p><a href={serviceLine("/services/xl-parking/")} target="_blank" rel="noopener noreferrer" className="hl-button-primary mt-7">ติดต่อ HUGLAO ผ่าน LINE</a></div></section>
 
         <footer className="hl-shell py-8 text-sm leading-7 text-[#687169]"><p>ข้อมูลบริการและภาพจาก <a href="https://xl2go.com/parking-nong-khai-laos/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">เว็บไซต์พาร์ตเนอร์ XL parking</a> และรายละเอียดที่ HUGLAO ยืนยัน ณ 4 พฤศจิกายน 2569 ภาพใช้โดยได้รับอนุญาตจากพาร์ตเนอร์ โปรดให้ทีมงานยืนยันรายละเอียดบริการอีกครั้งก่อนเดินทาง</p></footer>
       </article>

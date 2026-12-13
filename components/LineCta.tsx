@@ -1,11 +1,13 @@
 import { SITE } from "@/data/site";
 
 type LineCtaProps = {
+  lineUrl?: string;
   title?: string;
   description?: string;
 };
 
 export default function LineCta({
+  lineUrl = SITE.lineUrl,
   title = "มีแผนเดินทางแล้วหรือยัง?",
   description = "แจ้งเพียงวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร ทีม HUGLAO จะช่วยตรวจรถและราคาให้",
 }: LineCtaProps) {
@@ -20,7 +22,7 @@ export default function LineCta({
             <span>เลือกเมืองเริ่มเดินทาง</span><span>•</span><span>ตรวจรถก่อนยืนยัน</span><span>•</span><span>เลือกแผนเอง</span>
           </div>
         </div>
-        <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary min-h-14 px-8 lg:min-w-[220px]">ขอราคาผ่าน LINE OA</a>
+        <a href={lineUrl} target="_blank" rel="noopener noreferrer" className="hl-button-primary min-h-14 px-8 lg:min-w-[220px]">ขอราคาผ่าน LINE OA</a>
       </div>
     </section>
   );

@@ -16,7 +16,7 @@ const stories=[
  "พักวังเวียงสองคืน มีเวลาเต็มวันสำหรับลากูน คาเฟ่ริมทุ่ง หรือออกไปลุยบนเส้นทางภูเขา"
 , "เที่ยวเวียงจันทน์แบบส่วนตัว พักในเมืองหนึ่งคืน เลือกไหว้พระ ชิมอาหาร เดินตลาดริมโขง หรือใช้เวลาชมงานไม้ที่พิพิธภัณฑ์ศิลปะลาว"]
 export default function HomeTours(){
- const {n,vehicle,options,update,query}=useParty()
+ const {ready,n,vehicle,options,update,query}=useParty()
  const quote=n===11
  const pickup=(v:string)=>v.startsWith("SUV")?"SUV · ด่านลาว":v.includes("หนองคาย")?"รถตู้ · หนองคาย":"รถตู้ · ด่านลาว"
  const price=(i:number)=>Math.min(...(fares[i][n-2]||[]).filter(r=>!vehicle||r.vehicle===vehicle).map(r=>r.price))
@@ -33,7 +33,7 @@ export default function HomeTours(){
  </div></section>
  <section id="private-tours" className={s.wrap} data-placement="home_tour_picker">
  <div className={s.panel}>
- <div aria-live="polite">{quote?<h2>จัดทริปสำหรับ 11 คนขึ้นไป</h2>:<>
+ <div aria-live="polite">{!ready?<p className="min-h-24">กำลังคำนวณราคา</p>:quote?<h2>จัดทริปสำหรับ 11 คนขึ้นไป</h2>:<>
  <p className={s.fare}>เริ่ม <b>{money(price(lead))}</b> บาท/คน</p>
  <p>{trips[lead].coverTitle} {duration(trips[lead])} · {group} · รวม {money(price(lead)*n)} บาท</p>
  <small>{rideLabel(vehicle||fares[lead][n-2].reduce((a,b)=>a.price<b.price?a:b).vehicle)}</small></>}</div>
@@ -44,11 +44,11 @@ export default function HomeTours(){
  </details>{vehicle.includes("หนองคาย")&&<p>รวมรถรับแล้ว ผู้เดินทางชำระค่าข้ามด่านเอง</p>}
  <div className={s.actions}><a href="#trip-list">ดู 5 ทริป ↓</a><a href={line}>ขอราคาทาง LINE</a></div>
  </div>
- <div id="trip-list" className={s.heading}><h2 className="font-serif-th">เลือกทริปของคุณ</h2><p>{quote?"ทีมงานจัดรถและเสนอราคาตามจำนวนคนจริง":"ราคาช่วงปกติสำหรับ "+group+" · ค่าเข้า กิจกรรม มื้อกลางวันและเย็นจ่ายเอง"}</p></div>
+ <div id="trip-list" className={s.heading}><h2 className="font-serif-th">เลือกทริปของคุณ</h2><p>{!ready?"กำลังอ่านตัวเลือกของคุณ":quote?"ทีมงานจัดรถและเสนอราคาตามจำนวนคนจริง":"ราคาช่วงปกติสำหรับ "+group+" · ค่าเข้า กิจกรรม มื้อกลางวันและเย็นจ่ายเอง"}</p></div>
  <div className={s.grid}>{[0,3,1,2,4].map(i=>{const t=trips[i];return <Link key={t.slug} href={pathFor(t)+query}>
  <div className={s.photo}><Image width={680} height={400} src={imageFor(t.photo)} alt={t.alt}/><strong>{duration(t)}</strong></div>
  <div className={s.body}><h3>{t.coverTitle}</h3><p>{stories[i]}</p>
- <div className={s.total}>{quote?<b>สอบถามราคากลุ่ม</b>:<><span>{!vehicle&&"เริ่ม "}<b>{money(price(i))}</b> บาท/คน</span><small>{vehicle?"รวม":"เริ่มรวม"} {money(price(i)*n)} บาท · {group}</small></>}</div>
+ <div className={s.total}>{!ready?<span>กำลังคำนวณราคา</span>:quote?<b>สอบถามราคากลุ่ม</b>:<><span>{!vehicle&&"เริ่ม "}<b>{money(price(i))}</b> บาท/คน</span><small>{vehicle?"รวม":"เริ่มรวม"} {money(price(i)*n)} บาท · {group}</small></>}</div>
  <b className={s.more}>เลือกดู {plans[i].length} โปรแกรม →</b></div>
  </Link>})}</div>
  <p>วันหยุดและเทศกาล กรุณายืนยันราคาและห้องว่างอีกครั้งก่อนจอง</p>

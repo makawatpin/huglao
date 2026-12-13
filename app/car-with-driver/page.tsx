@@ -1,3 +1,4 @@
+import { serviceLine } from "@/data/booking";
 import TourSuggestions from "@/components/TourSuggestions"
 import CityServiceLinks from "@/components/CityServiceLinks";
 import CityPriceTables from "@/components/CityPriceTables";
@@ -115,7 +116,7 @@ export default function CarWithDriverPage() {
           ]),
         }}
       />
-      <PageHero actions={<BookingActions dark />}
+      <PageHero actions={<BookingActions lineUrl={serviceLine("/car-with-driver/")} dark />}
         eyebrow="Private car with driver"
         title="เหมารถเที่ยวลาวพร้อมคนขับ"
         description="เหมารถเที่ยวเต็มวันเริ่ม 2,000 บาทต่อคัน หรือขอราคาหลายวันตามเส้นทาง เวียงจันทน์มีเก๋ง/SUV รถตู้ และมินิบัส/รถบัส ส่วนวังเวียงและหลวงพระบางให้บริการรถตู้ HUGLAO ช่วยตรวจรถและประสานพาร์ตเนอร์ก่อนจอง"
@@ -202,7 +203,7 @@ export default function CarWithDriverPage() {
           </div>
         </div>
       </section>
-      <LineCta />
+      <LineCta lineUrl={serviceLine("/car-with-driver/")} />
     </main>
   );
 }

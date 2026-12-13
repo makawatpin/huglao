@@ -1,3 +1,4 @@
+import { serviceLine } from "@/data/booking";
 import TravelDecision from "@/components/TravelDecision"
 import TourLink from "next/link";
 import {trips,pathFor,duration} from "@/data/tours";
@@ -92,7 +93,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "เที่ยวลาวกับเรา", href: "/travel-with-us#routes" }, { label: route.name }]}
       />
 
-      {(isVangViengJourney || journeys[route.slug]) && <section className="flow-root bg-[#071d13]"><div className="hl-shell"><BookingActions dark priceHref="#route-pricing" /></div></section>}
+      {(isVangViengJourney || journeys[route.slug]) && <section className="flow-root bg-[#071d13]"><div className="hl-shell"><BookingActions lineUrl={serviceLine("/routes/"+route.slug+"/", route.name)} dark priceHref="#route-pricing" /></div></section>}
       {isVangViengJourney ? <VientianeVangViengHero /> : <section className="bg-[#071d13] pb-[clamp(56px,8vw,92px)]">
         <div className="hl-shell">
           <figure className="hl-mobile-media-card hl-detail-media-card overflow-hidden rounded-[30px] border border-white/10 bg-[#0a2d20] shadow-[0_28px_80px_rgba(0,0,0,.24)]">
@@ -140,7 +141,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </div>
             <div className="flex flex-col gap-3 border-t border-[#e3dbc9] bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
               <p className="text-[.85rem] leading-6 text-[#59645d]">อยากเพิ่มหรือสลับจุดแวะ? ทีมงานช่วยจัดเวลาให้</p>
-              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#06c755] px-5 text-sm font-bold text-white transition hover:bg-[#05b34c]">ปรึกษาทาง LINE</a>
+              <a href={serviceLine("/routes/"+route.slug+"/", route.name)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#06c755] px-5 text-sm font-bold text-white transition hover:bg-[#05b34c]">ปรึกษาทาง LINE</a>
             </div>
           </div>
         </div>
@@ -191,7 +192,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <span className="hl-kicker">ราคาที่เผยแพร่</span>
             <h2 className="mt-5 font-serif-th text-[clamp(1.6rem,4vw,2.4rem)] font-bold text-[#071d13]">ยังไม่มีแถวราคาที่ผ่านการยืนยันสำหรับเส้นทางนี้</h2>
             <p className="mx-auto mt-4 max-w-[720px] leading-8 text-[#59645d]">ทีมงานจะไม่แสดงตัวเลขประมาณการแทนราคาจริง กรุณาส่งวันเดินทาง จำนวนคน สัมภาระ ระยะเวลา และประเภทรถผ่าน LINE เพื่อให้ตรวจข้อเสนอ</p>
-            <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-[#d8af4a] px-6 font-bold text-[#092217]">ส่งรายละเอียดเพื่อขอราคา</a>
+            <a href={serviceLine("/routes/"+route.slug+"/", route.name)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-[#d8af4a] px-6 font-bold text-[#092217]">ส่งรายละเอียดเพื่อขอราคา</a>
           </div>
         </section>
       )}
@@ -230,7 +231,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           </div>
         </div>
       </section>
-      <LineCta title={`ขอราคาทริป ${route.name}`} description="เริ่มต้นแจ้งเพียงวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร เพื่อให้ทีมตรวจรถและราคา" />
+      <LineCta lineUrl={serviceLine("/routes/"+route.slug+"/", route.name)} title={`ขอราคาทริป ${route.name}`} description="เริ่มต้นแจ้งเพียงวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร เพื่อให้ทีมตรวจรถและราคา" />
       {route.slug === "vientiane-city" && <section className="city-section bg-[#f7f3e9]"><div className="hl-shell"><h2 className="city-heading">รู้จักสถานที่ก่อนแวะ</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{Object.values(LANDMARKS).map(p => <Link key={p.slug} href={`/articles/${p.slug}/`} className="flex items-center gap-4 overflow-hidden rounded-2xl border border-[#ddd4c1] bg-white p-3"><Image src={p.photos[0].src} alt={p.photos[0].alt} width={160} height={120} className="h-28 w-28 shrink-0 rounded-xl object-cover" /><div><h3 className="font-semibold text-[#0a2d20]">{p.name}</h3><p className="mt-2 text-sm leading-6 text-[#59645d]">ประวัติ ภาพ แผนที่ และข้อมูลเข้าชม</p><span className="mt-2 block text-sm font-semibold text-[#86611a]">อ่านก่อนแวะ →</span></div></Link>)}</div></div></section>}
       {isVangViengJourney && <VientianeVangViengSources />}
       <CityServiceLinks />

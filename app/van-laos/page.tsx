@@ -1,3 +1,4 @@
+import { serviceLine } from "@/data/booking";
 import TourSuggestions from "@/components/TourSuggestions"
 import BookingActions from "@/components/BookingActions";
 import JourneyCards from "@/components/JourneyCards";
@@ -162,7 +163,7 @@ export default function VanLaosPage() {
         visual={<Image unoptimized src={getMedia("huglaoHiaceFrontQuarter").src} alt="รถตู้ Toyota Hiace พร้อมคนขับของ HUGLAO" width={960} height={720} className="aspect-[4/3] h-auto w-full self-center rounded-3xl object-cover" />}
         eyebrow="Van travel in Laos"
         title="เหมารถตู้เที่ยวลาวพร้อมคนขับ"
-        actions={<div data-placement="van_hero"><BookingActions dark /><a href="#van-album" className="underline">ดูภาพรถจริง</a></div>}
+        actions={<div data-placement="van_hero"><BookingActions lineUrl={serviceLine("/van-laos/")} dark /><a href="#van-album" className="underline">ดูภาพรถจริง</a></div>}
         description={`จัดทริปส่วนตัวรายวันหรือหลายวัน รถตู้เที่ยวในเมืองหลวงพระบาง 2,000 บาท เวียงจันทน์และวังเวียง ${van("vientiane-city-1d")} ต่อคันต่อวัน`}
         breadcrumbs={[{ label: "หน้าแรก", href: "/" }, { label: "รถตู้เที่ยวลาว" }]}
       />
@@ -233,7 +234,7 @@ export default function VanLaosPage() {
         </div>
       </section>
 
-      <LineCta
+      <LineCta lineUrl={serviceLine("/van-laos/")}
         title="กำลังมองหารถตู้เที่ยวลาวสำหรับทริปของคุณ?"
         description="แจ้งวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร"
       />

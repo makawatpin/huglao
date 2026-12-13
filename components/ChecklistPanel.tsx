@@ -3,11 +3,13 @@ import { SITE } from "@/data/site";
 type ChecklistItem = string | { title: string; hint?: string };
 
 export default function ChecklistPanel({
+  lineUrl = SITE.lineUrl,
   title,
   items,
   footer = "ยังไม่ครบก็ทักมาได้ ทีมงานช่วยถามต่อให้",
   ctaLabel = "ส่งรายละเอียดทาง LINE",
 }: {
+  lineUrl?: string;
   title: string;
   items: readonly ChecklistItem[];
   footer?: string;
@@ -41,7 +43,7 @@ export default function ChecklistPanel({
       </ol>
       <div className="flex flex-col gap-3 border-t border-[#eee8da] bg-[#faf7ef] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
         <p className="text-[.82rem] leading-6 text-[#59645d]">{footer}</p>
-        <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#06c755] px-5 text-sm font-bold text-white transition hover:bg-[#05b34c]">{ctaLabel}</a>
+        <a href={lineUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#06c755] px-5 text-sm font-bold text-white transition hover:bg-[#05b34c]">{ctaLabel}</a>
       </div>
     </div>
   );

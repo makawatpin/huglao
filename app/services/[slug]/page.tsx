@@ -1,3 +1,4 @@
+import { serviceLine } from "@/data/booking";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -147,7 +148,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className="mt-3 font-serif-th text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight text-[#071d13] sm:mt-5">ส่งข้อมูลให้ครบ เพื่อให้ตรวจได้เร็วขึ้น</h2>
             <p className="mt-3 text-[.95rem] leading-7 text-[#59645d] sm:mt-5 sm:text-base sm:leading-8">HUGLAO ทำหน้าที่ช่วยประสาน ไม่รับรองความพร้อมจนกว่าจะได้รับการตอบกลับและยืนยันข้อเสนอ</p>
           </div>
-          <ChecklistPanel title={`ข้อมูลสำหรับ${service.name}`} items={service.requiredInfo} />
+          <ChecklistPanel lineUrl={serviceLine("/services/"+service.slug+"/",service.name)} title={`ข้อมูลสำหรับ${service.name}`} items={service.requiredInfo} />
         </div>
       </section>
       <section className="bg-white py-[clamp(48px,8vw,100px)]">
@@ -159,7 +160,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Link href="/services" className="mt-6 inline-flex min-h-11 items-center font-bold text-[#86611a]">← กลับไปดูบริการทั้งหมด</Link>
         </div>
       </section>
-      <LineCta title={`สอบถามบริการ${service.name}`} description="ส่งวันเดินทาง จำนวนคน และรายละเอียดที่เกี่ยวข้อง เพื่อให้ทีม HUGLAO ตรวจความพร้อมและจัดทำข้อเสนอ" />
+      <LineCta lineUrl={serviceLine("/services/"+service.slug+"/", service.name)} title={`สอบถามบริการ${service.name}`} description="ส่งวันเดินทาง จำนวนคน และรายละเอียดที่เกี่ยวข้อง เพื่อให้ทีม HUGLAO ตรวจความพร้อมและจัดทำข้อเสนอ" />
     </main>
   );
 }

@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { serviceLine } from "@/data/booking";
 import { SITE } from "@/data/site";
 import { getPriceRow, formatPrice } from "@/data/pricing";
 
@@ -23,17 +25,18 @@ export function PhoneMenu(){
   </details>;
 }
 
-export function BorderRide(){
+export function BorderRide({showMap=true}:{showMap?:boolean}){
   const prices = getPriceRow("thanaleng-city").prices;
   return <aside data-placement="border_steps" className="my-7 rounded-3xl bg-[#0a2d20] p-6 text-white">
-    <h3 className="font-serif-th text-2xl font-bold">
-      <a href="/vientiane/thanaleng-transfer/">ผ่านด่านแล้วไปเวียงจันทน์อย่างไร? ดูรถรับส่งด่านท่านาแล้ง →</a>
-    </h3>
-    <p className="my-4 leading-7">หลังผ่าน ตม. ฝั่งลาว พบคนขับที่จุดนัดหมาย รถส่วนตัวไปตัวเมืองเวียงจันทน์เที่ยวเดียว คิดราคาต่อคัน</p>
+    <h3 className="font-serif-th text-2xl font-bold">ข้ามด่านเรียบร้อยแล้ว มีรถรับหรือยัง?</h3>
+    <p className="my-4 leading-7">HUGLAO มีรถส่วนตัวพร้อมคนขับ รับจากด่านท่านาแล้งฝั่งลาว</p>
+    <ul className="mb-4 list-disc pl-5 leading-8"><li>ส่งโรงแรมในเวียงจันทน์</li><li>ส่งสถานีรถไฟลาว–จีน</li><li>เหมารถเที่ยวเวียงจันทน์</li><li>เดินทางต่อวังเวียงและเมืองเฟือง</li></ul>
+    <p>รับส่งเข้าเมืองเวียงจันทน์เที่ยวเดียว ราคาต่อคัน</p>
     <p>เก๋ง/SUV {formatPrice(prices.sedanSuv)} · รถตู้ {formatPrice(prices.standardVan)}</p>
     <div className="mt-5 flex flex-wrap items-center gap-4">
-      <a className="hl-button-primary" href={SITE.lineUrl}>ขอราคาผ่าน LINE OA</a>
-      <a className="underline" href="/vientiane/thanaleng-transfer/">ดูจุดรับและราคาเส้นทางอื่น</a>
+      <a className="hl-button-primary" data-service-type="transfer" data-analytics-location="article_cta" href={serviceLine("/vientiane/thanaleng-transfer/")}>สอบถามราคาและเช็กรถว่างผ่าน LINE</a>
+      <Link className="underline" href="/vientiane/thanaleng-transfer/">ดูเส้นทางและค่าบริการรถรับส่ง</Link>
+      {showMap&&<Link className="underline" href="/articles/thanaleng-border/">แผนที่และจุดนัดพบที่ด่าน</Link>}
       <PhoneMenu />
     </div>
   </aside>;
