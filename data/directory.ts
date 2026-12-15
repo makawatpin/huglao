@@ -19,7 +19,7 @@ export const groups:Group[]=[
  ["รถเก๋งและ SUV","เดินทางเป็นคู่หรือกลุ่มเล็ก","/car-with-driver/sedan-suv/","/assets/huglao-suv-vinfast-front-branded.webp"],
  ["รถตู้","ดูที่นั่งและพื้นที่กระเป๋า","/van-laos/","/assets/huglao-hiace-side-door-open.webp"],
  ["มินิบัสและรถบัส","เลือกรถสำหรับหมู่คณะ","/car-with-driver/minibus-bus/","/assets/partner-bus/bus-1.webp"],
- ["ราคาเหมารถ","เทียบรายวันและเส้นทางตามเมือง","/car-with-driver/#pricing","/assets/hero-vientiane-road.webp"]]},
+ ["ราคาเหมารถ","เทียบรายวันและเส้นทางตามเมือง","/car-with-driver/#pricing","/assets/huglao-hiace-front-quarter.webp"]]},
  {id:"transfers",title:"รถรับส่ง",items:[
  ["สนามบิน","รับส่งสนามบินหลวงพระบาง","/luang-prabang/airport-transfer/","/images/pickup-guides/lpairport-1.webp"],
  ["ด่านชายแดน","นัดรับที่ท่านาแล้ง","/vientiane/thanaleng-transfer/","/assets/commons-pickup-thanaleng.webp"],
