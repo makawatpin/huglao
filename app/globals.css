@@ -678,6 +678,7 @@ body .journey .jrDock,body .hp .hpDock{display:none}
  .journey .tp-line{display:flex;justify-content:center;min-height:48px;align-items:center}
 }
 .hlJump{margin-top:14px}
+.directory #pricing .hlTiles a[href="/car-with-driver/"] strong{text-wrap:balance}
 .directory #cars{scroll-margin-top:100px}
 #cars h3{margin:24px 0 12px;font-size:20px;font-weight:700}
 #cars .hlJump{justify-content:center;text-align:center}
