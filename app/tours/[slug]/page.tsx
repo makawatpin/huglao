@@ -36,7 +36,11 @@ export default async function Page(p:Props){
  const schema={"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":url+"#questions",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},{"@type":"TouristTrip",name:t.name+" "+duration(t),url,description:t.intro,image:SITE.website+imageFor(t.photo),provider:{"@type":"TravelAgency",name:"HUGLAO",url:SITE.website},offers:prices[i].flatMap((rows,b)=>rows.map(r=>({"@type":"Offer",name:r.vehicle+" "+(b+2)+" คน",price:r.price*(b+2),priceCurrency:"THB",url:url+"#tour-price"}))),itinerary:{"@type":"ItemList",itemListElement:library.plans[i].map(({slug,name,days},j)=>({"@type":"ListItem",position:j+1,item:{"@type":"TouristTrip",name:"โปรแกรม "+"ABCD"[j]+" · "+name,url:url+"?program="+slug+"#"+slug,description:days.map((s,d)=> "วันที่ "+(d+1)+" "+s.map(({k})=>(library.places as Record<string,string[]>)[k][0]).join(" → ")).join(" / ")}}))}},{"@type":"BreadcrumbList",itemListElement:[["หน้าแรก",SITE.website+"/"],["แพ็กเกจเที่ยวลาว",SITE.website+"/tours/"],[t.name,url]].map(([name,item],j)=>({"@type":"ListItem",position:j+1,name,item}))}]}
  return <main className="tp-page">
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-<Link href="/tours/">← แพ็กเกจเที่ยวลาว</Link>
+<nav aria-label="เลือกดูข้อมูลทัวร์" className="flex flex-wrap items-center gap-x-4 text-sm">
+  <Link href="/tours/">← แพ็กเกจเที่ยวลาว</Link>
+  <a className="py-3 underline" href="#programs">ดู {library.plans[i].length} โปรแกรม</a>
+
+</nav>
  <Calculator index={i}/>
  {(i===0||i===3)&&<section className="tp-box">
  <h2>{i===0?"อยากเที่ยวเพิ่มอีกวัน?":"สองคืนที่วังเวียง ได้เวลาเพิ่มตรงไหน?"}</h2>

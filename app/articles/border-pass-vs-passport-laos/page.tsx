@@ -125,10 +125,11 @@ export default function BorderPassVsPassportArticlePage() {
               <Link href="/articles" className="hover:text-white">บทความ</Link><span>/</span>
               <span className="text-[#efd276]">บัตรผ่านแดนหรือพาสปอร์ต</span>
             </nav>
-            <span className="hl-kicker !text-[#efd276]">Crossing guide: Nong Khai → Vientiane</span>
-            <h1 className="mt-5 font-serif-th text-[clamp(2.1rem,5vw,4.4rem)] font-bold leading-[1.1]">ข้ามด่านหนองคายไปลาว ใช้บัตรผ่านแดนหรือพาสปอร์ต?</h1>
-            <p className="mt-6 max-w-[720px] text-lg leading-8 text-[#c8d3cc]">เลือกเอกสารให้ตรงกับแผนทริป รู้ว่าเที่ยวได้ที่ไหน อยู่ได้กี่วัน และเด็กต้องเตรียมอะไร ก่อนข้ามสะพานมิตรภาพไปเวียงจันทน์</p>
-            <div className="mt-7 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#aebcb3]"><span>ทีมงาน HUGLAO</span><span>•</span><time dateTime={PUBLISHED}>{PUBLISHED_TH}</time><span>•</span><span>อ่านประมาณ 5 นาที</span></div>
+            <span className="hl-kicker !text-[#efd276]">หนองคาย → เวียงจันทน์</span>
+            <h1 className="mt-5 font-serif-th text-[clamp(2.1rem,5vw,4.4rem)] font-bold leading-[1.1]">ไม่มีพาสปอร์ต <span className="block sm:inline">ไปลาวได้ถึงไหน?</span></h1>
+            <p className="mt-6 min-h-24 max-w-[720px] text-lg leading-8 sm:min-h-0 text-[#c8d3cc]">เทียบบัตรผ่านแดนชั่วคราวกับพาสปอร์ต เช็กเมืองที่ไปได้และจำนวนวันก่อนจองรถ</p>
+            <a className="inline-block py-3 text-[#edcd89] underline" href="#areas">ดูพื้นที่และจำนวนวันที่อยู่ได้</a>
+            <div className="mt-7 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#aebcb3]"><span>ทีมงาน HUGLAO</span><span>•</span><time dateTime={PUBLISHED}>{PUBLISHED_TH}</time><span>•</span><span className="basis-full sm:basis-auto">อ่านประมาณ 5 นาที</span></div>
           </div>
           <figure className="hl-mobile-media-card hl-detail-media-card overflow-hidden rounded-[28px] border border-white/10 bg-[#0a2d20] shadow-[0_28px_80px_rgba(0,0,0,.28)]">
             <div className="hl-mobile-media relative aspect-[16/9] max-h-[440px]">
@@ -171,7 +172,7 @@ export default function BorderPassVsPassportArticlePage() {
             </div>
           </section>
 
-          <section className="mt-14">
+          <section id="areas" className="mt-14 scroll-mt-24">
             <span className="hl-kicker">พื้นที่และระยะเวลา</span>
             <h2 className="mt-5 font-serif-th text-[clamp(2rem,4vw,3.2rem)] font-bold text-[#071d13]">บัตรผ่านแดนเที่ยวได้ที่ไหน อยู่ได้กี่วัน</h2>
             <div className="mt-6 space-y-5 text-[1.04rem] leading-8 text-[#4f5d54]">

@@ -10,7 +10,7 @@ import BreadcrumbStructuredData from "@/components/BreadcrumbStructuredData";
 import { SITE } from "@/data/site";
 
 const PATH = "/services/train-ticket/";
-const TITLE = "จองตั๋วรถไฟลาว–จีน ราคาเวียงจันทน์ วังเวียง หลวงพระบาง";
+const TITLE = "จองตั๋วรถไฟลาว–จีน ตารางเวลาและราคา เวียงจันทน์ วังเวียง หลวงพระบาง";
 const DESCRIPTION = "ดูราคาตั๋วรถไฟลาว–จีนรวมค่าจอง เปรียบเทียบขบวน C D และ V ระหว่างเวียงจันทน์ วังเวียง และหลวงพระบาง เช็กรอบและที่นั่งผ่าน LINE กับ HUGLAO";
 const ROOT = "/images/laos-china-train-guide/";
 const photos = [
