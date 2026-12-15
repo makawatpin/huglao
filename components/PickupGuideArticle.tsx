@@ -1,5 +1,6 @@
 import { serviceLine } from "@/data/booking";
 import TravelDecision from "@/components/TravelDecision"
+import { pathFor, trips } from "@/data/tours"
 import RelatedTours from "./RelatedTours";
 import {StationRail} from './RailPages'
 import {urls,media} from '@/data/rail'
@@ -12,6 +13,12 @@ import PageHero from "./PageHero";
 import VanAlbum from "./VanAlbum";
 import { CITY_NAMES, getPickupPhotos, PICKUP_GUIDES, type PickupGuide } from "@/data/pickup-guides";
 import { SITE } from "@/data/site";
+
+const onwardTrips: Record<string, [number, string][]> = {
+  "wattay-airport": [[4, "นอนในเมืองหนึ่งคืน เดินตลาดริมโขงและไหว้พระที่เวียงจันทน์"], [3, "พักวังเวียงสองคืน มีวันเต็มสำหรับเที่ยวลากูนและคาเฟ่"]],
+  "khamsavath-rail-station": [[1, "พักริมน้ำลิกที่เมืองเฟืองหนึ่งคืน"], [2, "แบ่งพักเมืองเฟืองและวังเวียงเมืองละคืน"]],
+  "vientiane-railway-station": [[0, "ไปวังเวียงสองวัน แวะถ้ำจังและบลูลากูน"], [4, "เที่ยวเวียงจันทน์สองวัน ชมประตูชัยและพระธาตุหลวง"]],
+}
 
 export function pickupMetadata(guide: PickupGuide): Metadata {
   const railIndex=urls.indexOf("/articles/"+guide.slug+"/");
@@ -64,6 +71,15 @@ export default function PickupGuideArticle({ guide }: { guide: PickupGuide }) {
         <section id="conditions" className="scroll-mt-28 rounded-2xl border border-[#ddd4c1] bg-white p-5 sm:p-7"><h2 className="font-serif-th text-2xl font-bold">ข้อกำหนดสถานที่และการเตรียมตัว</h2><ul className="mt-3 list-disc space-y-2 pl-5 leading-8"><li>{guide.kind === "border" ? "ตรวจเอกสารเข้าเมืองและสิทธิ์ใช้ด่านตามสัญชาติของผู้เดินทางจากหน่วยงานทางการก่อนเดินทาง การจองรถไม่ใช่การยืนยันสิทธิ์เข้าเมือง" : guide.kind === "airport" ? "ตรวจเวลาเช็กอิน เอกสาร น้ำหนักสัมภาระ และข้อจำกัดสิ่งของกับสายการบินที่จองโดยตรง แต่ละสายการบินอาจใช้ข้อกำหนดต่างกัน" : "ตรวจชื่อในตั๋ว เอกสารที่ใช้เดินทาง ข้อจำกัดสัมภาระ และเวลาที่ต้องถึงสถานีตามผู้ให้บริการรถไฟ ไม่ใช้เวลาออกขบวนเป็นเวลานัดถึงสถานี"}</li><li>ปฏิบัติตามการตรวจความปลอดภัย ป้ายห้ามถ่ายภาพ และคำแนะนำเจ้าหน้าที่ ใช้พื้นที่รอและจุดขึ้นรถที่อนุญาต</li><li>แจ้งล่วงหน้าหากมีผู้สูงอายุ เด็ก ผู้ใช้รถเข็น หรือสัมภาระชิ้นใหญ่ เพื่อประสานความช่วยเหลือและตรวจรถที่เหมาะสม</li><li>เวลาเปิดพื้นที่ ขั้นตอน และตำแหน่งจอดรถอาจเปลี่ยนได้ ยืนยันอีกครั้งก่อนวันเดินทาง</li></ul></section>
         <section className="rounded-2xl bg-[#0a2d20] p-5 text-white sm:p-7"><h2 className="font-serif-th text-2xl font-bold">รถรับส่งและเที่ยวต่อกับ HUGLAO</h2><p className="mt-3 leading-8 text-[#d5ddd7]">เริ่มขอราคาด้วยวันเดินทาง ประเภทรถ จำนวนผู้โดยสาร และเบอร์โทร ทีมจะตรวจรถและประสานรายละเอียดนัดรับในขั้นตอนถัดไป</p><p className="mt-3 text-sm leading-7 text-[#d5ddd7]">เงื่อนไขรถ HUGLAO แยกจากข้อกำหนดสนามบิน ด่าน และรถไฟ ดูรายการที่รวม เวลา ค่าล่วงเวลา และมัดจำในหน้าบริการของเมืองก่อนยืนยัน</p><BookingActions lineUrl={transfer?serviceLine(transfer.path):guide.slug==="wattay-airport"?serviceLine("/vientiane/wattay-transfer/","รถรับส่งสนามบินวัตไต"):undefined} dark priceHref={transfer ? `${transfer.path}#pricing` : `/${guide.city}/#pricing`} /></section>
         <section><h2 className="font-serif-th text-2xl font-bold">ข้อมูลอ้างอิง</h2><ul className="mt-3 space-y-2 text-sm leading-7">{guide.sources.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[#86611a] underline">{s.title} ↗</a></li>)}</ul><p className="mt-3 text-xs leading-6 text-[#59645d]">ข้อมูลเพื่อเตรียมเดินทาง ไม่ใช่ประกาศของผู้ดูแลสถานที่ ตรวจตารางเดินทางและข้อกำหนดล่าสุดกับหน่วยงานที่เกี่ยวข้อง</p></section>
+        {onwardTrips[guide.slug] && (
+          <aside className="my-8 rounded-2xl border border-[#cad9ce] bg-[#f3f7f2] p-5 text-[#12392c]">
+            <h2 className="font-serif-th text-2xl font-bold">จากเวียงจันทน์ เที่ยวต่อแบบไหนดี?</h2>
+            <p className="my-3 leading-7">ดูแผนทัวร์ส่วนตัว แล้วแจ้งเวลามาถึงและจุดรับทาง LINE ให้ทีมช่วยเช็กว่าไปทันจุดแรกไหม</p>
+            {onwardTrips[guide.slug].map(([index, label]) => (
+              <Link className="block border-t border-[#cad9ce] py-3 leading-7 underline" key={index} href={pathFor(trips[index])}>{label} →</Link>
+            ))}
+          </aside>
+        )}
         {guide.slug === "vang-vieng-railway-station" && <RelatedTours city="vang" />}
         <section><h2 className="font-serif-th text-2xl font-bold">จุดรับใน{CITY_NAMES[guide.city]}</h2><PickupGuideCards city={guide.city} /></section>
       </div>

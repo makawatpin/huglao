@@ -173,7 +173,7 @@ export default function PublishedPriceTable({
       </div>
 
       <BookingActions lineUrl={lineUrl} priceHref={groups.some(g => g.category === "transfer") ? "#price-transfer" : "#price-charter"} />
-      <p className="mt-5 text-sm leading-7 text-[#687169]">ราคานี้ต้องตรวจสอบรถว่าง วันเดินทาง และรายละเอียดทริปก่อนยืนยันการจอง</p>
+      <p className="mt-5 text-sm leading-7 text-[#505e55]">ราคานี้ต้องตรวจสอบรถว่าง วันเดินทาง และรายละเอียดทริปก่อนยืนยันการจอง</p>
 
       <section className="mt-7" aria-labelledby="price-terms-title">
         <div className="mb-4 flex items-center gap-3">
