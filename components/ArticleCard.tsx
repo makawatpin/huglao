@@ -6,7 +6,7 @@ import type { ArticlePreview } from "@/data/articles";
 const CARD_TITLES: Record<string, string> = {
   "lao-art-museum-vientiane": "ลาวอาร์ตมิวเซียม ค่าเข้าและแผนเที่ยว",
   "patuxai-vientiane": "ประตูชัย ชมวิวและลวดลายใต้ซุ้ม",
-  "pha-that-luang-vientiane": "พระธาตุหลวง ประวัติและข้อควรรู้ก่อนแวะ",
+  "pha-that-luang-vientiane": "พระธาตุหลวง จากป้ายคำไหว้สี่ทิศถึงระเบียงคด",
   "pho-zap-vientiane": "เฝอแซ่บ ร้านแนะนำใกล้ประตูชัย",
   "farsai-mookata-vientiane": "ฟ้าใสหมูกระทะ มื้อเย็นชิ้นดาดลาว",
   "bannam-cafe-vang-vieng": "บ้านน้ำคาเฟ่ พักริมแม่น้ำ",
@@ -27,7 +27,7 @@ const CARD_TITLES: Record<string, string> = {
 
 function cityLabel(article: ArticlePreview) {
   if (article.slug === "border-pass-vs-passport-laos") return "ข้อมูลทั่วไป";
-  const text = [article.title, ...article.tags].join(" ");
+  const text = [article.title, article.slug, ...article.tags].join(" ");
   const cities = [
     [/เวียงจันท[น์ร์]*|vientiane/i, "เวียงจันทน์"],
     [/วังเวียง|vang.?vieng/i, "วังเวียง"],

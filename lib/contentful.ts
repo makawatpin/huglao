@@ -121,7 +121,7 @@ function toArticle(entry: any): Article {
     cover,
     coverAlt: contentfulCover ? fields.cover?.fields?.description || fields.cover?.fields?.title || undefined : undefined,
     author: fields.author ?? "",
-    publishDate: fields.publishDate ?? "",
+    publishDate: fields.publishDate || entry.sys.createdAt,
     tags: String(fields.category ?? "")
       .split(",")
       .map((t: string) => t.trim())

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
-import { BLOCKS, INLINES } from "@contentful/rich-text-types";
+import { BLOCKS, INLINES, type Block, type Inline } from "@contentful/rich-text-types";
 import BreadcrumbStructuredData from "@/components/BreadcrumbStructuredData";
 import { getAllArticles, getArticleBySlug, RETIRED_ARTICLE_REDIRECTS } from "@/lib/contentful";
 
@@ -23,7 +23,7 @@ function getRelatedServices(tags: string[]): { label: string; href: string }[] {
     ];
   }
   return [
-    { label: "ดูรถพร้อมคนขับทุกประเภท", href: "/car-with-driver" },
+    { label: "ดูรถพร้อมคนขับทุกประเภท", href: "/car-with-driver/" },
     { label: "ราคาเช่ารถตู้เวียงจันทน์", href: "/vientiane/#pricing" },
   ];
 }
@@ -83,6 +83,39 @@ export async function generateMetadata({
 
 const richTextOptions = {
   renderNode: {
+    [BLOCKS.EMBEDDED_ASSET]: (node: Block | Inline) => {
+      const fields = node.data.target?.fields;
+      const file = fields?.file;
+      const size = file?.details?.image;
+      if (!size?.width || !size?.height || typeof file.url !== "string" ||
+          !/^image\/(jpeg|png|webp|avif|gif)$/.test(file.contentType)) return null;
+
+      const src = file.url.startsWith("//") ? "https:" + file.url : file.url;
+      if (!src.startsWith("https://images.ctfassets.net/")) return null;
+      const alt = fields.description?.trim() || fields.title?.trim().replace(/^(?:HL\d{2}P\d{2}|TARA Farm Cafe \d{2})\s+/i, "") || "";
+      const image = (
+        <Image src={src} alt={alt} width={size.width} height={size.height}
+          loading="lazy" unoptimized className="block w-full h-auto rounded-xl" />
+      );
+      if (file.contentType === "image/gif") return <figure className="my-6">{image}</figure>;
+
+      const widths = [480, 768, 1440].filter(w => w < size.width);
+      widths.push(Math.min(size.width, 1920));
+      const srcSet = widths.map(w => {
+        const url = new URL(src);
+        url.searchParams.set("w", String(w));
+        url.searchParams.set("fm", "webp");
+        return url.href + " " + w + "w";
+      }).join(", ");
+      return (
+        <figure className="my-6">
+          <picture>
+            <source type="image/webp" srcSet={srcSet} sizes="(max-width: 760px) 90vw, 684px" />
+            {image}
+          </picture>
+        </figure>
+      );
+    },
     [BLOCKS.HEADING_2]: (_node: unknown, children: React.ReactNode) => (
       <h2 className="mt-9 mb-3 font-serif-th font-bold text-[1.5rem] text-deep-green-2">{children}</h2>
     ),
@@ -173,7 +206,7 @@ export default async function ArticlePage({
       <div className="mt-[72px] bg-[#071d13]">
         <div className={`relative aspect-[16/9] max-h-[520px] sm:aspect-[16/8] lg:aspect-[16/7] ${isVehicleCover ? "bg-[#eee9de]" : "bg-deep-green-2"}`}>
           {article.cover && (
-            <Image src={article.cover} alt={article.title} fill sizes="100vw" className={isVehicleCover ? "object-contain p-3 sm:p-5" : "object-cover"} preload />
+            <Image src={article.cover} alt={article.coverAlt || article.title} fill sizes="100vw" className={isVehicleCover ? "object-contain p-3 sm:p-5" : "object-cover"} preload />
           )}
         </div>
         <div className="hl-shell flex flex-wrap items-center justify-between gap-3 py-3 sm:py-4">
@@ -185,7 +218,7 @@ export default async function ArticlePage({
               {article.tags[0]}
             </span>
           ) : <span />}
-          <Link href="/image-credits" className="rounded-full border border-white/15 px-3 py-1.5 text-[.68rem] font-semibold text-white hover:border-[#d8af4a]">เครดิตภาพ</Link>
+          <Link href="/image-credits/" className="rounded-full border border-white/15 px-3 py-1.5 text-[.68rem] font-semibold text-white hover:border-[#d8af4a]">เครดิตภาพ</Link>
         </div>
       </div>
 
@@ -196,10 +229,10 @@ export default async function ArticlePage({
         <div className="flex items-center gap-2.5 mt-4 pb-[22px] border-b border-border-2 text-[#8a8474] text-[.92rem]">
           <span className="text-gold-dark font-semibold">{article.author}</span>
           <span className="opacity-50">·</span>
-          <span>{article.publishDate}</span>
+          {publishedIso && <time dateTime={publishedIso}>{new Date(publishedIso).toLocaleDateString("th-TH", { dateStyle: "long", timeZone: "Asia/Bangkok" })}</time>}
         </div>
 
-        <div className="mt-6">
+        <div data-article-body className="mt-6 whitespace-pre-line [overflow-wrap:anywhere]">
           {article.content ? documentToReactComponents(article.content, richTextOptions) : null}
         </div>
 
@@ -227,7 +260,7 @@ export default async function ArticlePage({
             <p className="m-0 mb-3.5 font-bold text-deep-green-2 text-base">บทความที่เกี่ยวข้อง</p>
             <div className="flex flex-col gap-2">
               {related.map((r) => (
-                <Link key={r.slug} href={`/articles/${r.slug}`} className="no-underline text-gold-dark font-semibold text-[.95rem] hover:text-gold">
+                <Link key={r.slug} href={`/articles/${r.slug}/`} className="no-underline text-gold-dark font-semibold text-[.95rem] hover:text-gold">
                   → {r.title}
                 </Link>
               ))}
@@ -236,7 +269,7 @@ export default async function ArticlePage({
         )}
 
         <Link
-          href="/travel-with-us"
+          href="/travel-with-us/"
           className="inline-flex items-center gap-2 mt-[30px] px-7 py-3.5 rounded-full font-bold no-underline text-deep-green shadow-[0_12px_28px_rgba(168,120,21,.4)] hover:-translate-y-0.5 transition-transform"
           style={{ background: "linear-gradient(135deg,#a87815,#e3bd63 55%,#c8941f)" }}
         >

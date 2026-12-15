@@ -38,7 +38,7 @@ const STATIC_PATHS = [
   "/articles/laos-private-trip-budget",
   "/articles/farsai-mookata-vientiane",
   "/articles/patuxai-vientiane",
-  "/articles/pha-that-luang-vientiane",
+  // The Contentful article now supplies the existing Pha That Luang URL.
   "/articles/pho-zap-vientiane",
   "/articles/the-mini-cafe-vang-vieng",
   "/articles/bannam-cafe-vang-vieng",
