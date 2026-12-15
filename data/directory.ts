@@ -11,6 +11,7 @@ export const cities:Card[]=[
  ["เวียงจันทน์","เที่ยวเมืองและไหว้พระ","/vientiane/","/assets/commons-vientiane-patuxai.webp"],
  ["หลวงพระบาง","รถเที่ยวเมืองและรับส่ง","/luang-prabang/","/assets/dest-luangprabang.webp"]
 ];
+export const rentalOverview:Card=["เหมารถพร้อมคนขับ","ดูประเภทรถและราคาตามเมือง","/car-with-driver/","/assets/huglao-hiace-front-quarter.webp"];
 export const groups:Group[]=[
  {id:"trips",title:"ทัวร์ส่วนตัว",items:[
  ["เปรียบเทียบ 5 ทริป","ดูโปรแกรม 2–3 วันและราคาตามจำนวนคน","/tours/","/images/vang-vieng-scenery/rice-fields-limestone-mountains.webp"],
@@ -18,8 +19,7 @@ export const groups:Group[]=[
  {id:"cars",title:"เหมารถพร้อมคนขับ",items:[
  ["รถเก๋งและ SUV","เดินทางเป็นคู่หรือกลุ่มเล็ก","/car-with-driver/sedan-suv/","/assets/huglao-suv-vinfast-front-branded.webp"],
  ["รถตู้","ดูที่นั่งและพื้นที่กระเป๋า","/van-laos/","/assets/huglao-hiace-side-door-open.webp"],
- ["มินิบัสและรถบัส","เลือกรถสำหรับหมู่คณะ","/car-with-driver/minibus-bus/","/assets/partner-bus/bus-1.webp"],
- ["ราคาเหมารถ","เทียบรายวันและเส้นทางตามเมือง","/car-with-driver/#pricing","/assets/huglao-hiace-front-quarter.webp"]]},
+ ["มินิบัสและรถบัส","เลือกรถสำหรับหมู่คณะ","/car-with-driver/minibus-bus/","/assets/partner-bus/bus-1.webp"]]},
  {id:"transfers",title:"รถรับส่ง",items:[
  ["สนามบิน","รับส่งสนามบินหลวงพระบาง","/luang-prabang/airport-transfer/","/images/pickup-guides/lpairport-1.webp"],
  ["ด่านชายแดน","นัดรับที่ท่านาแล้ง","/vientiane/thanaleng-transfer/","/assets/commons-pickup-thanaleng.webp"],

@@ -178,6 +178,7 @@ export default function VanLaosPage() {
           </h2>
           <p className="mb-8 mt-4 max-w-[820px] leading-8 text-[#59645d]">ตารางนี้แสดงราคารถตู้เที่ยวลาวตามเส้นทางที่ยืนยันแล้ว รุ่นรถ ผังที่นั่ง และพื้นที่สัมภาระจริงจะตรวจตามรถที่ว่างในวันเดินทาง</p>
           <CityPriceTables vanOnly />
+          <Link className="rentalRates" href="/car-with-driver/#pricing">ดูราคาเหมารถตามเมือง →</Link>
         </div>
       </section>
     <div className="hl-shell"><TourSuggestions kind="van" /></div>

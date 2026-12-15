@@ -100,6 +100,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
             <span className="hl-kicker">ข้อมูลก่อนเลือกรถ</span>
             <h2 className="mt-5 font-serif-th text-[clamp(2.2rem,5vw,4rem)] font-bold leading-tight text-[#071d13]">เหมาะกับทริปแบบไหน</h2>
             <p className="mt-5 text-lg leading-9 text-[#59645d]">{vehicle.suitableFor}</p>
+              <Link className="rentalRates" href="/car-with-driver/#pricing">ดูราคาเหมารถตามเมือง →</Link>
           </div>
           <dl className="overflow-hidden rounded-[28px] border border-[#ddd4c1] bg-white">
             {[
