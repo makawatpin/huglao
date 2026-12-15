@@ -109,9 +109,9 @@ export default function SiteHeader() {
             const services=link.href==="/services";
             const city=link.href==="/#start-city";
             const items=services
-              ? [{href:"/services/",label:"ดูบริการทั้งหมด"},...groups.filter(g=>g.id!=="trips").map(g=>({
+              ? [{href:"/services/",label:"ดูบริการทั้งหมด"},...groups.map(g=>({
                   href:g.id==="cars"?"/car-with-driver/":"/services/#"+g.id,
-                  label:g.id==="tickets"?"ตั๋วรถไฟและเครื่องบิน":g.title
+                  label:g.shortTitle ?? g.title
                 }))]
               :city?[{href:"/#start-city",label:"ดูทุกเมือง"},...cities.map(([label,,href])=>({label,href}))]:[];
             const shown=expanded===link.href;

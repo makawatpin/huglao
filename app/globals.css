@@ -679,19 +679,33 @@ body .journey .jrDock,body .hp .hpDock{display:none}
 }
 .hlJump{margin-top:14px}
 .directory #pricing .hlTiles a[href="/car-with-driver/"] strong{text-wrap:balance}
-.directory #cars{scroll-margin-top:100px}
+.directory section h2,.directory .hlTiles strong{text-wrap:balance}
+.routeFeature{display:grid;overflow:hidden;border-radius:18px;background:#103b30;color:white}
+.routeFeature>*{grid-area:1/1}
+.routeFeature img{width:100%;height:clamp(290px,27vw,390px);object-fit:cover;object-position:50% 66%}
+.routeFeature div{position:relative;align-content:center;padding:clamp(24px,4vw,60px);background:linear-gradient(90deg,#04281ff5,rgba(4,40,31,.78) 36%,transparent 82%)}
+.routeFeature p{max-width:25em;line-height:1.7;font-size:clamp(17px,1.6vw,21px);text-wrap:pretty}
+.routeFeature:hover .hlJump{background:#f8d987}
+@media(max-width:799px){
+  .routeFeature>*{grid-area:auto}
+  .routeFeature img{height:clamp(160px,46vw,245px)}
+  .routeFeature div{padding:18px;background:none}
+  .routeFeature .hlJump{width:100%;justify-content:center;padding-inline:6px;text-align:center}
+  .directory nav[aria-label="เลือกหมวดบริการ"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .directory nav[aria-label="เลือกหมวดบริการ"] a{display:grid;place-items:center;padding:10px 2px;text-align:center;font-size:15px}
+}
 #cars h3{margin:24px 0 12px;font-size:20px;font-weight:700}
 #cars .hlJump{justify-content:center;text-align:center}
-#cars .hlTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#cars,#trips) .hlTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rentalRates{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;background:#f3cc70;color:#102f25;font-weight:700;margin:12px 0}
 .rentalRates:hover,#cars .hlJump:hover{background:#f8d987}
 @media(max-width:799px){
   #cars .hlJump{width:100%;padding-inline:8px}
-  #cars .hlTiles{grid-template-columns:1fr;gap:12px}
-  #cars .hlTiles a{display:grid;grid-template-columns:34% 1fr;grid-template-rows:1fr 1fr;padding:0;min-height:104px}
-  #cars .hlTiles img{grid-row:1/3;height:100%;min-height:104px}
-  #cars .hlTiles strong{align-self:end;margin:10px 0 2px}
-  #cars .hlTiles span{margin-bottom:10px}
+  :is(#cars,#trips) .hlTiles{grid-template-columns:1fr;gap:12px}
+  :is(#cars,#trips) .hlTiles a{display:grid;grid-template-columns:34% 1fr;grid-template-rows:1fr 1fr;padding:0;min-height:104px}
+  :is(#cars,#trips) .hlTiles img{grid-row:1/3;height:100%;min-height:104px}
+  :is(#cars,#trips) .hlTiles strong{align-self:end;margin:10px 0 2px}
+  :is(#cars,#trips) .hlTiles span{margin-bottom:10px}
 }
 @media(max-width:767px){
 .hlScene{top:72px;height:clamp(196px,58vw,312px);background-position:center 28%}
