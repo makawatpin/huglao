@@ -16,7 +16,7 @@ export const routeOverview:Card=["เดินทางระหว่างเ�
 export const groups:Group[]=[
  {id:"trips",title:"ทัวร์และบริการนำเที่ยวส่วนตัว",shortTitle:"ทัวร์และไกด์",items:[
  ["แพ็กเกจทัวร์ส่วนตัว","เปรียบเทียบ 5 โปรแกรมและราคา","/tours/","/images/vang-vieng-scenery/rice-fields-limestone-mountains.webp"],
- ["ออกแบบทริปส่วนตัว","เลือกเมือง วันเดินทาง และจุดแวะเอง","/services/private-trip-planning/","/assets/muangfeuang-raft-almsgiving.webp"],
+ ["ออกแบบทริปส่วนตัว","เลือกเมือง วันเดินทาง และจุดแวะ","/services/private-trip-planning/","/assets/muangfeuang-raft-almsgiving.webp"],
  ["ไกด์ท้องถิ่น","สอบถามภาษาและวันว่าง","/services/local-guide/","/assets/svc-guide.webp"]]},
  {id:"cars",title:"เหมารถพร้อมคนขับ",items:[
  ["รถเก๋งและ SUV","เดินทางเป็นคู่หรือกลุ่มเล็ก","/car-with-driver/sedan-suv/","/assets/huglao-suv-vinfast-front-branded.webp"],
@@ -24,7 +24,7 @@ export const groups:Group[]=[
  ["มินิบัสและรถบัส","เลือกรถสำหรับหมู่คณะ","/car-with-driver/minibus-bus/","/assets/partner-bus/bus-1.webp"]]},
  {id:"routes",title:"เส้นทางท่องเที่ยวและเดินทางระหว่างเมือง",shortTitle:"เส้นทางท่องเที่ยว",items:[routeOverview]},
  {id:"transfers",title:"รถรับส่ง",items:[
- ["สนามบินหลวงพระบาง","นัดรับหรือไปส่งที่สนามบิน","/luang-prabang/airport-transfer/","/images/pickup-guides/lpairport-1.webp"],
+ ["สนามบินหลวงพระบาง","ดูจุดนัดรับและราคา","/luang-prabang/airport-transfer/","/images/pickup-guides/lpairport-1.webp"],
  ["ด่านท่านาแล้ง","นัดรับที่ด่านฝั่งลาว","/vientiane/thanaleng-transfer/","/assets/commons-pickup-thanaleng.webp"],
  ["สถานีรถไฟวังเวียง","ดูจุดนัดรับและราคา","/vang-vieng/train-station-transfer/","/images/pickup-guides/vang-vieng-station.webp"],
  ["สถานีรถไฟหลวงพระบาง","ดูจุดนัดรับและราคา","/luang-prabang/train-station-transfer/","/images/pickup-guides/lpstation-1.webp"]]},

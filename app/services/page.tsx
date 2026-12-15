@@ -19,7 +19,7 @@ export default function ServicesPage(){return <main>
     <Link className="routeFeature" href={g.items[0][2]}>
       <Image src="/images/vang-vieng-scenery/river-limestone-mountains.webp" alt="แม่น้ำและภูเขาหินปูนที่วังเวียง" width={1280} height={960}/>
       <div>
-        <p>เที่ยวในเวียงจันทน์ หรือเดินทางต่อไปวังเวียงและเมืองเฟือง เลือกเส้นทางและจุดแวะที่เหมาะกับทริปของคุณ</p>
+        <p>เที่ยวในเวียงจันทน์ หรือเดินทางต่อไป<span className="whitespace-nowrap">วังเวียง</span>และ<span className="whitespace-nowrap">เมืองเฟือง</span> เลือกเส้นทางและจุดแวะที่เหมาะกับทริปของคุณ</p>
         <span className="hlJump">ดูเส้นทางท่องเที่ยวทั้งหมด →</span>
       </div>
     </Link>
