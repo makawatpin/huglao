@@ -1,0 +1,585 @@
+{
+  "/": [
+    "Discover Laos, your way.",
+    "Start with a private ride, a train journey or a few days away. Our team will help you connect the stops at your own pace.",
+    "/images/vang-vieng-scenery/river-limestone-mountains.webp"
+  ],
+  "/services/": [
+    "Travel services",
+    "Choose a single transfer, book tickets or plan a private journey across Laos.",
+    "/assets/huglao-hiace-front-quarter.webp"
+  ],
+  "/car-with-driver/": [
+    "Private cars with drivers",
+    "Compare vehicles and prices for transfers, day trips and longer journeys from Vientiane.",
+    "/assets/huglao-hiace-front-quarter.webp",
+    "For a single ride, send both addresses. For a day charter, list the places you want to stop and when you need to be back. If you start in Vang Vieng or Luang Prabang, ask for a local quote."
+  ],
+  "/car-with-driver/sedan-suv/": [
+    "Sedans and SUVs",
+    "A comfortable choice for couples and small groups.",
+    "",
+    "Tell us how many large suitcases you have. A party that fits the seats may still need a van for luggage, especially on a hotel change day."
+  ],
+  "/van-laos/": [
+    "Private vans",
+    "Travel together with room for luggage between stops.",
+    "",
+    "Share your passenger count, suitcase sizes and any bulky items before choosing a van. For a longer trip, include each overnight stop so we can price the full route."
+  ],
+  "/car-with-driver/minibus-bus/": [
+    "Minibuses and coaches",
+    "Arrange transport for a group travelling together.",
+    "",
+    "Send the group size and hotel entrances with your itinerary. We will check vehicle access and agree on a nearby meeting point if the street is too narrow."
+  ],
+  "/travel-with-us/": [
+    "Intercity transfers",
+    "Travel between Vientiane, Vang Vieng, Muang Feuang and Luang Prabang.",
+    "/assets/dest-vangvieng.webp",
+    "A direct transfer suits a hotel change. If you want lunch by Nam Ngum Reservoir or a sightseeing stop, request it before booking so the team can allow time and confirm the fare."
+  ],
+  "/tours/": [
+    "Private tours in Laos",
+    "Compare five itineraries over two or three days. Choose the pace that suits your group.",
+    "/images/vang-vieng-scenery/rice-fields-limestone-mountains.webp",
+    "For a package quote, include your party size, room preferences and pickup point. Ask for an itemised list of accommodation, meals, guide services and admission fees before paying."
+  ],
+  "/services/private-trip-planning/": [
+    "Tailor-made trips",
+    "Build an itinerary around your arrival, interests and departure.",
+    "",
+    "Start with the dates you cannot change. Add one priority each day, such as a swim, a temple visit or a slow lunch. We can then suggest where to sleep and which legs work best by rail or road."
+  ],
+  "/services/local-guide/": [
+    "Local guides",
+    "Ask about guide availability in your preferred language.",
+    "",
+    "Tell us the city, date, language and topics that interest you. Confirm guiding fees and transport separately if you already have a driver."
+  ],
+  "/luang-prabang/airport-transfer/": [
+    "Luang Prabang Airport transfers",
+    "Arrange a ride between the airport and your accommodation.",
+    "",
+    "For arrivals, send the flight number and hotel map pin. For departures, share the flight time and let us know if the driver needs to meet you outside a pedestrian street."
+  ],
+  "/vientiane/thanaleng-transfer/": [
+    "Thanaleng border transfers",
+    "Meet your driver on the Lao side of Friendship Bridge No. 1.",
+    "",
+    "Specify the border crossing when booking. Send your estimated arrival and confirm the meeting point after immigration. A pickup in Nong Khai, Thailand, is a separate arrangement."
+  ],
+  "/vang-vieng/train-station-transfer/": [
+    "Vang Vieng station transfers",
+    "Connect your train with a hotel in town or a riverside stay.",
+    "",
+    "Send the train number and the map pin for your accommodation. Check which side of the river the entrance is on, especially if your hotel uses a separate meeting point."
+  ],
+  "/luang-prabang/train-station-transfer/": [
+    "Luang Prabang station transfers",
+    "Connect the railway station with your hotel in Luang Prabang.",
+    "",
+    "For a hotel in the old town, confirm the closest vehicle access point. Share your train time and the number of bags so we can plan the pickup."
+  ],
+  "/services/train-ticket/": [
+    "Laos–China Railway tickets",
+    "Choose a route and tell us which way you are travelling.",
+    "",
+    "Send your date, departure city, destination, passenger count and preferred class. Ask us to check seats, the total fare and ticket conditions before you make a payment. Station transport can be arranged separately."
+  ],
+  "/services/laos-domestic-flights/": [
+    "Domestic flights in Laos",
+    "Check flights and baggage options for your travel dates.",
+    "",
+    "Send both cities, flexible dates if available and your checked baggage needs. We will check the fare and airline conditions. Mention onward connections so the transfer can be planned separately."
+  ],
+  "/services/temporary-border-pass/": [
+    "Temporary border pass enquiries",
+    "For Thai travellers considering a short border trip.",
+    "",
+    "Tell us your nationality, itinerary and length of stay. Check eligibility with the border authorities before relying on a temporary pass. International visitors should confirm the documents required for their own journey."
+  ],
+  "/articles/": [
+    "Laos travel guides",
+    "Plan your first pickup, choose where to stay and make time for the stops along the way.",
+    "/images/vang-vieng-scenery/rice-fields-limestone-mountains.webp"
+  ],
+  "/articles/vientiane-railway-station/": [
+    "Vientiane Railway Station",
+    "Arriving from Luang Prabang or Vang Vieng? Book a private ride to your hotel in central Vientiane or the Thanaleng border crossing.",
+    "/images/pickup-guides/vientiane-station-exterior.webp",
+    "Choose Vientiane Station on the Laos–China Railway. Khamsavath is a different station serving the Thailand–Laos line.",
+    "Send your arrival date, train number, scheduled arrival, passenger count and luggage. Include your hotel name or specify Friendship Bridge No. 1 on the Lao side. Confirm the meeting point with the team and message when you have collected your bags.",
+    "If you are crossing into Thailand, mention any onward connection. Confirm the drop-off side and allow time for border formalities. Ask for a station pickup quote before booking."
+  ],
+  "/articles/wattay-airport/": [
+    "Wattay Airport to Vientiane",
+    "Arrange an airport pickup for a hotel or a connecting train.",
+    "/images/pickup-guides/wattay-1.webp",
+    "Send your flight number and destination. If you have a rail connection, include the departure station as shown on your ticket, the train time and your checked baggage count."
+  ],
+  "/articles/thanaleng-border/": [
+    "Meeting at Thanaleng",
+    "Plan the Lao side of your journey from Nong Khai.",
+    "/images/pickup-guides/thanaleng-1.webp",
+    "Tell your driver whether you are heading into central Vientiane or straight to the Laos–China Railway. Confirm the exact pickup point after crossing and keep your train details handy."
+  ],
+  "/articles/vang-vieng-or-muang-feuang/": [
+    "Vang Vieng or Muang Feuang?",
+    "Choose limestone viewpoints and lagoons or a slower stay on the Nam Lik.",
+    "/assets/muangfeuang-raft-riverview.webp",
+    "Pick Vang Vieng for an active day with a cave or a swim. Choose Muang Feuang for a riverside night and a quieter morning. With three days, you can spend a night in each instead of doubling back."
+  ],
+  "/articles/laos-private-trip-budget/": [
+    "Budgeting for a private trip",
+    "Separate the cost of the vehicle from personal expenses.",
+    "/assets/huglao-hiace-side-door-open.webp",
+    "Divide the vehicle quote by the number of travellers, then add rooms, meals, activities, admission fees and tickets per person. Compare quotes with the same pickup point, duration and number of stops."
+  ],
+  "/vientiane/": [
+    "Vientiane",
+    "Pair Patuxai and Pha That Luang with a market or a riverside walk.",
+    "/assets/commons-vientiane-patuxai.webp",
+    "Start with your arrival point. If you have a train later, keep the last stop flexible and arrange a direct ride to the correct station."
+  ],
+  "/vang-vieng/": [
+    "Vang Vieng",
+    "Explore limestone peaks, rice fields and the Nam Song River.",
+    "/images/vang-vieng-scenery/river-limestone-mountains.webp",
+    "Choose a viewpoint in the morning and leave the afternoon for a lagoon or a café. If you prefer a gentle day, swap the climb for a riverside lunch."
+  ],
+  "/luang-prabang/": [
+    "Luang Prabang",
+    "Plan a calm arrival before exploring the old town.",
+    "/assets/dest-luangprabang.webp",
+    "A station pickup and an airport pickup start in different places. Send the arrival details and your hotel pin, then keep the rest of your first day free for a walk."
+  ],
+  "/tours/vientiane-2-days-1-night/": [
+    "Vientiane in two days",
+    "One night in the capital with time for temples and local food.",
+    "/assets/commons-vientiane-patuxai.webp",
+    "Day 1 · Meet on the Lao side of the border, visit Patuxai and explore the Mekong market in the evening.",
+    "Day 2 · Start with a bowl of pho and choose a temple stop before your return transfer."
+  ],
+  "/tours/vang-vieng-2-days-1-night/": [
+    "Vang Vieng overnight",
+    "Combine a stop in Vientiane with a night near the mountains.",
+    "/images/vang-vieng-scenery/river-limestone-mountains.webp",
+    "Day 1 · Make a short stop in Vientiane before heading to Vang Vieng.",
+    "Day 2 · Choose Tham Chang Cave, a café or a climb to Nam Xay before returning."
+  ],
+  "/tours/muang-feuang-2-days-1-night/": [
+    "Muang Feuang overnight",
+    "Spend a night on the Nam Lik beneath limestone cliffs.",
+    "/assets/muangfeuang-raft-riverview.webp",
+    "Day 1 · Travel from Vientiane and settle into a riverside stay.",
+    "Day 2 · Ask about a seasonal boat ride or visit Wat Sinxayaram before returning."
+  ],
+  "/tours/vientiane-muang-feuang-vang-vieng-3-days/": [
+    "Two towns in three days",
+    "Stay one night in Muang Feuang and one in Vang Vieng.",
+    "/assets/muangfeuang-raft-riverview.webp",
+    "Day 1 · Head to the Nam Lik for an evening by the water.",
+    "Day 2 · Continue to Vang Vieng and pick a cave or café stop.",
+    "Day 3 · Leave time for a mountain view before the drive back to Vientiane."
+  ],
+  "/tours/vang-vieng-3-days-2-nights/": [
+    "Three days in Vang Vieng",
+    "Spend two nights in town with a full day to explore.",
+    "/images/vang-vieng-scenery/rice-fields-limestone-mountains.webp",
+    "Day 1 · Travel from Vientiane and settle in by the river.",
+    "Day 2 · Choose between a lagoon, a viewpoint hike or a café with a mountain view.",
+    "Day 3 · Stop in Vientiane on the return journey."
+  ],
+  "/services/train-ticket/vientiane-vang-vieng/": [
+    "Vientiane to Vang Vieng by train",
+    "Connect the capital with the mountains in either direction.",
+    "/images/laos-china-train-guide/first-green-carriage.webp",
+    "Tell us if you are starting at Wattay Airport or Thanaleng. Include the arrival time so we can check the connection and arrange a pickup at the other end."
+  ],
+  "/services/train-ticket/vientiane-luang-prabang/": [
+    "Vientiane to Luang Prabang by train",
+    "Plan a rail journey between the capital and the old town.",
+    "/images/pickup-guides/lpstation-1.webp",
+    "For the return journey, tell us whether you need a ride from Vientiane Station to a hotel or to the Lao side of the border."
+  ],
+  "/services/train-ticket/vang-vieng-luang-prabang/": [
+    "Vang Vieng to Luang Prabang by train",
+    "Travel between the Nam Song and the Mekong.",
+    "/images/pickup-guides/vang-vieng-station.webp",
+    "Include both hotel locations if you want transfers at each end. Confirm the direction of travel, date and seat class before booking."
+  ],
+  "/terms/": [
+    "Booking and payment",
+    "Confirm the full itinerary, price and conditions in writing before you pay.",
+    "/assets/huglao-hiace-front-quarter.webp",
+    "For a private vehicle with a driver, a deposit of 15–25% of the quoted total confirms the booking. Check the agreed hours and overtime rate in your offer.",
+    "Cancellation and refund conditions depend on your specific offer. Tickets, tours and other services have their own terms. Request those terms before payment."
+  ],
+  "/about/": [
+    "Meet HUGLAO",
+    "We help travellers plan private journeys and arrange transport across Laos.",
+    "/images/vang-vieng-scenery/river-limestone-mountains.webp",
+    "Our team arranges pickups in Vientiane, Vang Vieng and Luang Prabang. Share your arrival details and where you want to go. We will help you choose between a transfer, a day with a driver and a longer trip."
+  ],
+  "/articles/ban-tha-heua-nam-ngum/": [
+    "Ban Tha Heua on Nam Ngum Reservoir",
+    "Start at the fishing village if you want to see the water on the way to Vang Vieng.",
+    "/assets/commons-nam-ngum.webp",
+    "Ban Tha Heua is on the Vang Vieng side of the reservoir. Send the village name with your map pin. A driver heading for the Dansavanh area would take you to a different shore.",
+    "Leave time for lunch and a look at the fishing boats. If you would like to go out on the water, agree on the departure pier, trip length and return time with the boat operator before leaving the village."
+  ],
+  "/articles/bannam-cafe-vang-vieng/": [
+    "BanNam Café & Restaurant",
+    "A coffee break that can double as lunch in Vang Vieng.",
+    "/images/bannam-cafe-vang-vieng/cafe-counter-sign.webp",
+    "If you are combining a cave visit with a café stop, decide whether everyone wants a meal. A quick drink at the counter and a sit-down lunch need different amounts of time.",
+    "Share the BanNam Café & Restaurant pin with your driver. When travelling with a group, check table space before ordering and agree on a pickup time that leaves room for your next stop."
+  ],
+  "/articles/blue-lagoon-3-vang-vieng/": [
+    "Blue Lagoon 3 in Vang Vieng",
+    "Set aside an afternoon for the water instead of rushing through several lagoons.",
+    "/images/blue-lagoon-3-vang-vieng/lagoon-and-mountains.webp",
+    "There are several places called Blue Lagoon around Vang Vieng. Send your driver the pin for number 3, and ask about the last stretch of road after rain.",
+    "Take a change of clothes, a towel and a bag for wet things. If you plan to swim after a viewpoint hike, allow time to change before the return drive."
+  ],
+  "/articles/border-pass-vs-passport-laos/": [
+    "Border pass or passport for Laos?",
+    "The answer depends on your nationality, crossing, route and length of stay.",
+    "/assets/huglao-border-pass-cover.webp",
+    "A temporary border pass for eligible Thai travellers has specific conditions. Before choosing one, write down every town you plan to visit, including overnight stops and the place where you will leave Laos.",
+    "Check those details with the relevant border authorities. If you are taking a train or flying, confirm which travel document the operator will accept before requesting a ticket."
+  ],
+  "/articles/fairy-valley-vang-vieng/": [
+    "An hour at Fairy Valley",
+    "A gentle garden walk between the mountain stops of Vang Vieng.",
+    "https://images.ctfassets.net/twrwgudtrvvh/4YL1DMXb38XlsqsSyWANmo/95eee2aa7cadf43b1e8abd9b2b32797f/01.jpg",
+    "With an hour to spare, start with the wider view of the flower beds against the hills. Then follow the paths between the beds for closer photographs. What is in bloom will depend on the season.",
+    "For a mixed group, pick a meeting spot near the entrance before you split up. Leave the last part of the hour free for a drink or a second look at a favourite stretch of the garden."
+  ],
+  "/articles/farsai-mookata-vientiane/": [
+    "Farsai Mookata in Vientiane",
+    "An unhurried evening around a shared tabletop grill.",
+    "/images/farsai-vientiane/table-and-grill.webp",
+    "Mookata puts a raised grill in the middle of the table with a channel of broth around it. Grill small portions while the vegetables simmer, then add more as the group eats.",
+    "This works well after a day in town. Check the portion sizes and which drinks or extras cost more before ordering, and allow time for everyone to cook at their own pace."
+  ],
+  "/articles/khamsavath-rail-station/": [
+    "Khamsavath Railway Station",
+    "Arriving on the Thailand–Laos line? Use the station name on your ticket when booking a ride.",
+    "/photo-set/khamsavath-station.webp",
+    "Khamsavath and Vientiane Station on the Laos–China Railway are separate stations. If you are continuing to Vang Vieng or Luang Prabang, plan for a road transfer between them.",
+    "Send both train numbers and times, your passenger count and luggage details. Ask the team to check the connection before committing to an onward train."
+  ],
+  "/articles/khao-poun-jaew-khing-ban-hom-vientiane/": [
+    "Khao Poun Jaew Khing at Ban Hom",
+    "Share grilled fish and rice noodles at a table by the Mekong.",
+    "https://images.ctfassets.net/twrwgudtrvvh/uJ5xX2dQCo1VruqBh2ool/8c66f608500698f7c791e482d16ecba5/01.webp",
+    "Start by asking what comes with a portion of khao poun and what is ordered separately. The grilled fish is easy to share. Agree on how much the table wants before filling in the order slip.",
+    "Try a little ginger dip with the noodles and fish before adding more. Put Ban Hom on the day’s route as a lunch stop and send the restaurant pin with your booking."
+  ],
+  "/articles/la-foret-vientiane/": [
+    "La Forêt and the canopy walk",
+    "Cross the Nam Ngum River for a walk at treetop level.",
+    "https://images.ctfassets.net/twrwgudtrvvh/1Uxifovs0NLLAmFyplPFMQ/d40710c93e82800cf2e8e81ee80dee44/01.webp",
+    "Check what the ticket covers before crossing. On the visit documented by HUGLAO, the adult canopy walk was listed at 280,000 kip. The option with five zip lines came to 380,000 kip. Check the current board on arrival.",
+    "If only some people want to try the zip lines, agree on a meeting place and ask when everyone needs to be back for the crossing."
+  ],
+  "/articles/lao-art-museum-vientiane/": [
+    "Lao Art Museum in Vientiane",
+    "Look up at the golden ceiling before getting close to the carved details.",
+    "/images/lao-art-museum/golden-hall.webp",
+    "Start in the main hall, where the columns and ceiling give a sense of the scale of the work. Then slow down for the carved panels. If you want photographs in Lao clothing, ask about changing arrangements and allow extra time.",
+    "Tell your driver you want to include the museum when requesting a city price. The museum itinerary has its own vehicle rate, and admission is a separate question."
+  ],
+  "/articles/le-padaek-vientiane/": [
+    "Dinner at Le Padaek",
+    "A two-tier basket brings several Lao dishes to the table at once.",
+    "https://images.ctfassets.net/twrwgudtrvvh/490A9XlzklFD5sVfgqwK7K/4f7f2b016c013988c0e3bbf4a99aea2d/01.webp",
+    "Look at both levels of the basket before ordering extra dishes. Check which items are shared and how much rice is included. This makes it easier to judge portions for a group.",
+    "Ask which dishes contain fermented fish or chilli if anyone has dietary restrictions. Leave time to enjoy the meal before arranging the ride back to your hotel."
+  ],
+  "/articles/luang-prabang-airport/": [
+    "Arriving at Luang Prabang Airport",
+    "A simple pickup plan for the journey into the old town.",
+    "/images/pickup-guides/lpairport-1.webp",
+    "Send the flight number, arrival date and hotel map pin. If your accommodation is on a narrow lane, ask the hotel for the nearest entrance a vehicle can reach.",
+    "After collecting your luggage, message the driver from the agreed meeting point. For an onward train, share the departure time too so the team can check the transfer."
+  ],
+  "/articles/luang-prabang-railway-station/": [
+    "Luang Prabang Railway Station",
+    "Plan the road journey between the railway and your hotel.",
+    "/photo-set/luang-prabang-station.webp",
+    "For arrivals from Vientiane or Vang Vieng, send the train number, arrival time, bags and destination. Confirm the meeting point before boarding in case your connection is patchy on the way.",
+    "For departures, ask your hotel where a vehicle can stop. Allow for the drive and station procedures, particularly if you are checking out just before leaving."
+  ],
+  "/articles/mama-cafe-riverside-vang-vieng/": [
+    "MaMa Café by the Nam Song",
+    "Follow the wooden entrance through to a table overlooking the river.",
+    "https://images.ctfassets.net/twrwgudtrvvh/5BHvdS9S0YtlV010emEObU/a0d332a208e9b8375f057a6cf22f74a3/01.jpg",
+    "From the riverside tables you can watch traffic crossing the red steel bridge and yellow kayaks passing underneath. Walk through to the river before choosing where to sit.",
+    "A drink here makes a relaxed pause between activities. For a group, check whether there is enough space at the river edge before everyone orders."
+  ],
+  "/articles/muang-feuang-day-or-overnight/": [
+    "Muang Feuang in a day or overnight?",
+    "Choose between a riverside lunch and waking up beside the Nam Lik.",
+    "/assets/commons-muang-fuang.webp",
+    "A day trip from Vientiane works well for a temple visit and lunch with a view of the cliffs. Pick one riverside stop and allow for the return drive.",
+    "Stay overnight if the quiet morning is the reason you are coming. Confirm the location of your accommodation, the boarding point and any seasonal boat arrangements with your host."
+  ],
+  "/articles/nam-pien-yorla-pa/": [
+    "Nam Pien Yorla Pa from Vientiane",
+    "Plan a forest day around the activities your group actually wants.",
+    "/images/nam-pien/forest-river.webp",
+    "Choose a walk, a waterside break or an organised activity before setting a return time. Ask the venue which areas are open on your date and what the entrance ticket includes.",
+    "A one-way ride ends at the drop-off. If you need the driver to wait or bring you back to Vientiane, ask for a return quote in advance."
+  ],
+  "/articles/nem-nuong-sihom-vientiane/": [
+    "Nem Nuong in Sihom",
+    "A Vietnamese meal to share in the Sihom neighbourhood of Vientiane.",
+    "/images/nem-nuong-sihom-vientiane/shop-front.webp",
+    "Check the set sizes before ordering. Grilled pork, herbs and fresh vegetables go into individual wraps, so a shared set can be a good starting point for the table.",
+    "Ask how much rice paper and dipping sauce come with the set. Share the Sihom location with your driver to avoid confusion with other restaurants serving the same dish."
+  ],
+  "/articles/patuxai-vientiane/": [
+    "Patuxai and the gardens",
+    "See the monument from across the park, then walk beneath the arch.",
+    "/images/vientiane-landmarks/patuxai-evening.webp",
+    "Start far enough back to see the whole structure framed by the gardens. Under the arch, look up at the painted ceiling. If you want to go up, check access and ticket times on site.",
+    "Pair Patuxai with Pha That Luang in a city itinerary. For an evening visit, agree on a pickup point on the same side of the park as your final stop."
+  ],
+  "/articles/pha-that-luang-vientiane/": [
+    "Pha That Luang in Vientiane",
+    "Walk the cloister around the golden stupa and look for the prayer signs facing four directions.",
+    "https://images.ctfassets.net/twrwgudtrvvh/4drgOxJfQoYPTXN4cjY8dz/0269c2840ab1e21cec673d41d58ada74/01.webp",
+    "Start with a view from the outer courtyard. Inside, follow the covered walkway and notice how the stupa changes against the arches as you move around it.",
+    "Leave space for worshippers near the prayer signs. Dress for a temple visit and check the entrance signs before photographing inside. Patuxai is a convenient second stop."
+  ],
+  "/articles/pho-sanhe-vientiane/": [
+    "Choosing a bowl at Pho Sanhe",
+    "A larger bowl and a special order mean different things at this Vientiane noodle shop.",
+    "https://images.ctfassets.net/twrwgudtrvvh/3JWHDWvm0Ez8u9lxSeZy3n/dc693f132a9f115954878b3b4e0fa709/01.webp",
+    "In the menu photographed during our visit, a large bowl was 70,000 kip while a small special was 90,000 kip. Ask which cuts come in the special before choosing the size.",
+    "If you came for the beef shank, point it out when ordering. Check the current menu for sizes and prices before the group orders."
+  ],
+  "/articles/pho-soumuntha-vientiane/": [
+    "Pho Soumuntha in Vientiane",
+    "A noodle stop to work into a morning in the capital.",
+    "/images/pho-soumuntha-vientiane/shop-sign.webp",
+    "Save the shop sign and map pin before leaving your hotel. Roman spellings of Lao restaurant names vary, so showing the sign can be quicker than spelling out the name.",
+    "At the table, ask about the available cuts and bowl sizes. Taste the broth before adding the herbs and condiments."
+  ],
+  "/articles/pho-zap-vientiane/": [
+    "Pho Zap near Patuxai",
+    "Break up a morning of sightseeing with a bowl of pho.",
+    "/images/pho-zap-vientiane/pho-meal.webp",
+    "Pair the restaurant with a visit to Patuxai so you can eat before continuing across town. Confirm the branch with your driver and choose a place to meet after the meal.",
+    "Check the cuts and portion sizes on the menu. If you are sharing side dishes, start with a smaller order and add more once the bowls arrive."
+  ],
+  "/articles/ping-en-je-pouy-vientiane/": [
+    "Ping En Je Pouy in Vientiane",
+    "Look for the roadside grill, then follow the lane to the tables.",
+    "https://images.ctfassets.net/twrwgudtrvvh/1YgXScZQe59K3jGuTioT8r/9d651f4a0eb2435f1bfe33746d7087d9/01.webp",
+    "The grill is the easiest landmark from the road. Seating is tucked away in the lane, so you may miss it if you are looking for tables on the pavement.",
+    "Ask what is ready on the grill and how many skewers come in an order. Choose a pickup point on the main road for the journey back."
+  ],
+  "/articles/rail-booking-window/": [
+    "When to request a train ticket",
+    "You can share travel plans before tickets go on sale.",
+    "/photo-set/departure.webp",
+    "Booking windows vary by route and service. Send the date, direction, passenger count and preferred time as soon as your itinerary takes shape. Include a second choice for a busy day.",
+    "An enquiry does not reserve a seat. Wait for confirmation of the train, class and issued ticket before fixing a tight connection."
+  ],
+  "/articles/rail-luggage/": [
+    "Packing for the Laos–China Railway",
+    "Measure your bag with its wheels and handles and weigh everything you will carry.",
+    "/photo-set/luggage.webp",
+    "Allowances can vary with the service, traveller and destination. Check the operator’s current conditions for your train, especially for an international journey or oversized items.",
+    "Tell the transfer team about large suitcases, folding pushchairs or equipment as well. The station ride needs space for the bags as well as seats for everyone."
+  ],
+  "/articles/rail-seat-classes/": [
+    "Choosing a rail seat",
+    "Compare second class, first class and the options available on your train.",
+    "/photo-set/seat-classes.webp",
+    "For a short ride, start with second class. For a longer journey, compare the extra space in first class against the fare difference. Business class is available only on selected services.",
+    "If sitting together matters more than the class, say so when you enquire. Sending a second departure time gives the team another option to check."
+  ],
+  "/articles/rail-ticket-steps/": [
+    "How to book a train journey",
+    "Start with the direction, date and number of travellers.",
+    "/photo-set/booking.webp",
+    "Choose your departure and arrival stations. Send a preferred departure time, a second choice and the class you want. Ask the team to confirm availability, the full price and the conditions for changes.",
+    "Follow the team’s instructions for passenger details. Once issued, check names, stations, date and train number on the ticket. Arrange your ride to the station separately."
+  ],
+  "/articles/rail-train-types/": [
+    "Reading C, D and V train numbers",
+    "The letter is a starting point. Compare the actual stops and arrival times as well.",
+    "/photo-set/train-types.webp",
+    "C services can have different stopping patterns. D services run internationally and availability for a domestic section can differ. V services have a different mix of seating and sleeping options.",
+    "Use your exact travel date to check which trains serve both stations. Choose the one that fits your hotel pickup and onward journey."
+  ],
+  "/articles/review-one-day-trip-vientiane-2500/": [
+    "A family day in Vientiane by van",
+    "How one family planned a private city day starting at the Lao border.",
+    "/assets/review-oneday-cover.webp",
+    "The family chose their own stops for a day in Vientiane. A van let everyone travel together and change the pace when they wanted longer at a stop.",
+    "The vehicle charge for this trip was THB 2,500. Use the current rate table for comparison and ask for a fresh quote if you want to add a museum, a detour or extra hours."
+  ],
+  "/articles/senkham-cafe-vientiane/": [
+    "Senkham Café by the lotus pond",
+    "Choose a seat by the water and compare the noodle sets before ordering.",
+    "https://images.ctfassets.net/twrwgudtrvvh/t90u2jiP6c4CVPoBZlljy/7f913d7dda104dec938ff36ce610c8a5/01.webp",
+    "The photographs beside the khao poun jaew khing options tell you more than the name alone. Look at the dishes surrounding the noodles to see what each tray includes.",
+    "If the table is sharing, ask how many people the set serves. Check the view from the pond side before settling in for lunch."
+  ],
+  "/articles/tara-farm-cafe-vang-vieng/": [
+    "TARA Farm Café in Vang Vieng",
+    "Choose a shaded seat by the stream or head upstairs for a mountain view.",
+    "https://images.ctfassets.net/twrwgudtrvvh/3ED5ZhJK429yniZUUZMeb3/ebb228dc61ca067bb07ea88dc89e62bb/01.jpg",
+    "Under the trees you can see the pebbles beneath the water. For a wider view, follow the wooden walkway past the hanging message boards to the timber building.",
+    "On the terrace, the limestone ridge rises behind the counter. Inside, tall windows and pale curtains frame the view. Leave time to look around before deciding where to sit."
+  ],
+  "/articles/tham-chang-cave-vang-vieng/": [
+    "Tham Chang Cave in Vang Vieng",
+    "Allow time for the staircase up to the cave and the view on the way back.",
+    "/images/tham-chang-vang-vieng/cave-stairs.webp",
+    "Start with the climb while everyone is fresh. Take breaks on the way up and plan a meeting spot below if part of your group prefers to wait.",
+    "For a slower afternoon, follow the visit with a café stop. If you have a train to catch, work backwards from your station pickup before starting the climb."
+  ],
+  "/articles/the-mini-cafe-vang-vieng/": [
+    "The MINI Café and Restaurant",
+    "A wooden walkway and open views make this a natural pause in Vang Vieng.",
+    "/images/mini-cafe-vang-vieng/cafe-exterior.webp",
+    "Take a look along the walkway before picking a table. If your group wants photographs, plan a little time for the outdoor area as well as the meal.",
+    "This stop can be as short as a drink or as long as lunch. Let your driver know which you prefer before deciding on the next activity."
+  ],
+  "/articles/vang-vieng-railway-station/": [
+    "Vang Vieng Railway Station",
+    "Meet your driver for a ride to town or a riverside hotel.",
+    "/photo-set/vang-vieng-station.webp",
+    "Send the full hotel name and a map pin. Some hotels have a separate pickup entrance, and a riverside location alone does not tell the driver which road to use.",
+    "For a departure after sightseeing, allow time to collect bags and change clothes before heading to the station. Confirm the train number and meeting point the day before."
+  ],
+  "/articles/wat-nong-kham-saen-vientiane/": [
+    "Wat Nong Kham Saen",
+    "Walk beside the pond before heading onto the bridge.",
+    "https://images.ctfassets.net/twrwgudtrvvh/PtUJwqxbwPwg5V5TJwG6G/e3bfb20d5a13683a6c452d14832c0e06/01.jpg",
+    "The pond gives you a wider view of the temple grounds. Follow its edge first to see the bridge from the side, then cross for a different perspective on the buildings.",
+    "Keep the walkway clear for people coming to pray. Allow a quiet stop here between busier sights in Vientiane."
+  ],
+  "/articles/wat-pa-lelai-siwilai-vientiane/": [
+    "Wat Pa Lelai Siwilai",
+    "From a golden nine-headed naga to a reclining Buddha.",
+    "https://images.ctfassets.net/twrwgudtrvvh/5qTDc9oHo0fBuM9kidIVqp/64efa35e2a5592a02584546d98243df1/01.jpg",
+    "The wide fan of naga heads above the seated Buddha draws the eye as you enter the courtyard. Walk around towards the reclining figure and notice how the colours change.",
+    "Take a moment at each end of the courtyard. The contrast between the two views is easy to miss if you stop only at the first statue."
+  ],
+  "/articles/wat-si-muang-vientiane/": [
+    "Wat Si Muang in Vientiane",
+    "A working temple where daily worship sets the pace.",
+    "/assets/huglao-wat-si-muang-cover.webp",
+    "Begin in the courtyard and follow the signs for footwear and permitted entry. Give worshippers room around the shrine and ask before taking photographs of people.",
+    "Keep the visit flexible if a ceremony is taking place. Pair it with another city stop or a break for local food."
+  ],
+  "/articles/wat-sisaket-vientiane/": [
+    "Wat Si Saket and its cloister",
+    "Look closely at the rows of small niches lining the walls.",
+    "/images/wat-sisaket-vientiane/temple-building.webp",
+    "Start under the covered walkway, where the small Buddha figures sit above larger statues. The repeating niches are best seen slowly, one stretch of wall at a time.",
+    "Before entering the main hall, check the signs for photography and footwear. A morning visit leaves time for lunch in central Vientiane."
+  ],
+  "/articles/wat-thung-si-amphon-vientiane/": [
+    "Wat Thung Si Amphon",
+    "A blue naga frames a golden stupa at the end of a red walkway.",
+    "https://images.ctfassets.net/twrwgudtrvvh/35qmppl7akEOXiHZuXT4rR/1412c99dfd55fd2536d85318acfcaab7/01.jpg",
+    "Stand back on the red path to see the gold through the circle formed by the naga. Move a little to the side and the shapes separate, revealing the depth of the courtyard.",
+    "Wait for a clear path before taking a photograph. Leave the centre open for visitors going to the shrine."
+  ],
+  "/articles/wat-thung-that-vientiane/": [
+    "Wat Thung That by the Mekong",
+    "Look between two differently coloured nagas for a view of the river.",
+    "https://images.ctfassets.net/twrwgudtrvvh/1gxipsa1MKk6pHeJr0ZczF/bae629e5866e983f6900c230d9dd6349/01.jpg",
+    "Walk towards the riverside edge of the temple grounds. The two nagas frame a narrow view of the Mekong that opens up as you approach.",
+    "Turn back towards the temple before leaving to see the sculptures against the buildings. A short pause here works well on a riverside itinerary."
+  ],
+  "/routes/vientiane-city/": [
+    "A day in Vientiane",
+    "Build a city loop around the old town, Patuxai and Pha That Luang.",
+    "/assets/commons-vientiane-patuxai.webp",
+    "Start with Wat Si Saket or Wat Si Muang, pause for noodles, then continue to Patuxai and the golden stupa. Leave the riverfront until late afternoon.",
+    "Choose the museum itinerary if you want to include the Lao Art Museum. Share your final hotel, station or border drop-off before confirming the route."
+  ],
+  "/routes/vientiane-nam-ngum/": [
+    "Vientiane to Nam Ngum",
+    "A day by the reservoir with time for a waterside meal.",
+    "/assets/commons-nam-ngum.webp",
+    "Decide which shore you want to visit. The Dansavanh area and Ban Tha Heua have different access roads. A pin for a restaurant or pier is more useful than the reservoir name alone.",
+    "For a return day trip, confirm the boat departure and lunch before setting the pickup time. An overnight stay allows a quieter start the next morning."
+  ],
+  "/routes/vientiane-vang-vieng/": [
+    "Vientiane to Vang Vieng by road",
+    "Choose a direct hotel transfer or leave room for a stop on the way.",
+    "/images/vientiane-landmarks/that-luang-wide.webp",
+    "A direct ride is easiest with luggage. For a sightseeing day, ask about a stop at Ban Tha Heua and confirm the revised price before travelling.",
+    "In Vang Vieng, choose a café by the Nam Song for a slow afternoon or head to Tham Chang Cave. Leave the lagoon for the next morning if you arrive late."
+  ],
+  "/routes/vientiane-muang-feuang/": [
+    "Vientiane to Muang Feuang",
+    "Trade the capital for limestone cliffs and a riverside stay.",
+    "/assets/commons-muang-fuang.webp",
+    "Leave Vientiane with your accommodation pin and the name of the pier if you are staying on the water. Ask the host where a car can drop you and what time to arrive.",
+    "A day trip suits a temple visit and lunch. Stay a night if you want the evening and early morning by the Nam Lik."
+  ],
+  "/routes/vientiane-nam-pien-yorla-pa/": [
+    "Vientiane to Nam Pien Yorla Pa",
+    "A forest excursion with flexible time for walks or activities.",
+    "/assets/commons-waterfall-forest.webp",
+    "Check the activities available on your date and agree on a meeting point at the entrance. Ask which activities include equipment or require separate tickets.",
+    "If returning to Vientiane the same day, book the return leg and confirm waiting time. A one-way fare covers only the outward ride."
+  ],
+  "/routes/nam-ngum-vang-vieng/": [
+    "Nam Ngum and Vang Vieng",
+    "Add a lakeside stop to a journey from Vientiane to the mountains.",
+    "/assets/commons-nam-ngum.webp",
+    "Visit Ban Tha Heua on the Vang Vieng side of the reservoir for lunch or a short boat trip. Confirm the pier first and leave enough daylight to reach your accommodation.",
+    "Spend the night in Vang Vieng and choose a cave or a lagoon the next day. An extra night gives you a full day without a return drive."
+  ],
+  "/routes/muang-feuang-vang-vieng/": [
+    "Muang Feuang and Vang Vieng",
+    "Two rivers and two different ways to spend a morning.",
+    "/assets/commons-muang-fuang.webp",
+    "Start from Vientiane and spend the first night beside the Nam Lik. On the second day travel to Vang Vieng for the Nam Song, a café and mountain views.",
+    "With three days, keep the final morning to one activity before driving back. With four, add a full day in Vang Vieng for a viewpoint and a swim."
+  ],
+  "/routes/nam-ngum-muang-feuang-vang-vieng/": [
+    "Nam Ngum, Muang Feuang and Vang Vieng",
+    "A four-day loop from Vientiane with a reservoir, a riverside stay and limestone peaks.",
+    "/images/vang-vieng-scenery/river-limestone-mountains.webp",
+    "Start with the reservoir and agree on the shore and pier in advance. Continue to Muang Feuang for a night by the Nam Lik, then travel on to Vang Vieng.",
+    "Reserve the final morning for a café or a short walk before returning to Vientiane. Tell the team about any fixed flight, train or border connection so they can adjust the order."
+  ],
+  "/faq/": [
+    "Frequently asked questions",
+    "How to choose a ride, request a quote and confirm your trip.",
+    "/images/vang-vieng-scenery/river-limestone-mountains.webp",
+    "Will I join a group? HUGLAO coordinates private vehicles with local partners. You choose the route and the stops with the team.",
+    "Where can I start? Vientiane is our main pickup city. Tell us if you are starting in Vang Vieng or Luang Prabang so we can check the local options.",
+    "Which vehicle should I choose? Tell us how many travellers and suitcases you have. We can compare a sedan, SUV, van, minibus or coach.",
+    "Why do quotes vary? The vehicle, duration, route and extra stops affect the price. Ask for the total and inclusions in writing before paying a deposit."
+  ],
+  "/privacy/": [
+    "Privacy notice",
+    "We use the details you share to check travel arrangements, prepare quotes and coordinate confirmed services.",
+    "/images/vang-vieng-scenery/river-limestone-mountains.webp",
+    "These details may include contact information, dates, pickup and drop-off points, passenger numbers, luggage, vehicle and route preferences, optional services and special requests. We coordinate with travel partners when arranging the service.",
+    "The website’s quote form prepares a summary on your device. It does not automatically save your enquiry to a HUGLAO database. Review the message in LINE or WhatsApp before sending it.",
+    "HUGLAO uses Google Analytics on the website to understand visits, referral sources, page views and aggregate use of forms and contact links. We do not send your name, phone number or enquiry text to Google Analytics. Cookies and technical information such as browser, device and approximate location may be used. You can limit or delete cookies in your browser.",
+    "For questions or corrections, contact huglaogroup@gmail.com."
+  ],
+  "/image-credits/": [
+    "Photography and licences",
+    "Image sources and usage notes for HUGLAO travel guides.",
+    "/images/vientiane-landmarks/patuxai-park-day.webp",
+    "Our guides combine photographs from HUGLAO and contributors with licensed images. Credit and reuse conditions vary by photograph. Follow the source and licence links for the original work."
+  ]
+}

@@ -24,6 +24,8 @@ export const groups:Group[]=[
  ["มินิบัสและรถบัส","เลือกรถสำหรับหมู่คณะ","/car-with-driver/minibus-bus/","/assets/partner-bus/bus-1.webp"]]},
  {id:"routes",title:"เส้นทางท่องเที่ยวและเดินทางระหว่างเมือง",shortTitle:"เส้นทางท่องเที่ยว",items:[routeOverview]},
  {id:"transfers",title:"รถรับส่ง",items:[
+ ["สถานีรถไฟเวียงจันทน์","ไปโรงแรมหรือด่านท่านาแล้ง","/articles/vientiane-railway-station/","/images/pickup-guides/vientiane-station-exterior.webp"],
+ ["สนามบินวัตไต","นัดรับในเวียงจันทน์","/articles/wattay-airport/","/images/pickup-guides/wattay-1.webp"],
  ["สนามบินหลวงพระบาง","ดูจุดนัดรับและราคา","/luang-prabang/airport-transfer/","/images/pickup-guides/lpairport-1.webp"],
  ["ด่านท่านาแล้ง","นัดรับที่ด่านฝั่งลาว","/vientiane/thanaleng-transfer/","/assets/commons-pickup-thanaleng.webp"],
  ["สถานีรถไฟวังเวียง","ดูจุดนัดรับและราคา","/vang-vieng/train-station-transfer/","/images/pickup-guides/vang-vieng-station.webp"],
