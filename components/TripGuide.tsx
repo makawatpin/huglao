@@ -62,5 +62,6 @@ export default function TripGuide({index:i}:{index:number}){
  <Link className={s.cta} href="/tours/">เทียบราคา 5 ทริป</Link>
  <a className={s.cta} data-analytics-location={(i?"budget":"cities")+"_guide"} href={lineBase+encodeURIComponent("สนใจทริปส่วนตัว\nวันเดินทาง: \nประเภทรถ: \nจำนวนผู้เดินทาง: \nเบอร์โทร: ")}>ขอราคาผ่าน LINE OA</a>
  <h2>อ่านต่อ</h2><Link href={guidePath(1-i)}>{guides[1-i].title}</Link>
- </article></main>
+ {i===1 && <p className="my-5"><a className="font-bold underline" href="/articles/suv-van-two-day-cost/">เที่ยวลาว 4 คน ใช้ SUV วันเที่ยวแล้วเปลี่ยนเป็นรถตู้วันย้ายเมือง คุ้มไหม →</a></p>}
+</article></main>
 }
