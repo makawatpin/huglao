@@ -11,7 +11,8 @@ import { groups } from '../data/directory.ts'
 import pages from '../data/english.json' with {type:'json'}
 
 const preview=process.argv.includes('--preview')
-if(!preview) await publishedCopy(pages)
+const published=preview?new Map():await publishedCopy(pages)
+if(!preview)console.log(published.size+' English articles loaded from Contentful')
 const root=preview?'../english-preview':'out'
 const origin='https://www.huglao.com'
 const paths=Object.keys(pages)
@@ -104,7 +105,7 @@ function analytics(id){
 function article(u,body){
  const guide=details[u]
  if(!body.length)return ''
- const blocks=body.map(p=>'<p>'+p+'</p>')
+ const blocks=published.get(u)?.slice()??body.map(p=>'<p>'+p+'</p>')
  if(guide){
    if(!body.includes(escape(guide.copy)))blocks.push('<h2>'+escape(guide.heading)+'</h2><p>'+escape(guide.copy)+'</p>')
    const photos=guide.photos
