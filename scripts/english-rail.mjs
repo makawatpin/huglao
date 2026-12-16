@@ -41,10 +41,10 @@ function setupRail(form, {schedule,prices,initial}, update, tripDate){
     ride.selectedIndex=Math.max(0,transfers.indexOf(query.get('transfer')))
   }
 
-  // A prompt is necessary only when a prior choice is no longer available.
+  // A route change can leave no train selected, so there are no classes yet.
   function replace(select, options, previous, prompt){
     const match=options.find(o=>o.value===previous)
-    if(!match && previous!==undefined){
+    if(!match && (previous!==undefined || !options.length)){
       const empty=new Option(prompt,'')
       empty.disabled=true
       options.unshift(empty)

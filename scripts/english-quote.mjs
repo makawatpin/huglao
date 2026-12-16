@@ -15,11 +15,21 @@ function connectQuote(id, initialise, data) {
   }))
   const today = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10)
   const tripDate = () => date.value ? 'Travel date: ' + date.value : 'Travel date to confirm'
+  if (date.type === 'text') date.placeholder = 'YYYY-MM-DD'
+
+  // A text fallback ignores min. Round-trip the ISO date to reject e.g. 30 February.
+  function validDate(value, min) {
+    if (!value) return true
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < min) return false
+    const stamp = Date.parse(value)
+    return Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0, 10) === value
+  }
 
   function update({error, summary, message, choices}) {
     date.min = today()
-    if (!date.validity.valid || (date.value && !/^\d{4}-\d{2}-\d{2}$/.test(date.value))) {
-      error ??= [date, 'Choose today or a later date in Laos, or leave the travel date blank.']
+    if (!date.validity.valid || !validDate(date.value, date.min)) {
+      error ??= [date, 'Choose today or a later date in Laos, or leave the travel date blank.' +
+        (date.type === 'text' ? ' Use YYYY-MM-DD.' : '')]
     }
     for (const field of box.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid')
     output.textContent = error ? error[1] : summary
@@ -47,6 +57,10 @@ function connectQuote(id, initialise, data) {
   box.addEventListener('input', e => refresh(e.target))
   box.addEventListener('change', e => refresh(e.target))
   window.addEventListener('pageshow', () => refresh())
+  // Recheck tabs left open across midnight in Laos before handing off to chat.
+  const checkDay = () => { if (date.min !== today()) refresh() }
+  window.addEventListener('focus', checkDay)
+  document.addEventListener('click', checkDay, true)
   refresh()
 }
 
