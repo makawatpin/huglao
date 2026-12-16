@@ -1,0 +1,52 @@
+.en-rates,.service-facts{max-width:960px;overflow-wrap:anywhere}
+.en-rates p,.service-facts p{max-width:72ch}
+.en-rates p a,.en-rates>a,.service-facts p a{text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#987324}
+.rate-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+.rate-links a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #c5cdbd;background:#fffef9;border-radius:12px;font-size:15px;font-weight:600;padding:9px 14px}
+.rate-links a:hover,.rate-links a:focus-visible{background:#eaf0e8}
+.rate-intro{border-left:3px solid #bd9239;padding-left:16px}
+.rate-city{margin:30px 0 42px}
+.rate-city+.rate-city{border-top:1px solid #d4ccb7;padding-top:28px}
+.rate-city h3{font-size:clamp(26px,3vw,32px);margin-bottom:14px}
+.rate-table{table-layout:fixed;border-spacing:0;border-collapse:separate}
+.rate-table caption{margin:24px 0 12px;font:650 18px/1.4 system-ui,sans-serif}
+.rate-table th,.rate-table td{vertical-align:middle;padding:9px 12px}
+.rate-table thead th{background:#103928;color:white;position:sticky;top:var(--hl-header-height,77px);z-index:1;width:21%;font-size:15px;font-weight:650}
+.rate-table thead th:first-child{text-align:left;border-radius:12px 0 0 0;width:auto}
+.rate-table thead th:last-child{border-radius:0 12px 0 0}
+.rate-table tbody tr:nth-child(even){background:#f2f4ec}
+.rate-table tbody th span{display:block;font-size:.92em;color:#46584f}
+.rate-table tbody tr:hover{background:#fff5d9}
+.rate-quote{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;background:#e5efe6;border:1px solid #bfd5c2;color:#104530;border-radius:10px;font:650 16px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rate-table .rate-quote{min-width:min(100%,108px);white-space:nowrap}
+.rate-quote:hover,.rate-quote:focus-visible{background:#124934;color:#fff}
+.rate-note{margin:12px 0 16px;font-size:15px;color:#46584f}
+.rate-city details{border:1px solid #dfd7bc;background:#fffef9;border-radius:12px;padding:0 16px}
+.rate-city summary{cursor:pointer;padding:14px 0;font-weight:650}
+.local-rates{margin:20px 0}
+.local-rates>div{display:grid;grid-template-columns:1fr minmax(16rem,46%);align-items:center;border-bottom:1px solid #e4dfd4;gap:10px;padding:16px;background:#fff}
+.local-rates>div:first-child{border-radius:12px 12px 0 0}
+.local-rates>div:last-child{border-radius:0 0 12px 12px}
+.local-rates dt{font-weight:600}
+.local-rates dd{margin:0;display:grid;gap:6px}
+.local-rates .rate-quote{justify-content:space-between;gap:6px;flex-wrap:wrap}
+.local-rates .rate-quote span{font-size:14px;font-weight:500}
+.local-rates .rate-quote strong{margin-left:auto;white-space:nowrap}
+.service-facts{border-top:1px solid #d4ccb7;padding-top:24px}
+.service-facts h3{margin-top:28px}
+@media(max-width:900px){
+ .rate-table thead th{top:var(--hl-header-height,65px)}
+}
+@media(max-width:640px){
+ .rate-links{gap:6px}
+ .rate-links a{padding:8px 10px;font-size:14px}
+ .rate-table th,.rate-table td{padding:6px 4px;line-height:1.4}
+ .rate-table th:first-child{padding-left:8px}
+ .rate-table thead th{padding-block:10px;width:25%;font-size:13px}
+ .rate-table.rate-single thead th:last-child{width:34%}
+ .rate-table .rate-quote{padding:6px 2px;font-size:14px;width:100%}
+ .local-rates>div{grid-template-columns:minmax(0,1fr);padding:14px 12px}
+ .local-rates .rate-quote{padding:8px}
+ .local-rates .rate-quote strong{font-size:14px}
+ .rate-city{margin:24px 0 32px}
+}

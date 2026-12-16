@@ -11,9 +11,9 @@
   ],
   "/car-with-driver/": [
     "Private cars with drivers",
-    "Compare vehicles and prices for transfers, day trips and longer journeys from Vientiane.",
+    "Compare pickup and day rates in Vientiane, Vang Vieng and Luang Prabang.",
     "/assets/huglao-hiace-front-quarter.webp",
-    "For a single ride, send both addresses. For a day charter, list the places you want to stop and when you need to be back. If you start in Vang Vieng or Luang Prabang, ask for a local quote."
+    "For a single ride, send both addresses. For a day with a driver, list the places you want to visit and when you need to be back."
   ],
   "/car-with-driver/sedan-suv/": [
     "Sedans and SUVs",
@@ -34,8 +34,8 @@
     "Send the group size and hotel entrances with your itinerary. We will check vehicle access and agree on a nearby meeting point if the street is too narrow."
   ],
   "/travel-with-us/": [
-    "Intercity transfers",
-    "Travel between Vientiane, Vang Vieng, Muang Feuang and Luang Prabang.",
+    "Day trips and intercity travel",
+    "Explore Vientiane, take a road trip to Vang Vieng or Muang Feuang, or continue to Luang Prabang by train.",
     "/assets/dest-vangvieng.webp",
     "A direct transfer suits a hotel change. If you want lunch by Nam Ngum Reservoir or a sightseeing stop, request it before booking so the team can allow time and confirm the fare."
   ],
@@ -59,7 +59,7 @@
   ],
   "/luang-prabang/airport-transfer/": [
     "Luang Prabang Airport transfers",
-    "Arrange a ride between the airport and your accommodation.",
+    "Check availability and one-way van fares between the airport and a hotel in town.",
     "",
     "For arrivals, send the flight number and hotel map pin. For departures, share the flight time and let us know if the driver needs to meet you outside a pedestrian street."
   ],
@@ -140,25 +140,28 @@
     "Vientiane",
     "Pair Patuxai and Pha That Luang with a market or a riverside walk.",
     "/assets/commons-vientiane-patuxai.webp",
-    "Start with your arrival point. If you have a train later, keep the last stop flexible and arrange a direct ride to the correct station."
+    "Your driver can meet you at Wattay Airport, the Thanaleng border after immigration, your hotel or a railway station. For a train connection, send the station name and train number. Khamsavath Station and Vientiane Station on the Laos–China Railway are separate stops.",
+    "For a day in town, combine Patuxai, Pha That Luang and Wat Si Muang. Tell us when you need to reach your hotel or catch your next train so we can plan the last stop."
   ],
   "/vang-vieng/": [
     "Vang Vieng",
     "Explore limestone peaks, rice fields and the Nam Song River.",
     "/images/vang-vieng-scenery/river-limestone-mountains.webp",
-    "Choose a viewpoint in the morning and leave the afternoon for a lagoon or a café. If you prefer a gentle day, swap the climb for a riverside lunch."
+    "Start at your hotel or the railway station. Pair a morning climb at Nam Xay Viewpoint with a stop at Blue Lagoon 1 or 2. For a gentler day, visit Tham Chang Cave and leave time for a riverside lunch.",
+    "For Blue Lagoon 3 or 4, the water cave at Tham Nam or a trip over several days, send your planned stops so we can check the route and quote separately."
   ],
   "/luang-prabang/": [
     "Luang Prabang",
     "Plan a calm arrival before exploring the old town.",
     "/assets/dest-luangprabang.webp",
-    "A station pickup and an airport pickup start in different places. Send the arrival details and your hotel pin, then keep the rest of your first day free for a walk."
+    "Send your flight or train number, arrival time and hotel location. You can go straight to your hotel or arrange a day of sightseeing with a drop-off at the end.",
+    "Kuang Si Falls is about 30–32 km from town. Allow roughly 45–60 minutes each way, depending on road conditions. A trip to Pak Ou Caves or a multi-day hire needs a separate quote."
   ],
   "/tours/vientiane-2-days-1-night/": [
     "Vientiane in two days",
     "One night in the capital with time for temples and local food.",
     "/assets/commons-vientiane-patuxai.webp",
-    "Day 1 · Meet on the Lao side of the border, visit Patuxai and explore the Mekong market in the evening.",
+    "Day 1 · Start at your agreed pickup point, visit Patuxai and explore the Mekong market in the evening.",
     "Day 2 · Start with a bowl of pho and choose a temple stop before your return transfer."
   ],
   "/tours/vang-vieng-2-days-1-night/": [
@@ -213,7 +216,7 @@
     "Booking and payment",
     "Confirm the full itinerary, price and conditions in writing before you pay.",
     "/assets/huglao-hiace-front-quarter.webp",
-    "For a private vehicle with a driver, a deposit of 15–25% of the quoted total confirms the booking. Check the agreed hours and overtime rate in your offer.",
+    "Sending an enquiry does not reserve a vehicle. Once you and the team agree on the quote, a deposit of 15–25% of the total confirms your private vehicle booking.",
     "Cancellation and refund conditions depend on your specific offer. Tickets, tours and other services have their own terms. Request those terms before payment."
   ],
   "/about/": [
