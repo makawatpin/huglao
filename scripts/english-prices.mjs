@@ -186,7 +186,18 @@ export function serviceDetails(u) {
   if (u==='/services/laos-domestic-flights/') {
     return note('Check the airport on your ticket',`<p>Look for VTE for Vientiane (Wattay), LPQ for Luang Prabang or PKZ for Pakse. Confirm the travel date, flight number, baggage allowance and check-in deadline with the airline before booking onward transport.</p>
       <p>For a flight followed by a train, send the scheduled arrival and departure times together. Allow time to collect bags and travel between terminals.</p>`,
-      '<a href="/en/articles/wattay-airport/">Wattay Airport pickup</a><a href="/en/luang-prabang/airport-transfer/#pricing">Luang Prabang airport fares</a>')
+      '<a href="/en/articles/wattay-airport/">Wattay Airport pickup</a><a href="/en/luang-prabang/airport-transfer/#pricing">Luang Prabang airport fares</a>')+
+      note('Airline information','<p>Check the rules for the airline and fare shown on your ticket. Have your booking reference handy.</p>',
+        '<a href="https://www.laoairlines.com/flight-schedule/">Lao Airlines schedule</a><a href="https://www.laoairlines.com/baggage-optional-service-charges/">Baggage and fees</a><a href="https://www.laoairlines.com/airport-check-in/">Airport check-in</a><a href="https://www.laoairlines.com/manage-booking/">Manage a Lao Airlines booking</a><a href="https://lxairways.com/eng/">Lanexang Airways</a>')
+  }
+  if (u==='/articles/pha-that-luang-vientiane/') {
+    return note('Visiting the inner courtyard',
+      '<p>Tourism Laos lists admission at LAK 30,000 per person and opening hours of 8 am to noon and 1 pm to 4 pm, Tuesday to Sunday. The courtyard closes on Mondays.</p><p>Some visitors have reported a foreign visitor rate of LAK 60,000. Allow for the higher amount and check the notice at the gate, especially during festivals. Information checked on 16 December 2026.</p>',
+      '<a href="https://www.tourismlaos.org/central-provinces/vientiane-capital/">Tourism Laos visitor information</a>')
+  }
+  if (u==='/articles/fairy-valley-vang-vieng/') {
+    return note('When to go and what to budget',
+      '<p>The garden’s Google Maps listing showed daily hours of 6 am to 6 pm on 15 December 2026. The café and costume rentals may start later.</p><p>Visitor reviews checked on 16 December 2026 reported LAK 80,000 per person. Allow LAK 160,000 for two and check the posted rate, child prices and any drink credit at the entrance.</p>','')
   }
   if (u==='/services/temporary-border-pass/') {
     return note('Before you request a pass',`<p>Our temporary pass service for eligible Thai travellers at Nong Khai starts at THB 100 per person. The separate THB 350 document-handling service is a different option. Ask the team which service applies and confirm the total before paying.</p>
