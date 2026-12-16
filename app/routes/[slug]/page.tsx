@@ -1,3 +1,4 @@
+import RouteQuote from "@/components/RouteQuote";
 import { serviceLine } from "@/data/booking";
 import TravelDecision from "@/components/TravelDecision"
 import TourLink from "next/link";
@@ -183,6 +184,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <span className="hl-kicker">ตารางราคาที่เผยแพร่</span>
             <h2 className="mb-8 mt-5 font-serif-th text-[clamp(2.1rem,4vw,3.6rem)] font-bold text-[#071d13]">ราคาเส้นทาง {route.name}</h2>
             <PublishedPriceTable rows={prices} showCategoryHeadings={false} />
+            {route.slug==="vientiane-vang-vieng" && <RouteQuote/>}
           </div>
         </section>
 

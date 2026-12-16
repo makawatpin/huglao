@@ -9,6 +9,9 @@ import { ROUTE_GROUPS, SERVICE_GROUPS, SITE, VEHICLE_GROUPS } from "@/data/site"
 export const dynamic = "force-static";
 
 const STATIC_PATHS = [
+  "/articles/rail-trip-transfer-checklist",
+  "/articles/suv-van-two-day-cost",
+  "/articles/vang-vieng-five-hour-plan",
   "/tours", ...trips.map(t=>"/tours/"+t.slug),
 "/services/train-ticket/vientiane-vang-vieng",
 "/services/train-ticket/vientiane-luang-prabang",
