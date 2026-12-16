@@ -12,6 +12,7 @@
 .rate-table caption{margin:24px 0 12px;font:650 18px/1.4 system-ui,sans-serif}
 .rate-table th,.rate-table td{vertical-align:middle;padding:9px 12px}
 .rate-table thead th{background:#103928;color:white;position:sticky;top:var(--hl-header-height,77px);z-index:1;width:21%;font-size:15px;font-weight:650}
+.rate-table thead th:not(:first-child),.rate-table td{text-align:center}
 .rate-table thead th:first-child{text-align:left;border-radius:12px 0 0 0;width:auto}
 .rate-table thead th:last-child{border-radius:0 12px 0 0}
 .rate-table tbody tr:nth-child(even){background:#f2f4ec}

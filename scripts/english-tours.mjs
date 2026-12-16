@@ -34,7 +34,7 @@ export function tourQuote(path, title) {
   <noscript>Contact us below with your party size and preferred pickup point for a quote.</noscript>
   <div class="tour-inclusions">
   <h3>What your price covers</h3>
-  <p>Stay ${stays[slug]} in a hotel rated three stars or above, with breakfast each morning. The package includes a private vehicle, driver, fuel or charging, tolls${capital ? ', drinking water' : ''} and travel insurance. A guide joins van trips only.</p>
+  <p>Stay ${stays[slug]} in a hotel rated three stars or above, with breakfast each morning. The package includes a private vehicle, driver, fuel or charging and tolls${capital ? ', plus drinking water' : ''}. A guide joins van trips only. Confirm the guide’s language and whether travel insurance covers everyone in your group before paying.</p>
   <p>Rates are based on two guests per room. ${rooms} Ask about any supplement for single rooms or a different bed setup.</p>
   <h3>What to budget separately</h3>
   <p>Allow for lunch, dinner, ${capital ? 'other ' : ''}drinks, entry tickets, activities, border charges and personal spending. Tips are optional. The Nong Khai option includes pickup on the Thai side.</p>

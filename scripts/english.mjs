@@ -72,8 +72,8 @@ const stops={
 function guideAction(u){
  if(!u.startsWith(guides)||u===guides)return ''
  const service=stops[u]||(/\/rail-/.test(u)?rail:u.includes('vang-vieng')?routeTo('vang-vieng'):u===muang?routeTo('muang-feuang'):u.includes('nam-ngum')?routeTo('nam-ngum'):u.includes('nam-pien')?routeTo('nam-pien-yorla-pa'):u.includes('vientiane')?day:planner)
- const action=transferInfo[u]?'<a href="'+chat(u)+'">Request pickup at '+transferInfo[u][0]+' →</a>':link(service,pages[service][0]+' →')
- return '<aside class="guide-action">'+action+(transferInfo[u]?link(cars+'#rates-vientiane','See transfer rates'):'')+'</aside>'
+ const action=transferInfo[u]?link(cars+'#rates-vientiane','See transfer rates →'):link(service,pages[service][0]+' →')
+ return '<aside class="guide-action">'+action+(u===station?link(border,'Onward to Thanaleng'):u===airport?link('/services/laos-domestic-flights/','Flight information'):'')+'</aside>'
 }
 function transfers(){
  const items=[station,vvTrain,lpTrain,airport,lpAir,border]
