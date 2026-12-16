@@ -6,6 +6,7 @@ import BottomTabBar from "@/components/BottomTabBar";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import english from "@/data/english.json";
 import { SITE } from "@/data/site";
 
 const notoSerifThai = localFont({
@@ -113,7 +114,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-        <SiteHeader />
+        <SiteHeader translated={Object.keys(english)} />
         <div id="main-content">
           {children}
           <SiteFooter />

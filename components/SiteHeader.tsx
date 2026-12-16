@@ -8,10 +8,11 @@ import { useEffect, useState } from "react";
 import {cities,groups} from "@/data/directory";
 import { MAIN_NAV, SITE } from "@/data/site";
 
-export default function SiteHeader() {
+export default function SiteHeader({translated}: {translated: string[]}) {
   const [open, setOpen] = useState(false);
   const [expanded,setExpanded]=useState("");
   const pathname = usePathname();
+  const path = pathname.replace(/\/*$/, "/");
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -28,7 +29,7 @@ export default function SiteHeader() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-[120] border-b border-[#c8ad67]/50 bg-[#faf7ee]/95 text-[#12382a] shadow-[0_4px_18px_rgba(22,43,30,.08)] backdrop-blur-xl">
-        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-5 px-[clamp(18px,4vw,40px)]">
+        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-1 px-3 sm:gap-3 sm:px-5">
           <Link href="/" aria-label="HUGLAO หน้าแรก" className="flex shrink-0 items-center gap-2.5">
             <Image
               src="/assets/huglao-header-emblem.webp"
@@ -57,6 +58,7 @@ export default function SiteHeader() {
             ))}
           </nav>
 
+          {translated.includes(path) && <a href={"/en"+path} hrefLang="en" lang="en" aria-label="English" className="ml-auto flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 text-sm font-bold"><span className="text-[#786a51]">TH</span> | EN</a>}
           <div className="hidden items-center gap-3 md:flex">
             <Link
               href="/car-with-driver/#pricing"
