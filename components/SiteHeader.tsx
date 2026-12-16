@@ -15,6 +15,39 @@ export default function SiteHeader({translated}: {translated: string[]}) {
   const path = pathname.replace(/\/*$/, "/");
 
   useEffect(() => {
+    if (!/^\/tours\/[^/]+\/$/.test(path)) return;
+    function syncParty() {
+      const link = document.querySelector<HTMLAnchorElement>('header a[hreflang="en"]');
+      if (!link || link.pathname !== "/en" + path) return;
+      let params = new URLSearchParams(location.search);
+      if (!params.has("guests")) {
+        try {
+          params = new URLSearchParams(sessionStorage.getItem("hlParty10") || "");
+        } catch {
+          params = new URLSearchParams();
+        }
+      }
+      // Match the default group in TourCompare. Do not forward unrelated URL fields.
+      const guests = params.get("guests") || "10";
+      const ride = params.has("guests") ? params.get("ride") : "ตู้ ลาว";
+      if (!/^([2-9]|10|11)$/.test(guests)) {
+        link.search = "";
+        return;
+      }
+      const query = new URLSearchParams({guests});
+      if (ride && ["SUV ลาว", "ตู้ ลาว", "ตู้ หนองคาย"].includes(ride)) query.set("ride", ride);
+      link.search = query.toString();
+    }
+    syncParty();
+    window.addEventListener("party-change", syncParty);
+    window.addEventListener("popstate", syncParty);
+    return () => {
+      window.removeEventListener("party-change", syncParty);
+      window.removeEventListener("popstate", syncParty);
+    };
+  }, [path]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);

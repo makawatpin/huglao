@@ -1,18 +1,54 @@
 "use client"
 import {trainNumber,referenceFare} from "@/lib/rail-fare"
-import {useState} from "react"
+import {useEffect,useState,useSyncExternalStore} from "react"
 import {times,labels,fares} from "@/data/rail"
 import {lineBase} from "@/data/booking"
 const clock=(s:string)=>s.slice(0,2)+":"+s.slice(2)
 const trip=(s:string)=>{const [n,a,b]=s.split("/");return n+" · "+clock(a)+"–"+clock(b)}
+const subscribe=(fn:()=>void)=>{
+ window.addEventListener("popstate",fn)
+ return ()=>window.removeEventListener("popstate",fn)
+}
+function selection(initial:number,search:string){
+ const params=new URLSearchParams(search)
+ const rail=params.get("rail")??""
+ const hasJourney=/^[0-5]$/.test(rail)
+ const j=hasJourney?Number(rail):initial*2
+ const route=j>>1, reverse=j%2===1
+ const choices=times[route][Number(reverse)].split(" ")
+ const train=Math.max(0,choices.findIndex(s=>trainNumber(s)===params.get("train")))
+ const options=labels.filter(s=>s.startsWith(choices[train][0]))
+ const seat=options.indexOf(labels[Number(params.get("seat"))])
+ const n=params.get("people")??"", kids=params.get("kids")??""
+ const people=hasJourney&&/^[1-9]\d{0,2}$/.test(n)?n:"1"
+ const transfer=hasJourney?params.get("transfer")??"":""
+ return {route,reverse,train:hasJourney?train:0,seat:hasJourney?Math.max(0,seat):0,people,
+  children:hasJourney&&/^\d{1,3}$/.test(kids)&&Number(kids)<=Number(people)?kids:"",
+  car:["both","departure","arrival"].includes(transfer),
+  direction:["departure","arrival"].includes(transfer)?transfer:"both"}
+}
+
 export default function Calculator({initial=0}:{initial?:number}){
- const [r,R]=useState(initial),[back,B]=useState(false),[t,T]=useState(0),[k,K]=useState(0),[n,N]=useState("1"),[car,A]=useState(false)
+ // Static exports hydrate the URL selection only on the client.
+ const search=useSyncExternalStore(subscribe,()=>location.search,()=>"")
+ return <RailQuote key={initial+search} start={selection(initial,search)}/>
+}
+function RailQuote({start}:{start:ReturnType<typeof selection>}){
+ const [r,R]=useState(start.route),[back,B]=useState(start.reverse),[t,T]=useState(start.train),[k,K]=useState(start.seat),[n,N]=useState(start.people),[car,A]=useState(start.car)
  const routes=fares.map(([s])=>back?s.split(" → ").reverse().join(" → "):s), trains=times[r][Number(back)].split(" "), train=trains[t], classes=labels.filter(x=>x.startsWith(trainNumber(train)[0])), seat=classes[k]
- const [kids,setKids]=useState(""),[direction,setDirection]=useState("both")
+ const [kids,setKids]=useState(start.children),[direction,setDirection]=useState(start.direction)
  const [from,to]=routes[r].split(" → ")
  const transfer=[direction!=="arrival"?"ส่งจากที่พักไปสถานี"+from:"",direction!=="departure"?"รับจากสถานี"+to+" ไปที่พัก":""].filter(Boolean).join(" และ ")
  const countOK=Number.isSafeInteger(+n)&&+n>0&&+n<=999
  const valid=countOK&&Number.isSafeInteger(+kids)&&+kids>=0&&+kids<=+n
+ useEffect(()=>{
+  const link=document.querySelector<HTMLAnchorElement>('header a[hreflang="en"]')
+  if(!link?.pathname.startsWith("/en/services/train-ticket/"))return
+  const query=new URLSearchParams({rail:String(r*2+Number(back)),train:trainNumber(train),
+   seat:String(labels.indexOf(seat)),transfer:car?direction:"none"})
+  if(valid){query.set("people",String(+n));query.set("kids",String(+kids))}
+  link.search=query.toString()
+ },[r,back,train,seat,car,direction,n,kids,valid])
  const price=referenceFare(r,back,train,seat)
  const total=price!==null&&valid?(price*Number(n)).toLocaleString("th-TH")+" บาท":null
  const msg=["สอบถามตั๋วรถไฟลาว–จีน","เส้นทาง: "+routes[r],"ขบวน: "+trainNumber(train),"เวลา: "+trip(train).split(" · ")[1]+" น.","วันเดินทาง: ","ชั้นโดยสาร: "+seat.slice(2),"จำนวนผู้โดยสาร: "+n+" คน",+kids?"รวมเด็ก "+kids+" คน กรุณาตรวจค่าโดยสารและสิทธิ์ที่นั่ง":"",total?"ราคาประมาณการตามค่าโดยสารผู้ใหญ่: "+total:"ราคา: สอบถามก่อนจอง",car?"ขอราคารถเที่ยวเดียวแยกตามจุด: "+transfer+" (เฉพาะส่วนที่ไม่รวมในรถเหมารายวัน)":"","กรุณาตรวจสอบชั้นโดยสารและราคาให้ก่อนครับ/ค่ะ"].filter(Boolean).join("\n")
